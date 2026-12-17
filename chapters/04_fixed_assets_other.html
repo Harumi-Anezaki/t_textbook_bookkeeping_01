@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4章 有形固定資産・株式会社の資本・税金 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="03_receivables_payables.html">← 第3章：債権・債務・手形</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="04_fixed_assets_other">この章を学習完了にする</button>
+      <a href="05_trial_balance_adjustments.html">第5章：試算表と決算整理 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+        <span class="bridge-badge">3級→2級：定率法・圧縮記帳・純資産ルールの土台</span>
+        <span class="study-time">目安学習時間：60分</span>
+        <span class="cbt-tag">第1問・第3問 頻出</span>
+      </div>
+      <h1>第4章：有形固定資産・株式会社の資本・税金</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>有形固定資産（建物・備品・車両運搬具・土地）の取得原価の計算（付随費用算入）を理解する</li>
+          <li>定額法（月割計算含む）による減価償却費の計算と、間接法（減価償却累計額）による記帳・売却処理をマスターする</li>
+          <li>株式会社の設立・増資と、株主総会における剰余金の配当・利益準備金の積立て（1/10ルール）を理解する</li>
+          <li>消費税（税抜方式）、法人税等・租税公課、訂正仕訳の3ステップ解法、証憑（領収書・請求書）の読み取りを習得する</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：お店の軽トラックと消費税、そして株式会社のルール</div>
+      <p>
+        セレクトショップが法人化（株式会社タピラボ・セレクト）して、配送用の軽トラック（車両運搬具）を1台買うことになりました。
+        「車両本体は1,150,000円だけど、登録費用や納車費用もかかるの？」「車は毎年古くなって価値が下がるけど、どう帳簿に書くの？」とユウキの疑問は尽きません。
+        さらに出資者（株主）への配当金や、商品価格にかかる10%の消費税、間違えた仕訳の直し方など、社会人・株式会社のリアルな経理ルールをこの章で学びます！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 有形固定資産の取得・減価償却・売却</h2>
+    <p>
+      1年を超えて長く使う目に見える資産を<strong>有形固定資産</strong>といいます（建物 <span class="badge badge-asset">[資]</span>・備品 <span class="badge badge-asset">[資]</span>・車両運搬具 <span class="badge badge-asset">[資]</span>・土地 <span class="badge badge-asset">[資]</span>）。
+    </p>
+    <h3>(1) 取得原価 ＝ 購入代価 ＋ 付随費用</h3>
+    <p>
+      第2章の「仕入諸掛」と同じく、固定資産を手に入れて使える状態にするまでにかかった<strong>付随費用（仲介手数料・登録費用・据付費・引取運賃など）はすべて固定資産の取得原価に含めます</strong>。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4-1：備品の購入と付随費用</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>備品 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td>
+            <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">240,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 本体240,000円（普通預金払い）＋据付費10,000円（現金払い）→ 備品の取得原価は合計 <strong>250,000円</strong>。</div>
+    </div>
+
+    <h3>(2) 減価償却（定額法・月割計算・間接法）</h3>
+    <p>
+      建物・備品・車両運搬具は使ううちに価値が減っていきます（<strong>※土地だけは年数が経っても価値が減らないので減価償却しません！</strong>）。
+      毎年少しずつ価値の減少分を<strong>減価償却費 <span class="badge badge-expense">[費]</span></strong> として費用に計上し、その累計を<strong>減価償却累計額 <span class="badge badge-asset">[資]</span></strong>（資産のマイナス＝評価勘定）に貯めていく方法を<strong>間接法</strong>といいます。
+    </p>
+    <div class="callout-box callout-rule">
+      <div class="callout-title">定額法の公式（月割計算つき）</div>
+      <p style="margin-bottom:4px;">
+        <strong>1年間の減価償却費 ＝ （取得原価 − 残存価額） ÷ 耐用年数</strong><br>
+        ※残存価額がゼロのときは <strong>取得原価 ÷ 耐用年数</strong>（残存価額10%の指示がある場合は <strong>取得原価 × 0.9 ÷ 耐用年数</strong>）。<br>
+        ※期の途中で買った・売ったときは、使った月数分だけ<strong>月割計算（× 使用月数 ÷ 12か月）</strong>を行います！
+      </p>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題4-1：期中取得の月割減価償却と翌期の期中売却（3ステップ）</div>
+      <div class="example-card-body">
+        <p>
+          当社の会計期間は 4/1〜翌3/31 である。20X4年10月1日に車両運搬具 1,200,000円を取得して使用を開始した（定額法・耐用年数5年・残存価額ゼロ・間接法）。<br>
+          ① 20X5年3月31日（第1期決算）の減価償却費と仕訳を求めよ。<br>
+          ② 20X5年6月30日（第2期中）にこの車両を 1,000,000円で売却し、代金は翌月末受取りとした。売却時の仕訳を求めよ。
+        </p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 第1期の月割減価償却（10/1〜3/31＝6か月）：</span> 年額 ＝ 1,200,000 ÷ 5年 ＝ 240,000円。<br>
+            10/1〜3/31は6か月なので、240,000 × 6 ÷ 12 ＝ <strong>120,000円</strong>。</li>
+          <li><span class="step-label">Step 2 第2期の期中売却までの償却（4/1〜6/30＝3か月）：</span> 期首から売った日までの価値減少も計上！<br>
+            240,000 × 3 ÷ 12 ＝ <strong>60,000円</strong>（これを借方に「減価償却費」として書く）。</li>
+          <li><span class="step-label">Step 3 帳簿価額と売却額の比較：</span> 売却直前の帳簿価額 ＝ 取得原価 1,200,000 − 累計額（120,000＋60,000）＝ <strong>1,020,000円</strong>。<br>
+            これを 1,000,000円で売ったので、差額 <strong>20,000円の損（固定資産売却損 <span class="badge badge-expense">[費]</span>）</strong>！</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4-2①：第1期決算整理仕訳（10/1〜3/31の6か月分）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+            <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>チェック：</strong> 年額 240,000 × 6か月 ÷ 12か月 ＝ 120,000円。</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4-2②：第2期中売却仕訳（20X5年6月30日）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+            <td>車両運搬具 <span class="badge badge-asset">[資]</span></td><td class="yen">1,200,000</td>
+          </tr>
+          <tr>
+            <td>減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">60,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>未収入金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>固定資産売却損 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">1,200,000</td>
+            <td>貸方合計</td><td class="yen">1,200,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>チェック：</strong> 借方合計 1,200,000 ＝ 貸方合計 1,200,000。商品以外の売却なので代金は「未収入金」。なお2級（第11章）では定率法・買換え・除却も学びます。</div>
+    </div>
+
+    <h2>2. 株式会社の設立・増資・剰余金の配当</h2>
+    <p>
+      株式会社は「株式」を発行してお金を集めます。集めたお金は原則として<strong>資本金 <span class="badge badge-equity">[純]</span></strong> とします（2級第12章で資本準備金への組入ルールも学びます）。
+    </p>
+    <p>
+      会社が儲けた利益は毎年<strong>繰越利益剰余金 <span class="badge badge-equity">[純]</span></strong> に貯まります。年に1回の株主総会で「そのうちいくらを株主に配当するか」を決議します。このとき会社法では、<strong>配当金として社外に出す金額の 1/10 を「利益準備金 <span class="badge badge-equity">[純]</span>」として会社内に積み立てる</strong>ルールになっています（3級基本ルール；資本金1/4の上限判定は第12章で学習）。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4-3：株式会社の設立・配当決議・配当金支払い</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">1,000,000</td>
+          </tr>
+          <tr>
+            <td>② 繰越利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">220,000</td>
+            <td>未払配当金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>利益準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td>③ 未払配当金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①株式100株を1株10,000円で発行し当座預金に払込み。 ②株主総会で配当200,000円を決議→その1/10＝20,000円を利益準備金へ積立（繰越利益剰余金の取崩し計220,000円）。 ③後日、配当金200,000円を当座預金から支払った。
+      </div>
+    </div>
+
+    <h2>3. 税金（消費税税抜方式・法人税等・租税公課）</h2>
+    <div class="ledger-table">
+      <div class="ledger-caption">表4-1：3級・2級でよく出る3つの税金処理まとめ</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">税金の種類</th>
+            <th style="width:32%;">使う勘定科目</th>
+            <th style="width:48%;">処理のポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>消費税（税抜方式）</strong></td>
+            <td>仮払消費税 <span class="badge badge-asset">[資]</span><br>仮受消費税 <span class="badge badge-liability">[負]</span><br>未払消費税 <span class="badge badge-liability">[負]</span></td>
+            <td>仕入時に払った10%は「仮払消費税」、売上時に預かった10%は「仮受消費税」。決算で差額を計算し、納めるべき差額を<strong>未払消費税</strong>にする。</td>
+          </tr>
+          <tr>
+            <td><strong>法人税・住民税・事業税</strong></td>
+            <td>仮払法人税等 <span class="badge badge-asset">[資]</span><br>法人税、住民税及び事業税 <span class="badge badge-expense">[費]</span><br>未払法人税等 <span class="badge badge-liability">[負]</span></td>
+            <td>期中の中間納付は「仮払法人税等」。決算で年税額が確定したら「法人税、住民税及び事業税（略称：法人税等）」を計上し、中間納付分を引いた残りを<strong>未払法人税等</strong>にする。</td>
+          </tr>
+          <tr>
+            <td><strong>固定資産税・収入印紙・自動車税</strong></td>
+            <td>租税公課 <span class="badge badge-expense">[費]</span></td>
+            <td>法人税以外のビジネス上の税金（印紙代・固定資産税・自動車税など）はすべて「租税公課」で処理。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4-4：税抜方式の消費税（期中＆決算）と法人税等の確定</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">100,000</td>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">110,000</td>
+          </tr>
+          <tr>
+            <td>　 仮払消費税 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>② 売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">165,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">150,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>仮受消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">15,000</td>
+          </tr>
+          <tr>
+            <td>③ 仮受消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">15,000</td>
+            <td>仮払消費税 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>未払消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">5,000</td>
+          </tr>
+          <tr>
+            <td>④ 法人税、住民税及び事業税 <span class="badge badge-expense">[費]</span></td><td class="yen">180,000</td>
+            <td>仮払法人税等 <span class="badge badge-asset">[資]</span></td><td class="yen">70,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>未払法人税等 <span class="badge badge-liability">[負]</span></td><td class="yen">110,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>解説：</strong> ③決算では仮受消費税15,000と仮払消費税10,000を相殺し、差額5,000円を未払消費税に。④年間法人税等180,000円確定、中間納付済70,000円を除いた110,000円を未払法人税等に。</div>
+    </div>
+
+    <h2>4. 訂正仕訳と「証憑（しょうひょう）」の読み方</h2>
+    <h3>(1) 訂正仕訳の黄金3ステップ</h3>
+    <p>帳簿に誤った仕訳をしてしまったとき、消しゴムで消さずに「正しい状態に直す仕訳」を<strong>訂正仕訳</strong>といいます。</p>
+    <div class="example-card">
+      <div class="example-card-header">基本例題4-2：訂正仕訳（「受取手数料」を「売上」と間違えていた場合）</div>
+      <div class="example-card-body">
+        <p><strong>問題：</strong> 現金12,000円を「受取手数料」として受け取ったのに、誤って「（借）現金 12,000 ／（貸）売掛金 12,000」と仕訳していた。訂正仕訳を示しなさい。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 誤仕訳を逆にして打ち消す：</span> （借）売掛金 12,000 ／ （貸）現金 12,000</li>
+          <li><span class="step-label">Step 2 正しい仕訳を書く：</span> （借）現金 12,000 ／ （貸）受取手数料 12,000</li>
+          <li><span class="step-label">Step 3 左右の同じ科目（現金）を相殺して合体！：</span> （借）売掛金 <span class="badge badge-asset">[資]</span> 12,000 ／ （貸）受取手数料 <span class="badge badge-revenue">[収]</span> 12,000</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>(2) 証憑（請求書・領収書・通帳明細）から仕訳を起こす</h3>
+    <p>試験の第1問や第2問では、文章ではなく「請求書」や「領収書」の画像・表がそのまま出題されます。<strong>①誰から誰宛てか（発行者と宛名）、②日付、③但し書き（何の代金か）、④合計金額</strong>の4点を見れば100%解けます！</p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表4-2：証憑の読み取りサンプル（領収書データ → 仕訳への変換）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">証憑の種類</th>
+            <th style="width:45%;">記載内容（読み取るべきポイント）</th>
+            <th style="width:35%;">仕訳の判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>領収書（控えなし原本）</strong></td>
+            <td>宛名：株式会社タピラボ・セレクト 御中<br>金額：￥3,300（税込・消費税10%）<br>但し書き：<strong>宅配便運賃（商品発送分）</strong>として<br>発行：ヤマト運輸／現金払</td>
+            <td>当社負担の発送費！税抜本体3,000円・仮払消費税300円<br>（借）発送費[費] 3,000・仮払消費税[資] 300<br>（貸）現金[資] 3,300</td>
+          </tr>
+          <tr>
+            <td><strong>請求書（当社が受け取った）</strong></td>
+            <td>宛名：株式会社タピラボ・セレクト 御中<br>金額：￥55,000（税抜50,000＋消費税5,000）<br>内容：<strong>事務用チェア 2脚</strong>／翌月25日振込</td>
+            <td>商品以外の購入＋後払い＝未払金！<br>（借）備品[資] 50,000・仮払消費税[資] 5,000<br>（貸）未払金[負] 55,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>「月割計算」の数え間違い：</strong> 例えば「10月1日取得・3月31日決算」なら、10・11・12・1・2・3月の<strong>6か月</strong>です（3−10＋1でなく、指折り数えるのが一番確実！）。</li>
+        <li><strong>「税込価格」からの税抜計算：</strong> 税込 3,300円（税率10%）なら、<strong>3,300 ÷ 1.1 ＝ 3,000円（本体）</strong>、消費税は 300円です。3,300 × 0.1 ＝ 330円としないように注意！</li>
+        <li><strong>剰余金の配当と「利益準備金」：</strong> 配当金が200,000円なら利益準備金はその1/10の20,000円、繰越利益剰余金は<strong>合計220,000円</strong>減少します（200,000円の中に含めないこと）。</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第4章 1ページまとめカード</div>
+      <ul>
+        <li><strong>有形固定資産：</strong> 取得原価＝購入代価＋付随費用。土地以外は定額法で月割減価償却（間接法は <strong>減価償却累計額 <span class="badge badge-asset">[資]</span></strong>）。</li>
+        <li><strong>期中売却：</strong> まず期首〜売却日までの減価償却費を計上し、帳簿価額（原価−累計額）と売価の差額を <strong>固定資産売却損益</strong> にする。</li>
+        <li><strong>株式会社の配当：</strong> <strong>（借）繰越利益剰余金 ／（貸）未払配当金 ＋ 利益準備金（配当の1/10）</strong>。</li>
+        <li><strong>消費税（税抜）：</strong> 払った消費税は <strong>仮払消費税</strong>、預かった消費税は <strong>仮受消費税</strong>。税込額からは <strong>÷ 1.1</strong> で本体を求める。</li>
+        <li><strong>訂正仕訳：</strong> 「誤仕訳の逆」＋「正しい仕訳」を合体して同じ科目を相殺する。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第4章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：有形固定資産の取得・減価償却・売却</div>
+        <p>会計期間 4/1〜翌3/31 の当社について、次の(1)〜(3)の仕訳を示しなさい（定額法・残存価額ゼロ・間接法）。</p>
+        <ol>
+          <li>20X4年7月1日に備品（購入代価580,000円）を購入し、据付費用20,000円とともに当座預金から支払った。</li>
+          <li>20X5年3月31日（決算日）にあたり、上記(1)の備品（耐用年数5年）について月割りで減価償却を行った。</li>
+          <li>20X5年9月30日（翌期中）に、上記(1)の備品を420,000円で売却し、代金は翌月末に受け取ることにした（期首から売却日までの減価償却費も計上すること）。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：株式会社の増資・剰余金の配当・税金</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>増資にあたり新株50株を1株20,000円で発行し、払込金全額が普通預金に入金された（全額資本金とする）。</li>
+          <li>株主総会において、繰越利益剰余金から配当金300,000円を支払うこと、および会社法所定の利益準備金を積み立てることが決議された。</li>
+          <li>決算にあたり、当期の法人税、住民税及び事業税が240,000円と確定した。なお、期中に仮払法人税等として100,000円を納付済みである。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：訂正仕訳と証憑の読み取り</div>
+        <p>次の(1)・(2)の仕訳を答えなさい。</p>
+        <ol>
+          <li>【訂正仕訳】備品200,000円を掛け（翌月払い）で購入した際、誤って「（借）仕入 200,000 ／（貸）買掛金 200,000」と仕訳していたことが判明した。正しい訂正仕訳を示しなさい。</li>
+          <li>【証憑】当社（宛名：株式会社タピラボ）が文具店から受け取った領収書には、「金額 ￥5,500（消費税10%込）、但し書き：事務用封筒代として、現金受領」と書かれていた。税抜方式で仕訳しなさい。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第4章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：有形固定資産の取得・減価償却・売却</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 備品 <span class="badge badge-asset">[資]</span></td><td class="yen">600,000</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">600,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">90,000</td>
+                  <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td>
+                  <td>備品 <span class="badge badge-asset">[資]</span></td><td class="yen">600,000</td>
+                </tr>
+                <tr>
+                  <td>　　減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">60,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>　　未収入金 <span class="badge badge-asset">[資]</span></td><td class="yen">420,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>　　固定資産売却損 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>解説：</strong> (1)580,000＋20,000＝600,000円。(2)年額600,000÷5＝120,000円。7/1〜3/31は9か月なので120,000×9÷12＝90,000円。(3)4/1〜9/30は6か月なので120,000×6÷12＝60,000円。売却時の帳簿価額＝600,000−(90,000＋60,000)＝450,000円。これを420,000円で売ったので30,000円の売却損。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：株式会社の増資・剰余金の配当・税金</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+                  <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">1,000,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 繰越利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">330,000</td>
+                  <td>未払配当金 <span class="badge badge-liability">[負]</span></td><td class="yen">300,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>利益準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">30,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 法人税、住民税及び事業税 <span class="badge badge-expense">[費]</span></td><td class="yen">240,000</td>
+                  <td>仮払法人税等 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>未払法人税等 <span class="badge badge-liability">[負]</span></td><td class="yen">140,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (2)配当300,000円の1/10＝30,000円を利益準備金へ積立。(3)年税額240,000円−中間納付100,000円＝未払法人税等140,000円。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：訂正仕訳と証憑の読み取り</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 備品 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+                  <td>仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">200,000</td>
+                </tr>
+                <tr>
+                  <td>　　買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+                  <td>未払金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 消耗品費 <span class="badge badge-expense">[費]</span></td><td class="yen">5,000</td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">5,500</td>
+                </tr>
+                <tr>
+                  <td>　　仮払消費税 <span class="badge badge-asset">[資]</span></td><td class="yen">500</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>解説：</strong> (1)「買掛金」も「未払金」へ直すのを忘れずに！（逆仕訳：借・買掛金／貸・仕入 ＋ 正仕訳：借・備品／貸・未払金）。(2)税込5,500円 ÷ 1.1 ＝ 本体5,000円（消耗品費）、消費税500円（仮払消費税）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav screen-only" style="margin-top: 18px;">
+      <a href="03_receivables_payables.html">← 第3章：債権・債務・手形</a>
+      <a href="../index.html">目次ポータル</a>
+      <a href="05_trial_balance_adjustments.html">第5章：試算表と決算整理 →</a>
+    </nav>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

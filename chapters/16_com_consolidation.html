@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第16章 連結会計（資本連結・成果連結・連結精算表） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション（印刷時非表示） -->
+    <nav class="chapter-nav screen-only">
+      <a href="15_com_fs_ss.html">← 第15章へ</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="16_com_consolidation">この章を学習完了にする</button>
+      <a href="17_ind_overview_flow.html">第17章へ →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 3：2級商業簿記②</span>
+        <span class="bridge-badge">2級最重点：連結会計</span>
+        <span class="study-time">目安学習時間：95分</span>
+        <span class="cbt-tag">CBT第2問 超頻出</span>
+      </div>
+      <h1>第16章：連結会計 完全攻略（資本連結・成果連結・連結精算表）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>親会社P社と子会社S社を合体させる連結会計の全体像を「タイムテーブル」で整理できる</li>
+          <li>支配獲得日の資本連結（投資と資本の相殺・のれん・非支配株主持分）をマスターする</li>
+          <li>支配獲得後1年目・2年目の「開始仕訳」「のれん償却」「純利益按分」「配当修正」が書ける</li>
+          <li>成果連結（取引高・債権債務・貸倒引当金・未実現利益のダウンストリーム/アップストリーム）と連結精算表を攻略する</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：親会社Pと子会社Sは「お財布ひとつ」の家族！</div>
+      <p>
+        高校2年生のユウキが社長の文具会社「P社」は、かわいいペンケースを作る「S社」の株式を80%買い取って、S社をグループの子会社にしました！
+        法律上はP社とS社は別々の会社ですが、グループ全体で見れば<strong>「ひとつの大きな家族」</strong>です。
+        だから決算のときには、P社とS社の決算書をガッチャンコ（合算）して<strong>連結財務諸表</strong>を作ります。
+        ただし、家族の中でお小遣いをやりとりしたり、お兄ちゃん（P社）が妹（S社）にペンケースを売って儲けた分まで「家族の外部から稼いだ利益」に含めたらおかしなことになりますよね？
+        この「グループ内部の取引や株式関係をきれいサッパリ消して、本当のグループの成績を出すルール」が<strong>連結会計</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 連結の全体像と「連結タイムテーブル」</h2>
+    <p>
+      連結決算は、<strong>① P社とS社の財務諸表を単純合算する → ② 連結修正仕訳（資本連結・成果連結）で内部取引などを消す → ③ 連結財務諸表を完成させる</strong> の3ステップで進みます。
+      その際に頭の中を一発で整理してくれる最強の武器が、次の<strong>タイムテーブル</strong>です！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="連結会計のタイムテーブル（支配獲得日からX1・X2年度）">
+        <defs>
+          <marker id="co-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">S社 純資産のタイムテーブル（P社持分 80% ／ 非支配株主 20%）</text>
+        <line x1="40" y1="68" x2="680" y2="68" stroke="#1E293B" stroke-width="2.2" marker-end="url(#co-arrow)"/>
+
+        <!-- 支配獲得日 -->
+        <circle cx="120" cy="68" r="5" fill="#1D4ED8"/>
+        <text x="120" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8">X0/3/31 支配獲得日</text>
+        <rect x="45" y="82" width="150" height="72" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="120" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本金：600,000</text>
+        <text x="120" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本剰余金：100,000</text>
+        <text x="120" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">利益剰余金：300,000</text>
+        <text x="120" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">計 1,000,000</text>
+
+        <!-- X1年度末 -->
+        <circle cx="360" cy="68" r="5" fill="#0284C7"/>
+        <text x="360" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369A1">X1/3/31（1年目末）</text>
+        <text x="240" y="61" text-anchor="middle" font-size="8.8" font-weight="700" fill="#15803D">利益+200,000 / 配当△50,000</text>
+        <rect x="285" y="82" width="150" height="72" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+        <text x="360" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本金：600,000</text>
+        <text x="360" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本剰余金：100,000</text>
+        <text x="360" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">利益剰余金：450,000</text>
+        <text x="360" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">純増 +150,000</text>
+
+        <!-- X2年度末 -->
+        <circle cx="600" cy="68" r="5" fill="#7C3AED"/>
+        <text x="600" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6D28D9">X2/3/31（2年目末）</text>
+        <text x="480" y="61" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7C3AED">利益+250,000 / 配当△50,000</text>
+        <rect x="525" y="82" width="150" height="72" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="600" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本金：600,000</text>
+        <text x="600" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">資本剰余金：100,000</text>
+        <text x="600" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">利益剰余金：650,000</text>
+        <text x="600" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6D28D9">純増 +200,000</text>
+
+        <text x="360" y="178" text-anchor="middle" font-size="9.5" fill="#475569">※ 支配獲得日のS社株式 900,000円 − (S社純資産 1,000,000 × 80%) ＝ のれん 100,000円（10年償却：年10,000円）</text>
+      </svg>
+      <div class="svg-diagram-caption">図16-1：連結タイムテーブル（P社株式 900,000円・持分80%の例）</div>
+    </div>
+
+    <h2>2. 支配獲得日（X0/3/31）の資本連結</h2>
+    <p>
+      P社がS社株を 900,000円 で買った瞬間に、「P社のS社株式（投資）」と「S社の純資産（資本）」を相殺します。このとき2つの重要アイテムが生まれます。
+    </p>
+    <ul>
+      <li><strong>のれん</strong> <span class="badge badge-asset">[資]</span>：S社純資産のうちP社持分（80%＝800,000円）より <strong>100,000円 高く買った</strong> 差額（ブランド力や技術力への期待料）。逆に安く買えたときは <strong>負ののれん発生益</strong> <span class="badge badge-revenue">[収]</span>（特別利益）になります。</li>
+      <li><strong>非支配株主持分</strong> <span class="badge badge-equity">[純]</span>：S社純資産の残り <strong>20%（200,000円）</strong> は、P社以外の株主（非支配株主）の取り分として純資産の部に表示します。</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題1：支配獲得日（X0/3/31）の投資と資本の相殺消去</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">600,000</td>
+            <td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">900,000</td>
+          </tr>
+          <tr>
+            <td>資本剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">100,000</td>
+            <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td>利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">300,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">1,100,000</td><td>貸方合計</td><td class="yen">1,100,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> S社の資本金・資本剰余金・利益剰余金を借方で全額消し、P社のS社株式を貸方で消す。貸借差額で <strong>のれん 100,000</strong> と <strong>非支配株主持分 200,000</strong> を立てます。</div>
+    </div>
+
+    <h2>3. 支配獲得後（1年目・2年目）の資本連結</h2>
+    <p>
+      連結修正仕訳は<strong>P社やS社の帳簿には書かれず、連結精算表を作るときだけの仕訳</strong>です。だから毎年決算のたびに、前期までに行った修正仕訳を<strong>「開始仕訳」</strong>としてやり直す必要があります！
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2（X1年度・1年目）① 開始仕訳（支配獲得日の投資と資本の相殺）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">600,000</td>
+            <td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">900,000</td>
+          </tr>
+          <tr>
+            <td>資本剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">100,000</td>
+            <td>非支配株主持分当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td>利益剰余金当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">300,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">1,100,000</td><td>貸方合計</td><td class="yen">1,100,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2（X1年度・1年目）② のれん償却・③ S社利益按分・④ 配当修正</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>のれん償却 <span class="badge badge-expense">[費]</span></td><td class="yen">10,000</td>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>非支配株主に帰属する当期純利益 <span class="badge badge-expense">[費]</span></td><td class="yen">40,000</td>
+            <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">40,000</td>
+          </tr>
+          <tr>
+            <td>受取配当金 <span class="badge badge-revenue">[収]</span></td><td class="yen">40,000</td>
+            <td>剰余金の配当 <span class="badge badge-equity">[純]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">10,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">100,000</td><td>貸方合計</td><td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>X1年度末の残高確認：</strong> のれん ＝ 90,000円 ／ 非支配株主持分 ＝ 200,000 ＋ 40,000 − 10,000 ＝ <strong>230,000円</strong>（S社X1末純資産 1,150,000 × 20% と一致！）。</div>
+    </div>
+
+    <h3>2年目（X2年度）の開始仕訳の作り方</h3>
+    <p>
+      2年目（X2年度）に入ると、1年目に登場した P/L科目（<strong>のれん償却</strong>・<strong>非支配株主に帰属する当期純利益</strong>・<strong>受取配当金</strong>）や<strong>剰余金の配当</strong>は、すべて<strong>利益剰余金当期首残高</strong> <span class="badge badge-equity">[純]</span> に合算して引き継ぎます！
+    </p>
+    <div class="journal-entry">
+      <div class="je-header">例題3（X2年度・2年目）① 開始仕訳（1年目の4本を利益剰余金期首で合算）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">600,000</td>
+            <td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">900,000</td>
+          </tr>
+          <tr>
+            <td>資本剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">100,000</td>
+            <td>非支配株主持分当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">230,000</td>
+          </tr>
+          <tr>
+            <td>利益剰余金当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">340,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">1,130,000</td><td>貸方合計</td><td class="yen">1,130,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>開始仕訳 340,000円 の検算：</strong> X1期首300,000 ＋ のれん償却10,000 ＋ NCI利益40,000 ＋ 受取配当40,000 − 剰余金配当50,000 ＝ <strong>340,000円</strong>（のれん 100,000−10,000＝90,000、NCI期首 200,000＋40,000−10,000＝230,000）。</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3（X2年度・2年目）②〜④ 当期分の資本連結仕訳（のれん償却10,000 ／ S社利益250,000×20%＝50,000 ／ 配当50,000）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>のれん償却 <span class="badge badge-expense">[費]</span></td><td class="yen">10,000</td>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>非支配株主に帰属する当期純利益 <span class="badge badge-expense">[費]</span></td><td class="yen">50,000</td>
+            <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td>受取配当金 <span class="badge badge-revenue">[収]</span></td><td class="yen">40,000</td>
+            <td>剰余金の配当 <span class="badge badge-equity">[純]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">10,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">110,000</td><td>貸方合計</td><td class="yen">110,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. 成果連結：取引高・債権債務・貸倒引当金・未実現利益</h2>
+    <p>
+      資本連結の次に、グループ会社間の取引（<strong>成果連結</strong>）を消去します。大きく4つのパーツを押さえましょう。
+    </p>
+    <ol>
+      <li><strong>取引高の相殺</strong>：P社とS社の間の売上・仕入（売上原価）、受取利息・支払利息などを全額消去します。<br>
+        （借）<strong>売上高</strong> <span class="badge badge-revenue">[収]</span> ／ （貸）<strong>売上原価</strong> <span class="badge badge-expense">[費]</span></li>
+      <li><strong>債権・債務の相殺</strong>：売掛金と買掛金、受取手形と支払手形、貸付金と借入金を全額消去します。<br>
+        （借）<strong>買掛金</strong> <span class="badge badge-liability">[負]</span> ／ （貸）<strong>売掛金</strong> <span class="badge badge-asset">[資]</span></li>
+      <li><strong>貸倒引当金の調整</strong>：相殺したグループ間の売掛金などに対して個別に設定していた貸倒引当金を戻します。<br>
+        （借）<strong>貸倒引当金</strong> <span class="badge badge-asset">[資]</span> ／ （貸）<strong>貸倒引当金繰入</strong> <span class="badge badge-expense">[費]</span>
+        （※ 翌期の開始仕訳では、前期末の貸倒引当金調整は <strong>（借）貸倒引当金 ／（貸）利益剰余金当期首残高</strong> になります！）</li>
+      <li><strong>未実現利益の消去（棚卸資産・土地）</strong>：グループ内で売った商品や土地が期末にまだグループ内に残っている場合、その中に含まれる「身内の儲け」を消去します！</li>
+    </ol>
+
+    <h3>棚卸資産・土地の未実現利益：ダウンストリーム vs アップストリーム</h3>
+    <p>
+      未実現利益の消去で最大のヤマ場は、<strong>「誰が誰に売ったか」</strong>によって非支配株主に負担させるかどうかが変わる点です！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表16-1：ダウンストリーム（P→S）とアップストリーム（S→P）の完全比較（P社持分80%・NCI 20%、未実現利益 20,000円の例）</div>
+      <table>
+        <thead>
+          <tr><th>比較項目</th><th>ダウンストリーム（親会社P → 子会社S）</th><th>アップストリーム（子会社S → 親会社P）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>利益を出した会社</strong></td>
+            <td>親会社 P社（P社株主100%のもの）</td>
+            <td>子会社 S社（うち <strong>20%は非支配株主</strong>のもの）</td>
+          </tr>
+          <tr>
+            <td><strong>① 未実現利益の消去仕訳</strong><br>（期末商品に含まれる利益 20,000円）</td>
+            <td>（借）売上原価 20,000 ／（貸）商品 20,000</td>
+            <td>（借）売上原価 20,000 ／（貸）商品 20,000<br>※消去額は同じ<strong>全額 20,000円</strong>！</td>
+          </tr>
+          <tr>
+            <td><strong>② 非支配株主への負担按分</strong></td>
+            <td><strong>不要（仕訳なし）</strong></td>
+            <td>20,000 × 20% ＝ <strong>4,000円</strong> を非支配株主に負担させる！<br>（借）非支配株主持分 4,000 ／（貸）非支配株主に帰属する当期純利益 4,000</td>
+          </tr>
+          <tr>
+            <td><strong>翌期の扱い（商品は翌期売れる！）</strong></td>
+            <td>開始仕訳で利益剰余金期首から引き、当期は実現する：<br>（借）利益剰余金期首 20,000 ／（貸）売上原価 20,000</td>
+            <td>開始仕訳＋実現仕訳に加えて、NCI負担分も戻す：<br>（借）利益剰余金期首 16,000・NCI期首 4,000 ／（貸）売上原価 20,000<br>（借）非支配株主に帰属する当期純利益 4,000 ／（貸）NCI 4,000</td>
+          </tr>
+          <tr>
+            <td><strong>もし「土地」の未実現利益なら？</strong><br>（例：売却益 50,000円）</td>
+            <td>（借）固定資産売却益 50,000 ／（貸）土地 50,000<br>※外部へ売らない限り毎年 <strong>（借）利益剰余金期首 ／（貸）土地</strong> で消し続ける！</td>
+            <td>（借）固定資産売却益 50,000 ／（貸）土地 50,000<br>＋（借）非支配株主持分 10,000 ／（貸）非支配株主に帰属する当期純利益 10,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！未実現利益の計算「利益率」と「付加率」</div>
+      第13章（本支店会計）と同じワナが連結にも出ます！<br>
+      ・P社が「<strong>売上利益率 20%</strong>」で販売 → 未実現利益 ＝ 期末在庫 × <strong>20%</strong><br>
+      ・P社が「<strong>原価に 25% 上乗せ（付加率25%）</strong>」で販売 → 未実現利益 ＝ 期末在庫 × <strong>25 ÷ 125</strong>（＝20%）<br>
+      ※ いずれも、消去するのは「<strong>グループ外にまだ売れていない期末在庫分</strong>」だけです！
+    </div>
+
+    <!-- 5. 連結精算表（A4横向きセクション） -->
+    <section class="landscape-section">
+      <h2 style="margin-bottom:4px;">5. 連結精算表（.consolidation-ws：A4横レイアウト）</h2>
+      <div class="landscape-badge">A4横レイアウト（印刷時は自動で横向きページになります）</div>
+      <p style="font-size:8pt; line-height:1.4; margin:2px 0 4px;">
+        <strong>設定（X1年度・1年目）：</strong> P社はX0期末にS社株80%を900,000円で取得（S社純資産：資本金600,000・利益剰余金400,000 → のれん100,000、10年償却＝年10,000、NCI期首200,000）。S社X1当期純利益200,000（NCI分40,000）、S社配当50,000（P社受取40,000・NCI 10,000）。P→S売上400,000、S社期末商品中の未実現利益20,000（ダウンストリーム）、P社売掛・S社買掛80,000、貸倒引当金2%（1,600円）。
+      </p>
+      <div class="consolidation-ws" style="margin:4px 0;">
+        <table style="font-size:7.7pt; line-height:1.3;">
+          <colgroup>
+            <col class="col-cws-acct">
+            <col class="col-cws-num"><col class="col-cws-num"><col class="col-cws-num">
+            <col class="col-cws-num"><col class="col-cws-num"><col class="col-cws-num">
+          </colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2">勘定科目</th>
+              <th rowspan="2">P社</th>
+              <th rowspan="2">S社</th>
+              <th rowspan="2">合算</th>
+              <th colspan="2">修正・消去</th>
+              <th rowspan="2">連結財務諸表</th>
+            </tr>
+            <tr>
+              <th>借方</th><th>貸方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cws-section"><td colspan="7">【損益計算書】</td></tr>
+            <tr>
+              <td>売上高 <span class="badge badge-revenue">[収]</span></td>
+              <td class="yen">3,000,000</td><td class="yen">1,200,000</td><td class="yen">4,200,000</td>
+              <td class="yen">400,000</td><td class="yen"></td><td class="yen">3,800,000</td>
+            </tr>
+            <tr>
+              <td>売上原価 <span class="badge badge-expense">[費]</span></td>
+              <td class="yen">1,800,000</td><td class="yen">700,000</td><td class="yen">2,500,000</td>
+              <td class="yen">20,000</td><td class="yen">400,000</td><td class="yen">2,120,000</td>
+            </tr>
+            <tr>
+              <td>販売費及び一般管理費 <span class="badge badge-expense">[費]</span></td>
+              <td class="yen">600,000</td><td class="yen">300,000</td><td class="yen">900,000</td>
+              <td class="yen">10,000</td><td class="yen">1,600</td><td class="yen">908,400</td>
+            </tr>
+            <tr>
+              <td>受取配当金 <span class="badge badge-revenue">[収]</span></td>
+              <td class="yen">40,000</td><td class="yen"></td><td class="yen">40,000</td>
+              <td class="yen">40,000</td><td class="yen"></td><td class="yen">0</td>
+            </tr>
+            <tr>
+              <td>当期純利益</td>
+              <td class="yen">640,000</td><td class="yen">200,000</td><td class="yen">840,000</td>
+              <td class="yen">470,000</td><td class="yen">401,600</td><td class="yen">771,600</td>
+            </tr>
+            <tr>
+              <td>非支配株主に帰属する当期純利益</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen"></td>
+              <td class="yen">40,000</td><td class="yen"></td><td class="yen">40,000</td>
+            </tr>
+            <tr class="cws-total">
+              <td>親会社株主に帰属する当期純利益</td>
+              <td class="yen">640,000</td><td class="yen">200,000</td><td class="yen">840,000</td>
+              <td class="yen">510,000</td><td class="yen">401,600</td><td class="yen">731,600</td>
+            </tr>
+
+            <tr class="cws-section"><td colspan="7">【貸借対照表】</td></tr>
+            <tr>
+              <td>諸資産 <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">2,600,000</td><td class="yen">1,250,000</td><td class="yen">3,850,000</td>
+              <td class="yen"></td><td class="yen">80,000</td><td class="yen">3,770,000</td>
+            </tr>
+            <tr>
+              <td>貸倒引当金（控除） <span class="badge badge-asset">[資]</span></td>
+              <td class="yen contra-amount">△20,000</td><td class="yen"></td><td class="yen contra-amount">△20,000</td>
+              <td class="yen">1,600</td><td class="yen"></td><td class="yen contra-amount">△18,400</td>
+            </tr>
+            <tr>
+              <td>商品 <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">300,000</td><td class="yen">200,000</td><td class="yen">500,000</td>
+              <td class="yen"></td><td class="yen">20,000</td><td class="yen">480,000</td>
+            </tr>
+            <tr>
+              <td>S社株式（持分80%） <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">900,000</td><td class="yen"></td><td class="yen">900,000</td>
+              <td class="yen"></td><td class="yen">900,000</td><td class="yen">0</td>
+            </tr>
+            <tr>
+              <td>のれん <span class="badge badge-asset">[資]</span></td>
+              <td class="yen"></td><td class="yen"></td><td class="yen"></td>
+              <td class="yen">100,000</td><td class="yen">10,000</td><td class="yen">90,000</td>
+            </tr>
+            <tr class="cws-total">
+              <td>資産合計</td>
+              <td class="yen">3,780,000</td><td class="yen">1,450,000</td><td class="yen">5,230,000</td>
+              <td class="yen">101,600</td><td class="yen">1,010,000</td><td class="yen">4,321,600</td>
+            </tr>
+            <tr>
+              <td>諸負債 <span class="badge badge-liability">[負]</span></td>
+              <td class="yen">1,000,000</td><td class="yen">300,000</td><td class="yen">1,300,000</td>
+              <td class="yen">80,000</td><td class="yen"></td><td class="yen">1,220,000</td>
+            </tr>
+            <tr>
+              <td>資本金 <span class="badge badge-equity">[純]</span></td>
+              <td class="yen">1,500,000</td><td class="yen">600,000</td><td class="yen">2,100,000</td>
+              <td class="yen">600,000</td><td class="yen"></td><td class="yen">1,500,000</td>
+            </tr>
+            <tr>
+              <td>利益剰余金（期末） <span class="badge badge-equity">[純]</span></td>
+              <td class="yen">1,280,000</td><td class="yen">550,000</td><td class="yen">1,830,000</td>
+              <td class="yen">508,400</td><td class="yen">50,000</td><td class="yen">1,371,600</td>
+            </tr>
+            <tr>
+              <td>非支配株主持分 <span class="badge badge-equity">[純]</span></td>
+              <td class="yen"></td><td class="yen"></td><td class="yen"></td>
+              <td class="yen">10,000</td><td class="yen">240,000</td><td class="yen">230,000</td>
+            </tr>
+            <tr class="cws-total">
+              <td>負債・純資産合計</td>
+              <td class="yen">3,780,000</td><td class="yen">1,450,000</td><td class="yen">5,230,000</td>
+              <td class="yen">1,198,400</td><td class="yen">290,000</td><td class="yen">4,321,600</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:8pt; color:#475569; margin:3px 0 0;">※ 期末利益剰余金の修正消去内訳：借方 508,400円（期首開始400,000 ＋ P/L純利益減少108,400［＝510,000−401,600］）／ 貸方 50,000円（S社配当消去）。</p>
+    </section>
+
+    <h2>6. 連結財務諸表（連結P/L・連結B/S）の仕上げポイント</h2>
+    <p>
+      連結精算表の右端の列をそのまま書き写せば、<strong>連結損益計算書</strong>と<strong>連結貸借対照表</strong>が完成します！
+    </p>
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント：第2問「連結」の得点テクニック</div>
+      <ul>
+        <li><strong>親会社株主に帰属する当期純利益</strong>の検算式：<br>
+          <strong>P社個別利益（S社配当除く）＋ S社利益×持分% − のれん償却 − 未実現利益（ダウン全額／アップ×持分%）＋ 貸倒引当金戻入</strong><br>
+          上の例なら 600,000 ＋ 160,000 − 10,000 − 20,000 ＋ 1,600 ＝ <strong>731,600円</strong> と秒速で検算できます！</li>
+        <li><strong>非支配株主持分</strong>の検算式：<br>
+          <strong>S社期末純資産 × 非支配株主持分% − アップストリーム未実現利益 × 非支配株主持分%</strong></li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第16章 1ページまとめカード</div>
+      <ul>
+        <li><strong>資本連結4点セット：</strong> ①開始仕訳（投資と資本の相殺）→ ②のれん償却 → ③S社純利益の按分 → ④S社配当金の修正。</li>
+        <li><strong>2年目の開始仕訳：</strong> 前期の P/L項目・配当項目はすべて <strong>利益剰余金当期首残高</strong> にまとめて引き継ぐ。</li>
+        <li><strong>成果連結：</strong> 売上/仕入・売掛/買掛・貸倒引当金を相殺。未実現利益は<strong>ダウンストリーム＝NCI負担なし</strong>、<strong>アップストリーム＝NCIにも持分%負担</strong>！</li>
+        <li><strong>表示：</strong> 連結P/L末尾は <strong>当期純利益 − 非支配株主に帰属する当期純利益 ＝ 親会社株主に帰属する当期純利益</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第16章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：支配獲得日の資本連結（負ののれんを含む）</div>
+        <p>P社はX0年3月31日に、S社の発行済株式の <strong>70%</strong> を <strong>500,000円</strong> で取得し支配を獲得した。同日現在のS社の純資産は、資本金 400,000円、資本剰余金 100,000円、利益剰余金 300,000円 であった。支配獲得日の連結修正仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：支配獲得後1年目・2年目の資本連結</div>
+        <p>P社はX0年3月31日にS社株式の <strong>80%</strong> を <strong>700,000円</strong> で取得した（同日のS社純資産：資本金 500,000円、利益剰余金 300,000円、のれんは5年定額償却）。X1年度（1年目）のS社当期純利益は 150,000円、配当金は 40,000円 であった。<br>
+        (1) X1年度の連結修正仕訳（4本）を示しなさい。<br>
+        (2) X2年度（2年目）の開始仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：アップストリームの未実現利益消去と貸倒引当金</div>
+        <p>P社（S社持分 <strong>80%</strong>）は、X1年度中にS社から商品を仕入れており（アップストリーム）、P社の期末商品在庫のうちS社仕入分が 150,000円（S社は売価の <strong>20%</strong> の利益を乗せている）ある。また、P社とS社の間で売掛金・買掛金 100,000円 が残っており、債権者側は <strong>3%</strong> の貸倒引当金を設定している。X1年度の成果連結の修正仕訳を示しなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第16章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：支配獲得日の資本連結（負ののれん）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>S社純資産計 ＝ 800,000円。P社持分（70%）＝ 560,000円。取得原価 500,000円 ＜ 560,000円 なので、差額 <strong>60,000円</strong> は <strong>負ののれん発生益</strong>（特別利益）になります。非支配株主持分 ＝ 800,000 × 30% ＝ 240,000円。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">400,000</td><td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td></tr>
+                <tr><td>資本剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">100,000</td><td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">240,000</td></tr>
+                <tr><td>利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">300,000</td><td>負ののれん発生益 <span class="badge badge-revenue">[収]</span></td><td class="yen">60,000</td></tr>
+                <tr class="je-total"><td>借方合計</td><td class="yen">800,000</td><td>貸方合計</td><td class="yen">800,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：支配獲得後1年目・2年目の資本連結</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>のれん ＝ 700,000 − (800,000 × 80%) ＝ <strong>60,000円</strong>（年償却 60,000 ÷ 5 ＝ <strong>12,000円</strong>）。NCI期首 ＝ 800,000 × 20% ＝ <strong>160,000円</strong>。</p>
+          <div class="journal-entry">
+            <div class="je-header">(1) X1年度（1年目）の連結修正仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">500,000</td><td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">700,000</td></tr>
+                <tr><td>利益剰余金当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">300,000</td><td>非支配株主持分当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">160,000</td></tr>
+                <tr><td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">60,000</td><td></td><td class="yen"></td></tr>
+                <tr><td>のれん償却 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td><td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">12,000</td></tr>
+                <tr><td>非支配株主に帰属する当期純利益 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td><td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">30,000</td></tr>
+                <tr><td>受取配当金 <span class="badge badge-revenue">[収]</span></td><td class="yen">32,000</td><td>剰余金の配当 <span class="badge badge-equity">[純]</span></td><td class="yen">40,000</td></tr>
+                <tr><td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">8,000</td><td></td><td class="yen"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">(2) X2年度（2年目）の開始仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">500,000</td><td>S社株式 <span class="badge badge-asset">[資]</span></td><td class="yen">700,000</td></tr>
+                <tr><td>利益剰余金当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">334,000</td><td>非支配株主持分当期首残高 <span class="badge badge-equity">[純]</span></td><td class="yen">182,000</td></tr>
+                <tr><td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">48,000</td><td></td><td class="yen"></td></tr>
+                <tr class="je-total"><td>借方合計</td><td class="yen">882,000</td><td>貸方合計</td><td class="yen">882,000</td></tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>検算：</strong> 利益剰余金期首＝300,000＋12,000＋30,000＋32,000−40,000＝334,000 ／ のれん＝60,000−12,000＝48,000 ／ NCI期首＝160,000＋30,000−8,000＝182,000。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：アップストリームの未実現利益消去と貸倒引当金</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>・未実現利益 ＝ 150,000 × 20% ＝ <strong>30,000円</strong>。アップストリームなので、うち非支配株主分（20% ＝ <strong>6,000円</strong>）を負担させます。<br>
+             ・貸倒引当金 ＝ 100,000 × 3% ＝ <strong>3,000円</strong>。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td><td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td></tr>
+                <tr><td>非支配株主持分 <span class="badge badge-equity">[純]</span></td><td class="yen">6,000</td><td>非支配株主に帰属する当期純利益 <span class="badge badge-expense">[費]</span></td><td class="yen">6,000</td></tr>
+                <tr><td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">100,000</td><td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td></tr>
+                <tr><td>貸倒引当金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000</td><td>貸倒引当金繰入 <span class="badge badge-expense">[費]</span></td><td class="yen">3,000</td></tr>
+                <tr class="je-total"><td>借方合計</td><td class="yen">139,000</td><td>貸方合計</td><td class="yen">139,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

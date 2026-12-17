@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第23章 直接原価計算とCVP分析（損益分岐点） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="22_ind_standard_costing.html">← 第22章 前の章</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="23_ind_direct_cvp">この章を学習完了にする</button>
+      <a href="24_ind_hq_factory_fs.html">第24章 次の章 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 5：2級工業簿記②</span>
+        <span class="bridge-badge">第17章〜22章 → 第23章 利益計画とCVP</span>
+        <span class="study-time">目安学習時間：75分</span>
+        <span class="cbt-tag">CBT第5問 最頻出</span>
+      </div>
+      <h1>第23章：直接原価計算とCVP分析（損益分岐点）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>全部原価計算と直接原価計算の損益計算書（P/L）の違いと「貢献利益」の意味を説明できる</li>
+          <li>「固定費調整」の公式を使って、直接原価計算の営業利益から全部原価計算の営業利益（またはその逆）を導ける</li>
+          <li>高校数学の一次関数 <code>y = ax + b</code> を使ってCVP分析（損益分岐点・目標営業利益/率・安全余裕率・損益分岐点比率）を計算できる</li>
+          <li>高低点法によって総原価を変動費と固定費に分解（固変分解）できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭タピオカ屋台の「何杯売ればトントン？」</div>
+      <p>
+        文化祭でタピオカドリンクのお店を出すことになったミサキたち。1杯2,000円（文化祭特別セット価格！）で売るとき、1杯作るごとに必ずかかる材料費やカップ代が<strong>1,000円（＝変動費）</strong>、一方、売れても売れなくてもかかるテントや製氷機のレンタル料が<strong>500,000円（＝固定費）</strong>だとします。<br>
+        「1杯売るたびに1,000円ずつ手元に残る（＝<strong>貢献利益</strong>）から、レンタル代500,000円を回収するには<strong>500杯売ればトントン（損益分岐点）</strong>、800杯売れば300,000円の黒字になるね！」<br>
+        このように<strong>原価を変動費と固定費にわけて、未来の利益を予測する最強の経営ツール</strong>が、この章の<strong>直接原価計算</strong>と<strong>CVP分析</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 全部原価計算 vs 直接原価計算（P/Lの決定的な違い）</h2>
+    <p>
+      これまで第17章〜第22章で学んできた原価計算は、変動製造原価も固定製造原価もすべて製品1個あたりの原価に含める<strong>全部原価計算</strong>でした。これに対して、<strong>直接原価計算</strong>では<strong>「変動製造原価だけ」を製品原価に含め、固定製造原価は作った数に関係なく全額その期の費用として計上</strong>します。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題23-1：全部原価計算と直接原価計算のP/L作成（在庫が増えたケース）</div>
+      <div class="example-card-body">
+        <p>次の月間データに基づき、全部原価計算と直接原価計算それぞれの損益計算書（P/L）を作成しなさい。</p>
+        <ul>
+          <li>生産・販売量：期首製品 0個、当月生産 <strong>1,000個</strong>、当月販売 <strong>800個</strong>、期末製品 <strong>200個</strong></li>
+          <li>販売単価：<strong>＠2,000円</strong>（売上高 1,600,000円）</li>
+          <li>変動製造原価：<strong>＠800円/個</strong> ／ 変動販売費：<strong>＠200円/個</strong></li>
+          <li>固定製造原価：<strong>300,000円/月</strong>（1,000個で割ると＠300円/個） ／ 固定販管費：<strong>200,000円/月</strong></li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 製品1個あたりの原価を計算：</span>
+            ・全部原価計算：＠800円（変動）＋ ＠300円（固定）＝ <strong>＠1,100円/個</strong><br>
+            ・直接原価計算：＠800円（変動のみ）＝ <strong>＠800円/個</strong>
+          </li>
+          <li><span class="step-label">Step 2 売上原価と期末在庫を計算：</span>
+            ・全部原価計算：当期製造 1,100,000円 − 期末製品 220,000円(200×1,100) ＝ 売上原価 <strong>880,000円</strong><br>
+            ・直接原価計算：当期変動製造 800,000円 − 期末製品 160,000円(200×800) ＝ 変動売上原価 <strong>640,000円</strong>
+          </li>
+          <li><span class="step-label">Step 3 営業利益を算出して比較：</span>
+            全部の営業利益は <strong>360,000円</strong>、直接の営業利益は <strong>300,000円</strong> となり、60,000円の差が出ます！
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="fs-card fs-pl">
+        <div class="fs-header">
+          <div class="fs-title">全部原価計算 P/L</div>
+          <div class="fs-subtitle"><span>財務会計用（外部報告）</span><span>（単位：円）</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>科目</th><th class="num">金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ⅰ 売上高（800個×＠2,000）</td><td class="yen">1,600,000</td></tr>
+            <tr><td>Ⅱ 売上原価</td><td class="yen"></td></tr>
+            <tr><td class="fs-indent-1">期首製品棚卸高</td><td class="yen">0</td></tr>
+            <tr><td class="fs-indent-1">当期製品製造原価</td><td class="yen">1,100,000</td></tr>
+            <tr><td class="fs-indent-1">期末製品棚卸高</td><td class="yen contra-amount">△220,000</td></tr>
+            <tr><td class="fs-indent-1">売上原価合計（800×＠1,100）</td><td class="yen">880,000</td></tr>
+            <tr class="fs-profit-row"><td>売上総利益</td><td class="yen">720,000</td></tr>
+            <tr><td>Ⅲ 販売費及び一般管理費（16万＋20万）</td><td class="yen">360,000</td></tr>
+            <tr class="fs-total-row"><td>営業利益</td><td class="yen">360,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fs-card fs-pl">
+        <div class="fs-header">
+          <div class="fs-title">直接原価計算 P/L</div>
+          <div class="fs-subtitle"><span>管理会計用（社内計画）</span><span>（単位：円）</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>科目</th><th class="num">金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ⅰ 売上高（800個×＠2,000）</td><td class="yen">1,600,000</td></tr>
+            <tr><td>Ⅱ 変動売上原価（800×＠800）</td><td class="yen">640,000</td></tr>
+            <tr class="fs-profit-row"><td>変動製造マージン</td><td class="yen">960,000</td></tr>
+            <tr><td>Ⅲ 変動販売費（800×＠200）</td><td class="yen">160,000</td></tr>
+            <tr class="fs-profit-row"><td>貢献利益（800×＠1,000）</td><td class="yen">800,000</td></tr>
+            <tr><td>Ⅳ 固定費（製造30万＋販管20万）</td><td class="yen">500,000</td></tr>
+            <tr class="fs-total-row"><td>営業利益</td><td class="yen">300,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>2. 固定費調整（全部と直接の営業利益をつなぐ橋）</h2>
+    <p>
+      なぜ全部原価計算のほうが<strong>60,000円だけ営業利益が多くなった</strong>のでしょうか？それは、売れ残った<strong>期末製品200個</strong>の中に、固定製造原価 200個 × ＠300円 ＝ <strong>60,000円</strong> が「資産（B/Sの在庫）」として含まれ、今期の費用にならずに翌期へ持ち越されたからです！<br>
+      逆に言えば、<strong>直接原価計算は財務諸表（外部報告）には使えないため、決算で全部原価計算の利益に直す「固定費調整」が必要</strong>になります。
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="固定費調整の仕組みボックス図">
+        <defs>
+          <marker id="arr-23-f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E3A8A"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">固定費調整の公式（直接原価計算 → 全部原価計算）</text>
+
+        <rect x="20" y="42" width="165" height="64" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="102" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">直接原価計算</text>
+        <text x="102" y="83" text-anchor="middle" font-size="10.5" fill="#1E293B">営業利益</text>
+        <text x="102" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">300,000円</text>
+
+        <line x1="185" y1="74" x2="215" y2="74" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arr-23-f)"/>
+
+        <rect x="219" y="42" width="135" height="64" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="286" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">＋ 期末固定加工費</text>
+        <text x="286" y="79" text-anchor="middle" font-size="9.5" fill="#1E293B">（翌期へ繰り延べ）</text>
+        <text x="286" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">＋ 60,000円</text>
+
+        <line x1="354" y1="74" x2="384" y2="74" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arr-23-f)"/>
+
+        <rect x="388" y="42" width="135" height="64" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+        <text x="455" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">− 期首固定加工費</text>
+        <text x="455" y="79" text-anchor="middle" font-size="9.5" fill="#1E293B">（前期から持越）</text>
+        <text x="455" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">− 0円</text>
+
+        <line x1="523" y1="74" x2="553" y2="74" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arr-23-f)"/>
+
+        <rect x="557" y="42" width="143" height="64" rx="7" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.5"/>
+        <text x="628" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">全部原価計算</text>
+        <text x="628" y="83" text-anchor="middle" font-size="10.5" fill="#1E293B">営業利益</text>
+        <text x="628" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">360,000円</text>
+
+        <text x="360" y="135" text-anchor="middle" font-size="9.5" fill="#475569">※仕掛品と製品の両方に棚卸在庫がある場合は、それぞれの期首・期末に含まれる固定加工費を合計して調整します。</text>
+      </svg>
+      <div class="svg-diagram-caption">図23-1：固定費調整の仕組み（直接営業利益 ＋ 期末固定加工費 − 期首固定加工費 ＝ 全部営業利益）</div>
+    </div>
+
+    <h2>3. 高校数学の一次関数 <code>y = ax + b</code> で理解するCVP分析</h2>
+    <p>
+      <strong>CVP分析</strong>とは、<strong>Cost（原価）・Volume（操業度・販売量）・Profit（利益）</strong>の頭文字をとった分析法です。実はこれ、高校数学の<strong>一次関数 <code>y = ax + b</code> の交点を求めるだけ</strong>で100%解けます！
+    </p>
+    <p>例題23-1のデータ（販売単価 <strong>p = 2,000円</strong>、単位変動費 <strong>v = 800 + 200 = 1,000円</strong>、固定費合計 <strong>F = 300,000 + 200,000 = 500,000円</strong>）を一次関数にしてみましょう。</p>
+    <ul>
+      <li><strong>売上高線</strong>：<strong>y = 2,000 x</strong>（傾き 2,000、切片 0）</li>
+      <li><strong>総原価線</strong>：<strong>y = 1,000 x + 500,000</strong>（傾き 1,000、切片＝固定費 500,000）</li>
+      <li><strong>営業利益</strong>：<strong>売上高 − 総原価 ＝ (2,000 − 1,000) x − 500,000 ＝ 1,000 x − 500,000</strong></li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="cvp-svg" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CVP分析 損益分岐点グラフ">
+        <defs>
+          <marker id="c23-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+
+        <text x="340" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">一次関数で読む CVP図表（例題23-1のグラフ）</text>
+
+        <!-- Axes: Origin (90, 255) -->
+        <line x1="90" y1="255" x2="565" y2="255" stroke="#1E293B" stroke-width="2" marker-end="url(#c23-arr)"/>
+        <line x1="90" y1="265" x2="90" y2="38" stroke="#1E293B" stroke-width="2" marker-end="url(#c23-arr)"/>
+        <text x="572" y="259" font-size="10" font-weight="700" fill="#1E293B">販売量 x（個）</text>
+        <text x="84" y="42" text-anchor="end" font-size="10" font-weight="700" fill="#1E293B">金額 y（円）</text>
+
+        <!-- Scale:
+             x: 0 -> 90, 500個 -> 315 (0.45px/個), 800個 -> 450, 1000個 -> 540
+             y: 0 -> 255, 50万円 -> 195 (1.2px/万円), 100万円 -> 135, 160万円 -> 63, 130万円(総原価 at 800) -> 99
+        -->
+
+        <!-- Loss triangle: (90,255) -> (90,195) -> (315,135) -->
+        <polygon points="90,255 90,195 315,135" fill="#FEE2E2" opacity="0.55"/>
+        <!-- Profit triangle: (315,135) -> (450,63) -> (450,99) -->
+        <polygon points="315,135 450,63 450,99" fill="#DCFCE7" opacity="0.65"/>
+
+        <!-- Fixed cost line: y = 195 (500,000円) -->
+        <line x1="90" y1="195" x2="535" y2="195" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="84" y="199" text-anchor="end" font-size="9.5" font-weight="700" fill="#D97706">500,000</text>
+        <text x="540" y="199" font-size="9.5" font-weight="700" fill="#D97706">固定費 y=50万</text>
+
+        <!-- Total cost line: (90,195) -> (525,79) passing through BEP(315,135) and (450,99) -->
+        <line x1="90" y1="195" x2="525" y2="79" stroke="#DC2626" stroke-width="2.3"/>
+        <text x="530" y="83" font-size="9.5" font-weight="700" fill="#DC2626">総原価 y=1,000x+50万</text>
+
+        <!-- Sales line: (90,255) -> (495,39) passing through BEP(315,135) and (450,63) -->
+        <line x1="90" y1="255" x2="495" y2="39" stroke="#15803D" stroke-width="2.5"/>
+        <text x="500" y="43" font-size="10" font-weight="800" fill="#15803D">売上高 y=2,000x</text>
+
+        <!-- BEP drop lines (315, 135) -->
+        <line x1="315" y1="135" x2="315" y2="255" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="90" y1="135" x2="315" y2="135" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="315" cy="135" r="5" fill="#1E3A8A"/>
+        <text x="307" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#1E3A8A">損益分岐点（BEP）</text>
+        <text x="84" y="139" text-anchor="end" font-size="9" font-weight="700" fill="#1E3A8A">1,000,000</text>
+        <text x="315" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">BEP 500個</text>
+
+        <!-- Actual sales (450, 63) -->
+        <line x1="450" y1="63" x2="450" y2="255" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="90" y1="63" x2="450" y2="63" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+        <circle cx="450" cy="63" r="4.5" fill="#15803D"/>
+        <text x="84" y="67" text-anchor="end" font-size="9" font-weight="700" fill="#15803D">1,600,000</text>
+        <text x="450" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">実際 800個</text>
+
+        <!-- Safety margin bracket -->
+        <line x1="319" y1="286" x2="446" y2="286" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="319" y1="280" x2="319" y2="292" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="446" y1="280" x2="446" y2="292" stroke="#15803D" stroke-width="1.8"/>
+        <text x="382" y="304" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">安全余裕 300個（600,000円 / 37.5%）</text>
+
+        <!-- Area labels -->
+        <text x="165" y="218" font-size="10" font-weight="700" fill="#B91C1C">損失エリア</text>
+        <line x1="396" y1="56" x2="422" y2="88" stroke="#15803D" stroke-width="1.2"/>
+        <text x="392" y="50" text-anchor="end" font-size="9.5" font-weight="800" fill="#15803D">営業利益</text>
+        <text x="392" y="63" text-anchor="end" font-size="9.5" font-weight="800" fill="#15803D">300,000円</text>
+      </svg>
+      <div class="svg-diagram-caption">図23-2：CVP図表（一次関数 y = 2,000x と y = 1,000x + 500,000 の交点＝損益分岐点）</div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表23-1：CVP分析の必須公式まとめ（例題23-1の数値で確認）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>指標名</th>
+            <th>公式</th>
+            <th>例題23-1での計算例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>貢献利益率</strong></td>
+            <td>(販売単価 − 単位変動費) ÷ 販売単価</td>
+            <td>(2,000 − 1,000) ÷ 2,000 ＝ <strong>50%</strong>（0.50）</td>
+          </tr>
+          <tr>
+            <td><strong>損益分岐点販売量</strong></td>
+            <td>固定費 ÷ 単位あたり貢献利益</td>
+            <td>500,000 ÷ 1,000 ＝ <strong>500個</strong></td>
+          </tr>
+          <tr>
+            <td><strong>損益分岐点売上高</strong></td>
+            <td>固定費 ÷ 貢献利益率</td>
+            <td>500,000 ÷ 0.50 ＝ <strong>1,000,000円</strong></td>
+          </tr>
+          <tr>
+            <td><strong>目標営業利益達成売上高</strong></td>
+            <td>(固定費 ＋ 目標営業利益) ÷ 貢献利益率</td>
+            <td>目標利益30万円 → (50万＋30万) ÷ 0.50 ＝ <strong>1,600,000円</strong></td>
+          </tr>
+          <tr>
+            <td><strong>目標営業利益率達成売上高</strong></td>
+            <td>固定費 ÷ (貢献利益率 − 目標営業利益率)</td>
+            <td>目標利益率25% → 50万 ÷ (0.50 − 0.25) ＝ <strong>2,000,000円</strong></td>
+          </tr>
+          <tr>
+            <td><strong>損益分岐点比率</strong></td>
+            <td>損益分岐点売上高 ÷ 実際（計画）売上高</td>
+            <td>1,000,000 ÷ 1,600,000 ＝ <strong>62.5%</strong>（低いほど安全）</td>
+          </tr>
+          <tr>
+            <td><strong>安全余裕率</strong></td>
+            <td>(実際売上高 − 損益分岐点売上高) ÷ 実際売上高</td>
+            <td>600,000 ÷ 1,600,000 ＝ <strong>37.5%</strong>（高いほど安全）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">超便利な検算式：損益分岐点比率 ＋ 安全余裕率 ＝ 100%！</div>
+      <p style="margin:0;">
+        さらに、<strong>売上高営業利益率 ＝ 貢献利益率 × 安全余裕率</strong> という魔法の公式も成り立ちます！（例：50% × 37.5% ＝ <strong>18.75%</strong> ＝ 営業利益300,000 ÷ 売上高1,600,000）
+      </p>
+    </div>
+
+    <h2>4. 高低点法（こうていてんほう）による固変分解</h2>
+    <p>
+      実際の工場では、電気代や修繕費のように「変動費と固定費が混ざった費用（準変動費）」があります。過去の月別実績データから変動費率と固定費を切り分ける（＝<strong>固変分解</strong>）最もポピュラーな方法が<strong>高低点法</strong>です。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題23-2：高低点法で変動費率と固定費を求める</div>
+      <div class="example-card-body">
+        <p>過去4か月の直接作業時間と製造間接費実績（1月：400時間・680,000円、2月：<strong>700時間・890,000円</strong>、3月：<strong>300時間・570,000円</strong>、4月：550時間・745,000円）から、高低点法により変動費率と月間固定費を求めなさい。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 操業度（時間）の最高点と最低点を選ぶ：</span> 最高＝2月（700時間・890,000円）、最低＝3月（300時間・570,000円）</li>
+          <li><span class="step-label">Step 2 傾き（変動費率）を求める：</span> (890,000 − 570,000) ÷ (700 − 300) ＝ 320,000円 ÷ 400時間 ＝ <strong>＠800円/時間</strong></li>
+          <li><span class="step-label">Step 3 切片（月間固定費）を求める：</span> 890,000 − 800 × 700 ＝ <strong>330,000円</strong>（最低点でも確認：570,000 − 800×300 ＝ 330,000円）</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！選ぶのは「金額」ではなく「操業度（時間・個数）」の最高・最低！</div>
+      <p style="margin:0;">
+        高低点法では、必ず<strong>横軸（操業度・生産量・作業時間）の最大値と最小値</strong>を選んでください。金額がたまたま一番高い月・安い月を選んでしまうのが定番の引っ掛けパターンです！
+      </p>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第23章 1ページまとめカード</div>
+      <ul>
+        <li><strong>直接原価計算P/L</strong>：売上高 − 変動売上原価 ＝ 変動製造マージン − 変動販売費 ＝ <strong>貢献利益</strong> − 固定費 ＝ 営業利益。</li>
+        <li><strong>固定費調整</strong>：全部営業利益 ＝ 直接営業利益 ＋ 期末在庫の固定加工費 − 期首在庫の固定加工費。</li>
+        <li><strong>CVP分析</strong>：BEP売上高 ＝ 固定費 ÷ 貢献利益率。安全余裕率 ＝ 100% − 損益分岐点比率。</li>
+        <li><strong>高低点法</strong>：「操業度」の最高点と最低点の差から変動費率（傾き）を出し、残りで固定費（切片）を求める。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第23章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：全部原価計算・直接原価計算と固定費調整</div>
+        <p>次の資料から、(1) 直接原価計算による営業利益、(2) 全部原価計算による営業利益、(3) 固定費調整の式による一致確認を示しなさい。</p>
+        <ul>
+          <li>製品データ：販売単価 ＠3,000円 ／ 変動製造原価 ＠1,200円 ／ 変動販売費 ＠300円 ／ 固定製造原価 400,000円（正常生産量 1,000個につき＠400円）／ 固定販管費 250,000円</li>
+          <li>数量データ：期首製品 100個 ／ 当月生産 1,000個 ／ 当月販売 900個 ／ 期末製品 200個（仕掛品は期首・期末とも0個）</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：CVP分析（損益分岐点・目標営業利益率・安全余裕率）</div>
+        <p>製品Y（販売単価 ＠2,500円、単位あたり変動費 ＠1,500円、月間固定費 600,000円）について、次の各問に答えなさい。</p>
+        <ol>
+          <li>損益分岐点販売量と損益分岐点売上高を求めなさい。</li>
+          <li>売上高営業利益率 <strong>15%</strong> を達成するために必要な売上高を求めなさい。</li>
+          <li>当月の実際売上高が <strong>2,000,000円（800個）</strong> であったときの損益分岐点比率と安全余裕率を求めなさい。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：高低点法による固変分解</div>
+        <p>次の4か月分の機械運転時間と修繕費のデータから、高低点法により変動費率と月間固定費を求めなさい。</p>
+        <ul>
+          <li>4月：600時間・920,000円 ／ 5月：<strong>800時間・1,080,000円</strong> ／ 6月：700時間・1,100,000円（突発修繕あり）／ 7月：<strong>500時間・810,000円</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第23章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：全部原価計算・直接原価計算と固定費調整</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：(1) 直接営業利益 700,000円 ／ (2) 全部営業利益 740,000円 ／ (3) 差額 ＋40,000円</strong></p>
+          <p>
+            <strong>(1) 直接原価計算：</strong><br>
+            売上高 2,700,000円 − 変動売上原価 1,080,000円(900×1,200) − 変動販売費 270,000円(900×300) ＝ 貢献利益 <strong>1,350,000円</strong><br>
+            貢献利益 1,350,000円 − 固定費 650,000円(400,000＋250,000) ＝ <strong>700,000円</strong><br>
+            <strong>(2) 全部原価計算：</strong><br>
+            製品単位原価 ＝ 1,200 ＋ 400 ＝ ＠1,600円 → 売上原価 1,440,000円(900×1,600) → 売上総利益 1,260,000円 − 販管費 520,000円(270,000＋250,000) ＝ <strong>740,000円</strong><br>
+            <strong>(3) 固定費調整：</strong><br>
+            直接営業利益 700,000 ＋ 期末固定製造原価 80,000(200×400) − 期首固定製造原価 40,000(100×400) ＝ <strong>740,000円</strong>（完全一致！）
+          </p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：CVP分析</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：(1) 600個・1,500,000円 ／ (2) 2,400,000円 ／ (3) 損益分岐点比率 75%・安全余裕率 25%</strong></p>
+          <p>
+            単位あたり貢献利益 ＝ 2,500 − 1,500 ＝ 1,000円（貢献利益率 ＝ 1,000 ÷ 2,500 ＝ <strong>40%</strong>）<br>
+            <strong>(1)</strong> BEP販売量 ＝ 600,000 ÷ 1,000 ＝ <strong>600個</strong> ／ BEP売上高 ＝ 600,000 ÷ 0.40 ＝ <strong>1,500,000円</strong><br>
+            <strong>(2)</strong> 目標営業利益率15%：600,000 ÷ (0.40 − 0.15) ＝ 600,000 ÷ 0.25 ＝ <strong>2,400,000円</strong>（960個）<br>
+            <strong>(3)</strong> 損益分岐点比率 ＝ 1,500,000 ÷ 2,000,000 ＝ <strong>75%</strong> ／ 安全余裕率 ＝ 100% − 75% ＝ <strong>25%</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：高低点法による固変分解</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：変動費率 ＠900円/時間 ／ 月間固定費 360,000円</strong></p>
+          <p>
+            6月は金額は最大ですが、操業度（700時間）は最大ではありません！<br>
+            操業度の最高点＝5月（800時間・1,080,000円）、最低点＝7月（500時間・810,000円）。<br>
+            ・変動費率 ＝ (1,080,000 − 810,000) ÷ (800 − 500) ＝ 270,000 ÷ 300 ＝ <strong>＠900円/時間</strong><br>
+            ・月間固定費 ＝ 1,080,000 − 900 × 800 ＝ <strong>360,000円</strong>（7月で確認：810,000 − 900×500 ＝ 360,000円）
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

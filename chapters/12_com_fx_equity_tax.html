@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12章 外貨建取引・引当金・純資産・税金 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="11_com_fixed_assets_lease.html">← 第11章：固定資産・リース取引</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="12_com_fx_equity_tax">この章を学習完了にする</button>
+      <a href="13_com_branch_mfg.html">第13章：本支店会計と製造業会計 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 2：2級商業簿記①</span>
+        <span class="bridge-badge">3級→2級 ブリッジ解説</span>
+        <span class="study-time">目安学習時間：75分</span>
+        <span class="cbt-tag">CBT第1問・第2問・第3問 頻出</span>
+      </div>
+      <h1>第12章：外貨建取引・引当金・純資産・税金</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>外貨建取引（HR・CR換算と為替差損益）および為替予約の「振当処理（直々差額・直先差額）」をタイムテーブルで解ける</li>
+          <li>2級の各種引当金（賞与・退職給付・商品保証・修繕引当金）の計上と取崩しができる</li>
+          <li>株式会社の純資産（増資・準備金1/10＆資本金1/4上限ルール・吸収合併パーチェス法）と法人税等・消費税（税込/税抜）を処理できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：海外通販の「円安ショック」を為替予約で防ぐ！</div>
+      <p>
+        海外のグッズを「100ドル」で注文したとき、注文時は1ドル＝140円（14,000円）だったのに、請求日には1ドル＝150円（15,000円）になって大損することがあります。これが<strong>外貨建取引の為替差損益</strong>です。
+        「それなら、今のうちに『来月1ドル＝146円で両替する約束』をしちゃおう！」というのが<strong>為替予約</strong>！
+        さらに第12章では、Part 2の総仕上げとして、2級の4つの引当金、会社の資本金・配当ルール、法人税・消費税の2級ポイントを一気に完成させます。
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 外貨建取引（HR/CR換算と為替差損益）</h2>
+    <p>
+      外国通貨（ドルなど）で行った取引も、日本の帳簿には<strong>日本円に換算して記録</strong>します。使う為替レートは次の2種類です。
+    </p>
+    <ul>
+      <li><strong>取引発生時（HR：Historical Rate）：</strong> 商品を売った・買った日の直物為替相場で換算。</li>
+      <li><strong>決済時・決算時（CR：Current Rate）：</strong> 決済日のレートや決算日のレートで換算し、発生時との差額を <strong>為替差損 <span class="badge badge-expense">[費]</span></strong> または <strong>為替差益 <span class="badge badge-revenue">[収]</span></strong> にします（売掛金・買掛金・貸付金・借入金などの外貨建金銭債権債務は決算時にCRで換算替え！）。</li>
+    </ul>
+
+    <h2>2. 為替予約の振当処理（直々差額と直先差額）</h2>
+    <p>
+      取引発生後に為替予約を結んで「将来の交換レートを確定」させた場合、<strong>振当処理</strong>という方法で処理します。特に<strong>決算をまたぐとき</strong>は、差額を次の2つに分けるのが超重要ルールです！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="為替予約の振当処理 直々差額と直先差額タイムテーブル">
+        <defs>
+          <marker id="ch12-arr1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">為替予約（振当処理）タイムテーブル：1,000ドルの売掛金（決済日 5/10）</text>
+
+        <line x1="45" y1="90" x2="675" y2="90" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch12-arr1)"/>
+
+        <!-- 直々差額 -->
+        <rect x="85" y="65" width="165" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+        <text x="167" y="81" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1D4ED8">直々差額 +3,000円（全額当期）</text>
+
+        <!-- 直先差額（当期2か月） -->
+        <rect x="250" y="65" width="210" height="25" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+        <text x="355" y="81" text-anchor="middle" font-size="9.8" font-weight="800" fill="#15803D">直先差額 当期2か月 +2,000円</text>
+
+        <!-- 直先差額（翌期1か月） -->
+        <rect x="460" y="65" width="135" height="25" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+        <text x="527" y="81" text-anchor="middle" font-size="9.8" font-weight="800" fill="#B45309">翌期1か月 +1,000円</text>
+
+        <circle cx="85" cy="90" r="4" fill="#1E293B"/>
+        <text x="85" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">1/10 売上(HR)</text>
+        <text x="85" y="124" text-anchor="middle" font-size="9" fill="#475569">@140円＝140,000円</text>
+
+        <circle cx="250" cy="90" r="5" fill="#1D4ED8"/>
+        <text x="250" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">2/10 為替予約日</text>
+        <text x="250" y="124" text-anchor="middle" font-size="9" fill="#1D4ED8">直物@143 / 予約@146</text>
+
+        <circle cx="460" cy="90" r="5" fill="#DC2626"/>
+        <text x="460" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DC2626">3/31 決算日</text>
+        <text x="460" y="124" text-anchor="middle" font-size="9" fill="#DC2626">当期分2/3か月を計上</text>
+
+        <circle cx="595" cy="90" r="4" fill="#15803D"/>
+        <text x="595" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">5/10 決済日</text>
+        <text x="595" y="124" text-anchor="middle" font-size="9" fill="#15803D">予約@146＝146,000円入金</text>
+
+        <text x="360" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">直々差額 ＝ (@143 − @140) × $1,000 ＝ 3,000円（発生時〜予約日の変動 → 予約時に全額損益）</text>
+        <text x="360" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">直先差額 ＝ (@146 − @143) × $1,000 ＝ 3,000円（予約日2/10〜決済日5/10の3か月間で月割按分！）</text>
+      </svg>
+      <div class="svg-diagram-caption">図12-1：為替予約の振当処理タイムテーブル（直々差額と直先差額の期間配分）</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">図12-1の仕訳（予約時 2/10 → 決算時 3/31 → 決済時 5/10）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【2/10 直々差額】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000</td>
+            <td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">3,000</td>
+          </tr>
+          <tr>
+            <td>【3/31 直先当期分】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000</td>
+            <td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">2,000</td>
+          </tr>
+          <tr>
+            <td>【5/10 決済時】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">146,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">145,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">1,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 取引発生と同時に為替予約を結んでいる場合は、最初から予約レートで換算するだけです！（なお予約時に直先差額の全額3,000円をいったん <strong>前受収益[負]</strong> とし、決算・決済時に取り崩す方法もあります）。</div>
+    </div>
+
+    <h2>3. 2級の4大引当金（賞与・退職給付・商品保証・修繕引当金）</h2>
+    <p>
+      「将来の特定の費用や損失で、当期以前の出来事が原因で発生の可能性が高く、金額を合理的に見積もれるもの」は<strong>引当金 <span class="badge badge-liability">[負]</span></strong> として当期の費用に計上します。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表12-1：2級で学ぶ主な負債性引当金4種</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">引当金名</th>
+            <th style="width:28%;">設定目的</th>
+            <th style="width:28%;">決算時の計上仕訳</th>
+            <th style="width:24%;">翌期の実際の支出時</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>賞与引当金</strong> <span class="badge badge-liability">[負]</span></td>
+            <td>夏のボーナス等のうち当期勤務対応分（流動負債）</td>
+            <td>（借）賞与引当金繰入 <span class="badge badge-expense">[費]</span><br>（貸）賞与引当金 <span class="badge badge-liability">[負]</span></td>
+            <td>引当金を取り崩し、差額は <strong>賞与[費]</strong></td>
+          </tr>
+          <tr>
+            <td><strong>退職給付引当金</strong> <span class="badge badge-liability">[負]</span></td>
+            <td>将来の退職金のうち当期発生分（固定負債）</td>
+            <td>（借）退職給付費用 <span class="badge badge-expense">[費]</span><br>（貸）退職給付引当金 <span class="badge badge-liability">[負]</span></td>
+            <td>引当金を取り崩して支払う</td>
+          </tr>
+          <tr>
+            <td><strong>商品保証引当金</strong> <span class="badge badge-liability">[負]</span></td>
+            <td>当期売上の無料保証修理の見込額</td>
+            <td>（借）商品保証引当金繰入 <span class="badge badge-expense">[費]</span><br>（貸）商品保証引当金 <span class="badge badge-liability">[負]</span></td>
+            <td>無償修理時に引当金を取崩し</td>
+          </tr>
+          <tr>
+            <td><strong>修繕引当金</strong> <span class="badge badge-liability">[負]</span></td>
+            <td>数年おきの大規模修繕のうち当期負担分</td>
+            <td>（借）修繕引当金繰入 <span class="badge badge-expense">[費]</span><br>（貸）修繕引当金 <span class="badge badge-liability">[負]</span></td>
+            <td>修繕実施時に引当金を取崩し</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. 株式会社の純資産（増資・配当と準備金1/10＆1/4上限・合併）</h2>
+    <p>
+      株式会社の純資産（株主資本）は、大きく<strong>①資本金</strong>、<strong>②資本剰余金</strong>（資本準備金・その他資本剰余金）、<strong>③利益剰余金</strong>（利益準備金・別途積立金・繰越利益剰余金）の3つのグループで構成されます。
+    </p>
+
+    <h3>(1) 増資と株式交付費</h3>
+    <p>
+      新株を発行して増資する場合、払込金額の<strong>全額を資本金にするのが原則</strong>ですが、会社法では<strong>2分の1を超えない額を <strong>資本準備金 [純]</strong></strong> にすることができます。なお増資の事務手数料や広告費は <strong>株式交付費 <span class="badge badge-expense">[費]</span></strong>（営業外費用）として処理します。
+    </p>
+
+    <h3>(2) 剰余金の配当と「準備金1/10＆資本金1/4上限」ルール</h3>
+    <p>
+      株主へ配当金を支払うときは、会社のお金が減りすぎないよう「資本準備金＋利益準備金の合計が<strong>資本金の4分の1</strong>に達するまで、<strong>配当額の10分の1</strong>を準備金として積み立てる」という会社法のルールがあります！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="剰余金配当時の利益準備金積立フローチャート">
+        <defs>
+          <marker id="ch12-arr2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">配当時の準備金積立フロー（例：資本金100万・資本準備金12万・利益準備金11万・配当30万）</text>
+
+        <rect x="20" y="42" width="185" height="90" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="112" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#6D28D9">① 配当額 × 1/10</text>
+        <text x="112" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">300,000 × 1/10</text>
+        <text x="112" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#6D28D9">＝ 30,000円</text>
+
+        <rect x="245" y="42" width="215" height="90" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="352" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">② 1/4上限の残り枠</text>
+        <text x="352" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">上限250,000 − (120,000+110,000)</text>
+        <text x="352" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">＝ 20,000円</text>
+
+        <line x1="205" y1="87" x2="241" y2="87" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ch12-arr2)"/>
+        <line x1="460" y1="87" x2="496" y2="87" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ch12-arr2)"/>
+
+        <rect x="500" y="42" width="200" height="90" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="600" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">③ 小さい方を積立て！</text>
+        <text x="600" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">min(30,000, 20,000)</text>
+        <text x="600" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">利益準備金 20,000円</text>
+
+        <text x="360" y="160" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569">※資本剰余金を財源とする配当なら「資本準備金」、利益剰余金（繰越利益剰余金）からなら「利益準備金」を積み立てます！</text>
+      </svg>
+      <div class="svg-diagram-caption">図12-2：配当時の法定準備金積立（必ず「1/10」と「1/4上限の残り枠」の小さい方！）</div>
+    </div>
+
+    <h3>(3) 吸収合併（パーチェス法）</h3>
+    <p>
+      他の会社を吸収合併して対価（新株など）を交付するときは、引き継ぐ資産・負債を<strong>合併日の時価</strong>で受け入れ、対価と純資産時価との差額を <strong>のれん <span class="badge badge-asset">[資]</span></strong>（対価が安い場合は <strong>負ののれん発生益 <span class="badge badge-revenue">[収]</span></strong>）として計上します。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題12-1：剰余金の配当・増資・吸収合併（パーチェス法）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【増資（最低額を資本金）】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">500,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>資本準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">500,000</td>
+          </tr>
+          <tr>
+            <td>【配当（図12-2）】繰越利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">320,000</td>
+            <td>未払配当金 <span class="badge badge-liability">[負]</span></td><td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>利益準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td>【吸収合併】諸資産（時価） <span class="badge badge-asset">[資]</span></td><td class="yen">800,000</td>
+            <td>諸負債（時価） <span class="badge badge-liability">[負]</span></td><td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">400,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>資本準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">200,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 吸収合併では時価純資産（800,000 − 300,000 ＝ 500,000円）に対して株式600,000円分（資本金400,000＋資本準備金200,000）を交付したため、超過額100,000円が「のれん [資]」になります。</div>
+    </div>
+
+    <h2>5. 法人税等と消費税（税込方式・税抜方式）</h2>
+    <ul>
+      <li><strong>法人税、住民税及び事業税 <span class="badge badge-expense">[費]</span>：</strong> 期中に中間納付した額は <strong>仮払法人税等 [資]</strong> とし、決算で年税額が確定したら差し引きして残額を <strong>未払法人税等 [負]</strong> とします。</li>
+      <li><strong>消費税（税抜方式 vs 税込方式）：</strong>
+        2級では原則の<strong>税抜方式</strong>（商品売買などのたびに <strong>仮払消費税 [資]</strong> と <strong>仮受消費税 [負]</strong> に分け、決算時に両者を相殺して差額を <strong>未払消費税 [負]</strong> にする）のほか、<strong>税込方式</strong>（期中は本体価格に含め、決算時に納付額を <strong>租税公課 [費] / 未払消費税 [負]</strong> とする）も出題されます。</li>
+    </ul>
+
+    <!-- 4. ひっかけ注意 / CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>準備金の1/4上限は「合算」！：</strong> 資本準備金<strong>単独</strong>ではなく、「資本準備金＋利益準備金」の<strong>合計額</strong>と「資本金 × 1/4」を比べます！</li>
+        <li><strong>為替予約の「直々差額」と「直先差額」：</strong> 直々差額は予約時に全額当期の損益、直先差額だけが予約日〜決済日の期間で月割按分です。</li>
+        <li><strong>退職給付引当金の科目名：</strong> 費用科目は「退職給付引当金繰入」ではなく <strong><strong>退職給付費用 [費]</strong></strong> です！</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第12章 1ページまとめカード</div>
+      <ul>
+        <li><strong>外貨建取引：</strong> 発生時＝HR、期末・決済＝CR（差額は為替差損益）。為替予約振当処理は「直々差額（当期全額）」と「直先差額（月割）」に分ける。</li>
+        <li><strong>引当金4種：</strong> <strong>賞与引当金</strong>、<strong>退職給付引当金</strong>（費用名は退職給付費用）、<strong>商品保証引当金</strong>、<strong>修繕引当金</strong>。</li>
+        <li><strong>配当の準備金：</strong> <strong>min(配当×1/10, 資本金×1/4 − 準備金合計)</strong> を積み立てる。</li>
+        <li><strong>吸収合併と税金：</strong> 合併は時価受入（差額はのれん）。消費税税抜方式は期末に仮受と仮払を相殺し <strong>未払消費税[負]</strong> へ。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第12章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：外貨建取引と為替予約の振当処理</div>
+        <p>決算日が3月31日の当社について、次の取引を仕訳しなさい。<br>
+           (1) 2月1日：アメリカ社へ商品 2,000ドルを掛け輸出した（HR：1ドル＝145円）。<br>
+           (2) 3月1日：上記売掛金について為替予約を締結した（決済予定日 4月30日）。3月1日の直物相場は 1ドル＝147円、先物予約相場は 1ドル＝149円である。予約日(3/1)および決算日(3/31)の仕訳を示しなさい（振当処理による）。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：引当金・純資産（配当）・吸収合併</div>
+        <p>(1) 決算において、当期負担分の賞与見込額 350,000円につき賞与引当金を設定し、また当期の退職給付引当金繰入額（退職給付費用）420,000円を計上する。<br>
+           (2) 資本金 2,000,000円、資本準備金 280,000円、利益準備金 190,000円の会社が、株主総会で繰越利益剰余金から配当金 400,000円を決議した。会社法に規定する額の利益準備金を積み立てる仕訳を示しなさい。<br>
+           (3) X社を吸収合併し、諸資産（時価 1,200,000円）および諸負債（時価 450,000円）を引き継ぎ、対価として新株を発行して全額を資本金 900,000円とした。合併の仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：法人税等と消費税（税抜方式）</div>
+        <p>決算にあたり、当期の法人税、住民税及び事業税の年税額が 620,000円と確定した（期中に 250,000円を仮払法人税等として中間納付済み）。また、仮受消費税の期末残高は 540,000円、仮払消費税の期末残高は 380,000円である。法人税等と消費税の決算整理仕訳を示しなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第12章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：外貨建取引と為替予約の振当処理</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>(1) 2/1：2,000 × 145 ＝ 290,000円</li>
+            <li>(2) 3/1直々差額：(147 − 145) × 2,000 ＝ <strong>4,000円</strong>（為替差益）</li>
+            <li>(2) 3/31直先差額：全体＝(149 − 147) × 2,000 ＝ 4,000円（3/1〜4/30の2か月間）。当期3/1〜3/31は1か月分 ＝ 4,000 × 1/2 ＝ <strong>2,000円</strong></li>
+          </ul>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【2/1 輸出】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">290,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">290,000</td>
+                </tr>
+                <tr>
+                  <td>【3/1 予約】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+                  <td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">4,000</td>
+                </tr>
+                <tr>
+                  <td>【3/31 決算】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000</td>
+                  <td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">2,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：3/31時点の売掛金残高は 290,000 ＋ 4,000 ＋ 2,000 ＝ 296,000円となり、4/30の決済時に残りの直先差額 2,000円と合わせて 298,000円（$2,000×@149）で回収されます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：引当金・純資産・吸収合併</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>(2) 配当×1/10 ＝ 400,000 × 1/10 ＝ 40,000円。1/4上限の残り枠 ＝ 2,000,000 × 1/4 − (280,000 ＋ 190,000) ＝ 500,000 − 470,000 ＝ <strong>30,000円</strong>。小さい方の <strong>30,000円</strong> を積み立てます！</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1) 賞与】賞与引当金繰入 <span class="badge badge-expense">[費]</span></td><td class="yen">350,000</td>
+                  <td>賞与引当金 <span class="badge badge-liability">[負]</span></td><td class="yen">350,000</td>
+                </tr>
+                <tr>
+                  <td>【(1) 退職】退職給付費用 <span class="badge badge-expense">[費]</span></td><td class="yen">420,000</td>
+                  <td>退職給付引当金 <span class="badge badge-liability">[負]</span></td><td class="yen">420,000</td>
+                </tr>
+                <tr>
+                  <td>【(2) 配当】繰越利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen">430,000</td>
+                  <td>未払配当金 <span class="badge badge-liability">[負]</span></td><td class="yen">400,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>利益準備金 <span class="badge badge-equity">[純]</span></td><td class="yen">30,000</td>
+                </tr>
+                <tr>
+                  <td>【(3) 合併】諸資産 <span class="badge badge-asset">[資]</span></td><td class="yen">1,200,000</td>
+                  <td>諸負債 <span class="badge badge-liability">[負]</span></td><td class="yen">450,000</td>
+                </tr>
+                <tr>
+                  <td>のれん <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+                  <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">900,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：(3)純資産時価 750,000円（1,200,000 − 450,000）に対して資本金 900,000円を交付したので、差額 150,000円が「のれん [資]」です。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：法人税等と消費税（税抜方式）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【法人税等】法人税、住民税及び事業税 <span class="badge badge-expense">[費]</span></td><td class="yen">620,000</td>
+                  <td>仮払法人税等 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>未払法人税等 <span class="badge badge-liability">[負]</span></td><td class="yen">370,000</td>
+                </tr>
+                <tr>
+                  <td>【消費税】仮受消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">540,000</td>
+                  <td>仮払消費税 <span class="badge badge-asset">[資]</span></td><td class="yen">380,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>未払消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">160,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：法人税等の未払額は 620,000 − 250,000 ＝ 370,000円。消費税の納付額は 540,000 − 380,000 ＝ 160,000円です。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

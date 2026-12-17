@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第19章 製造間接費の予定配賦と部門別計算 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="18_ind_elements.html">← 前の章（第18章）</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="19_ind_overhead_dept">この章を学習完了にする</button>
+      <a href="20_ind_job_simple_process.html">次の章（第20章） →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 4：2級工業簿記①</span>
+        <span class="bridge-badge">工簿ステップ2：共通費の割り振りと差異分析</span>
+        <span class="study-time">目安学習時間：70分</span>
+        <span class="cbt-tag">CBT第4問 頻出</span>
+      </div>
+      <h1>第19章：製造間接費の予定配賦と部門別計算</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>製造間接費を予定配賦する理由と、予定配賦率・予定配賦額・配賦差異の計算および仕訳ができる</li>
+          <li>公式法変動予算とシュラッター図（`.variance-svg`）を使って、予算差異と操業度差異を正確に計算できる</li>
+          <li>部門別原価計算の3ステップ（第1次集計→第2次集計→第3次集計）の流れを理解できる</li>
+          <li>補助部門費の配賦（直接配賦法・相互配賦法［簡便法］・単一/複数基準配賦法）を部門費配賦表で計算できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：電気代と家賃をどうスマホケース1個に乗せる？</div>
+      <p>
+        ミユのスマホケース工房が大きくなり、専用の印刷マシン部屋（印刷部門）とレーザー彫刻部屋（加工部門）に分かれました。しかも倉庫の電気管理室（動力部門）や機械のメンテ係（修繕部門）もいます。
+      </p>
+      <p>
+        ここで大問題が発生！「電気代や家賃（製造間接費）は月末にならないと金額が確定しないから、月の途中でケースが完成しても原価が出せない！」「しかも注文が少ない月ほど1個あたりの家賃負担がドカンと増えてしまう…」。さらに「電力をほとんど使わない部門にまで印刷機の電気代を同じように割り振るのは不公平だ！」。
+      </p>
+      <p>
+        これらを一気に解決するのが、<strong>製造間接費の予定配賦（シュラッター図による差異分析）</strong>と<strong>部門別原価計算</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 製造間接費の予定配賦と配賦差異</h2>
+    <p>
+      材料費・労務費・経費のうち「特定の製品にすぐ紐づけられない間接費」は、いったんすべて <code>製造間接費</code> <span class="badge badge-expense">[費]</span> のバケツに集めます。
+      これを月末の実際額で割り振る<strong>実際配賦</strong>には、次の2つの弱点があります。
+    </p>
+    <ul>
+      <li><strong>計算の遅れ：</strong> 月末に電気代などの請求書が揃うまで製品の原価が計算できない。</li>
+      <li><strong>単価のブレ：</strong> 固定費（家賃など）があるため、生産量が少ない月ほど1個あたりの原価が不自然に高くなってしまう。</li>
+    </ul>
+    <p>
+      そこで実務・試験では、あらかじめ1年間の予算から決めたレートで計算する<strong>予定配賦</strong>を使います！
+    </p>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">予定配賦の基本公式（絶対暗記！）</div>
+      <ul>
+        <li><strong>予定配賦率</strong> ＝ 年間製造間接費予算 ÷ 年間基準操業度（機械運転時間や直接作業時間など）</li>
+        <li><strong>予定配賦額</strong> ＝ 予定配賦率 × <strong>実際操業度</strong></li>
+        <li><strong>製造間接費配賦差異</strong> ＝ 予定配賦額 − 実際発生額（プラス＝貸方＝有利差異 ／ マイナス＝借方＝不利差異）</li>
+      </ul>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題19-1：製造間接費の予定配賦と配賦差異の仕訳</div>
+      <div class="example-card-body">
+        <p>年間製造間接費予算 12,000,000円、年間基準操業度（機械運転時間）12,000時間。当月の実際機械運転時間は 850時間、製造間接費の実際発生額は 970,000円であった。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 予定配賦率：</span> 12,000,000円 ÷ 12,000時間 ＝ <strong>1,000円/時間</strong></li>
+          <li><span class="step-label">Step 2 予定配賦額：</span> 1,000円/時間 × 実際 850時間 ＝ <strong>850,000円</strong>（→ <code>仕掛品</code> へ）</li>
+          <li><span class="step-label">Step 3 配賦差異：</span> 予定 850,000円 − 実際 970,000円 ＝ <strong>−120,000円（借方差異＝不利差異）</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">製造間接費 <span class="badge badge-expense">[費]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">当月</td><td>諸口（実際発生）</td><td class="yen">970,000</td>
+              <td class="t-date">当月</td><td>仕掛品（予定配賦）</td><td class="yen">850,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">月末</td><td>配賦差異（不利）</td><td class="yen">120,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">970,000</td>
+              <td></td><td>合計</td><td class="yen">970,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="journal-entry" style="margin:0;">
+        <div class="je-header">仕訳：予定配賦と配賦差異の計上</div>
+        <table>
+          <colgroup>
+            <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">850,000</td>
+              <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">850,000</td>
+            </tr>
+            <tr>
+              <td>② 製造間接費配賦差異 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+              <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+            </tr>
+            <tr class="je-total">
+              <td>借方合計</td><td class="yen">970,000</td>
+              <td>貸方合計</td><td class="yen">970,000</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="je-footer">
+          <strong>ポイント：</strong> 差異勘定は問題文の指示により <code>製造間接費配賦差異</code> または <code>原価差異</code> を使用します。
+        </div>
+      </div>
+    </div>
+
+    <h2>2. 公式法変動予算とシュラッター図入門（.variance-svg）</h2>
+    <p>
+      例題19-1で <strong>120,000円の不利差異</strong> が出ましたが、「ムダ遣いをしたのか？ それとも工場の稼働時間が少なかったせいなのか？」を分解しないと改善できません。
+      そこで登場するのが、操業度に応じて変動する予算式<strong>（公式法変動予算）</strong>と、一発で図解できる<strong>シュラッター図</strong>です！
+    </p>
+    <ul>
+      <li><strong>公式法変動予算：</strong> <code>予算許容額 ＝ 変動費率 × 操業度 ＋ 月間固定費予算</code></li>
+      <li>例題19-1の月間予算の内訳を、<strong>変動費率 400円/時間</strong>、<strong>月間固定費予算 600,000円</strong>（月間基準操業度 1,000時間）とします。
+        <ul>
+          <li>月間予算合計（基準時）＝ 400円 × 1,000時間 ＋ 600,000円 ＝ 1,000,000円（予定配賦率 ＝ <strong>1,000円/時</strong> ＝ 変動400円 ＋ 固定600円）</li>
+          <li>実際操業度（850時間）での<strong>予算許容額</strong> ＝ 400円 × 850時間 ＋ 600,000円 ＝ <strong>940,000円</strong></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="variance-svg" viewBox="0 0 720 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="製造間接費 シュラッター図（2分法：予算差異と操業度差異）">
+        <defs>
+          <marker id="ch19-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+
+        <text x="360" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">シュラッター図入門：公式法変動予算による2つの差異（実際 850時間・基準 1,000時間）</text>
+
+        <!-- Axes -->
+        <line x1="95" y1="255" x2="540" y2="255" stroke="#1E293B" stroke-width="2" marker-end="url(#ch19-arrow)"/>
+        <line x1="95" y1="265" x2="95" y2="43" stroke="#1E293B" stroke-width="2" marker-end="url(#ch19-arrow)"/>
+        <text x="546" y="259" font-size="10" font-weight="700" fill="#1E293B">操業度（時間）</text>
+        <text x="95" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">金額（円）</text>
+
+        <!-- Key Coordinates:
+             Origin (0h, 0) = (95, 255)
+             Fixed cost (0h, 600k) = (95, 147) [scale: 18px per 100k -> 600k = 108px -> 255-108 = 147]
+             Actual 850h = x = 95 + 310 = 405
+             Normal 1000h = x = 95 + 365 = 460
+             At 850h:
+               予定配賦額 850k -> y = 255 - 8.5*18 = 255 - 153 = 102
+               予算許容額 940k -> y = 255 - 9.4*18 = 255 - 169.2 = 86
+               実際発生額 970k -> y = 255 - 9.7*18 = 255 - 174.6 = 80 -> wait let's stretch vertical scale slightly so 30k and 90k boxes are taller!
+             Let's use 20px per 100k -> 0 is 255, 1,000k is 55:
+               Fixed 600k = 255 - 120 = 135
+               850k (予定) = 255 - 170 = 85 -> wait: budget line at 850h is 940k = 255 - 188 = 67
+               actual 970k = 255 - 194 = 61 (only 6px high!).
+             Let's exaggerate the slope/height around the top or make y-axis represent 0..1,200k clearly, e.g. y=255 is 0, Fixed 600k is 175, 850k is 125, 940k is 92, 970k is 66, 1,000k is 75!
+             Wait: the two lines must be straight lines meeting at Normal (1,000h, 1,000k):
+               Line 1 (予定配賦線): passes through (95, 255) and (460, 75) [slope = -180 / 365].
+               At x = 405 (850h): y = 255 - 180*(310/365) = 255 - 152.9 = 102.1 -> y = 102!
+               Line 2 (予算線): passes through (95, 165) [Fixed 600k] and (460, 75) [1,000k].
+               At x = 405 (850h): y = 165 - 90*(310/365) = 165 - 76.4 = 88.6 -> y = 89! (wait 102-89 = 13px for 90k, and let's make Fixed 600k at y=155 -> at 850h: 155 - 80*(310/365) = 87, diff = 15px; if Fixed at y=135 -> diff with y=75 is 60 -> 135 - 60*(310/365) = 84 -> diff=18px).
+               Even better: make 850h further left? No, ratio 850/1000 = 0.85 is fixed, so at 850h, (予算線 - 配賦線) = 0.15 * FixedCostHeight!
+               So if FixedCostHeight (0 to Fixed) is 120px (y=255 to y=135) and Normal (1,000k) is at y=55 (Total height 200px -> Fixed=120px, Var=80px):
+                 At x = 405 (850h, 0.85 of 365px):
+                 配賦線 y = 255 - 0.85*200 = 85
+                 予算線 y = 135 - 0.85*80 = 67
+                 Gap = 85 - 67 = 18px! (90,000円)
+                 実際発生額 y = 46 (gap = 67 - 46 = 21px for 30,000円, schematic but visually crisp!).
+             Let's double check! Straight lines from (95, 255) to (460, 55) and from (95, 135) to (460, 55) intersect EXACTLY at (460, 55)!
+        -->
+
+        <!-- Fixed Cost horizontal guide -->
+        <line x1="95" y1="135" x2="490" y2="135" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="88" y="139" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">固定費 600,000</text>
+        <text x="500" y="139" font-size="9" fill="#64748B">固定費線</text>
+
+        <!-- Actual Cost horizontal line -->
+        <line x1="95" y1="50" x2="425" y2="50" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <text x="88" y="54" text-anchor="end" font-size="9.5" font-weight="800" fill="#DC2626">実際発生 970,000</text>
+
+        <!-- Shaded Variance strips at x=398..412 -->
+        <rect x="398" y="50" width="14" height="17" fill="#FCA5A5" opacity="0.85"/>
+        <rect x="398" y="67" width="14" height="18" fill="#93C5FD" opacity="0.85"/>
+
+        <!-- Budget Line: (95, 135) -> (460, 55) -> extend slightly to (500, 46) -->
+        <line x1="95" y1="135" x2="500" y2="46" stroke="#0284C7" stroke-width="2.3"/>
+        <text x="505" y="50" font-size="9.5" font-weight="800" fill="#0284C7">公式法変動予算線</text>
+        <text x="505" y="63" font-size="8.8" fill="#475569">（400円×時間＋600,000）</text>
+
+        <!-- Allocation Line: (95, 255) -> (460, 55) -> extend to (496, 35) -->
+        <line x1="95" y1="255" x2="496" y2="35" stroke="#1D4ED8" stroke-width="2.3"/>
+        <text x="505" y="34" font-size="9.5" font-weight="800" fill="#1D4ED8">予定配賦線（1,000円/時）</text>
+
+        <!-- Vertical marker: Actual 850h at x=405 -->
+        <line x1="405" y1="255" x2="405" y2="50" stroke="#1E293B" stroke-width="1.6"/>
+        <circle cx="405" cy="50" r="3.5" fill="#DC2626"/>
+        <circle cx="405" cy="67" r="3.5" fill="#0284C7"/>
+        <circle cx="405" cy="85" r="3.5" fill="#1D4ED8"/>
+        <text x="405" y="272" text-anchor="middle" font-size="9.8" font-weight="800" fill="#DC2626">実際 850h</text>
+
+        <!-- Vertical marker: Normal 1000h at x=460 -->
+        <line x1="460" y1="255" x2="460" y2="55" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <circle cx="460" cy="55" r="4" fill="#1E3A8A"/>
+        <text x="468" y="272" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1E3A8A">基準 1,000h</text>
+
+        <!-- Callout lines for Variances (Right side clean area) -->
+        <line x1="412" y1="58" x2="508" y2="88" stroke="#B91C1C" stroke-width="1.2"/>
+        <rect x="508" y="74" width="192" height="44" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+        <text x="516" y="91" font-size="10" font-weight="800" fill="#B91C1C">① 予算差異：−30,000円（不利）</text>
+        <text x="516" y="108" font-size="9" fill="#1E293B">予算940,000 − 実際970,000</text>
+
+        <line x1="412" y1="76" x2="508" y2="155" stroke="#1D4ED8" stroke-width="1.2"/>
+        <rect x="508" y="148" width="192" height="48" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+        <text x="516" y="166" font-size="10" font-weight="800" fill="#1D4ED8">② 操業度差異：−90,000円（不利）</text>
+        <text x="516" y="182" font-size="9" fill="#1E293B">配賦850,000 − 予算940,000</text>
+        <text x="516" y="193" font-size="8.5" fill="#475569">（＝固定費率600円 × (850−1,000h)）</text>
+
+        <!-- Bottom note -->
+        <text x="360" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">※線の高低ではなく、常に「予定（基準）− 実際」で符号を判定！（予算940k−実際970k＝−30k／配賦850k−予算940k＝−90k）</text>
+      </svg>
+      <div class="svg-diagram-caption">図19-1：シュラッター図入門（公式法変動予算による予算差異と操業度差異の分解）</div>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">合格のコツ：シュラッター図の2つの差異の読み方</div>
+      <ul>
+        <li><strong>① 予算差異（940,000 − 970,000 ＝ −30,000円 不利）：</strong> 850時間動かしたときの予算（94万円）より実際（97万円）を使いすぎた＝<strong>コスト管理のミス</strong>！</li>
+        <li><strong>② 操業度差異（850,000 − 940,000 ＝ −90,000円 不利）：</strong> 1,000時間動かす予定だった機械を850時間しか使わなかった（150時間の遊休）。1時間あたり固定費600円 × 150時間 ＝ <strong>90,000円分の工場キャパの無駄遣い</strong>！</li>
+      </ul>
+    </div>
+
+    <h2>3. 部門別原価計算の3ステップ</h2>
+    <p>
+      工場が大きくなり「切削部門」「組立部門」のように作業内容がまったく違う部門が複数ある場合、工場全体で1つの予定配賦率を使うと原価が不正確になります。そこで、製造間接費を部門ごとに集計・配賦する<strong>部門別原価計算</strong>を次の<strong>3ステップ</strong>で行います。
+    </p>
+
+    <ol class="step-list">
+      <li><span class="step-label">第1次集計（部門別集計）：</span> 製造間接費を、<strong>製造部門</strong>（製品を直接加工する部門：切削・組立など）と<strong>補助部門</strong>（製造部門をサポートする部門：動力・修繕・工場事務など）に集める。特定部門だけの「部門個別費」はそのまま入れ、複数部門にまたがる「部門共通費」（建物の減価償却費＝床面積比など）は適切な基準で按分する。</li>
+      <li><span class="step-label">第2次集計（補助部門費の配賦）：</span> 補助部門は製品を直接作らないため、補助部門に集まった費用を<strong>すべて製造部門へ配賦</strong>する（これで補助部門の残高は0円になる）。</li>
+      <li><span class="step-label">第3次集計（製品への配賦）：</span> 各製造部門に集まった部門費を、それぞれの部門別の配賦基準（切削は機械運転時間、組立は直接作業時間など）で各製品（<code>仕掛品</code>）に配賦する。</li>
+    </ol>
+
+    <h3>第2次集計の配賦方法（直接配賦法 vs 相互配賦法［簡便法］）</h3>
+    <p>補助部門どうし（例：動力部門が修繕部門に電気を送り、修繕部門が動力部門の機械を直す）のやり取りをどう扱うかで、次の2つの方法があります。</p>
+    <ul>
+      <li><strong>直接配賦法：</strong> 補助部門どうしのやり取りを<strong>無視して</strong>、製造部門だけに直接配賦する一番シンプルな方法。</li>
+      <li><strong>相互配賦法（簡便法）：</strong> 補助部門どうしのやり取りを<strong>1往復だけ考慮</strong>する日商2級標準の方法。
+        <br>（1）<strong>第1次配賦：</strong> 各補助部門費を「製造部門＋他の補助部門」へ配賦する。
+        <br>（2）<strong>第2次配賦：</strong> 他の補助部門から受け取った金額を、今度は「製造部門だけ」へ直接配賦する。</li>
+    </ul>
+
+    <p><strong>具体例（第1次集計額と用役提供割合）：</strong><br>
+      第1次集計額：切削部門 500,000円、組立部門 380,000円、動力部門 200,000円、修繕部門 120,000円（合計 1,200,000円）。<br>
+      用役提供割合：動力部門（切削50%・組立30%・修繕20%）、修繕部門（切削40%・組立40%・動力20%）。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表19-1：部門費配賦表（① 直接配賦法）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th><th>合計</th><th>切削部門</th><th>組立部門</th><th>動力部門</th><th>修繕部門</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第1次集計額</td>
+            <td class="yen">1,200,000</td><td class="yen">500,000</td><td class="yen">380,000</td><td class="yen">200,000</td><td class="yen">120,000</td>
+          </tr>
+          <tr>
+            <td>動力部門費配賦（50%：30%＝5：3）</td>
+            <td class="yen">0</td><td class="yen">125,000</td><td class="yen">75,000</td><td class="yen contra-amount">△200,000</td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>修繕部門費配賦（40%：40%＝1：1）</td>
+            <td class="yen">0</td><td class="yen">60,000</td><td class="yen">60,000</td><td class="yen"></td><td class="yen contra-amount">△120,000</td>
+          </tr>
+          <tr class="ledger-total">
+            <td>製造部門費合計</td>
+            <td class="yen">1,200,000</td><td class="yen">685,000</td><td class="yen">515,000</td><td class="yen">0</td><td class="yen">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表19-2：部門費配賦表（② 相互配賦法・簡便法）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th><th>合計</th><th>切削部門</th><th>組立部門</th><th>動力部門</th><th>修繕部門</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第1次集計額</td>
+            <td class="yen">1,200,000</td><td class="yen">500,000</td><td class="yen">380,000</td><td class="yen">200,000</td><td class="yen">120,000</td>
+          </tr>
+          <tr>
+            <td>【1次配賦】動力費（50%：30%：20%）</td>
+            <td class="yen">0</td><td class="yen">100,000</td><td class="yen">60,000</td><td class="yen contra-amount">△200,000</td><td class="yen">40,000</td>
+          </tr>
+          <tr>
+            <td>【1次配賦】修繕費（40%：40%：20%）</td>
+            <td class="yen">0</td><td class="yen">48,000</td><td class="yen">48,000</td><td class="yen">24,000</td><td class="yen contra-amount">△120,000</td>
+          </tr>
+          <tr>
+            <td>【2次配賦】動力費受入分（5：3）</td>
+            <td class="yen">0</td><td class="yen">15,000</td><td class="yen">9,000</td><td class="yen contra-amount">△24,000</td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>【2次配賦】修繕費受入分（1：1）</td>
+            <td class="yen">0</td><td class="yen">20,000</td><td class="yen">20,000</td><td class="yen"></td><td class="yen contra-amount">△40,000</td>
+          </tr>
+          <tr class="ledger-total">
+            <td>製造部門費合計</td>
+            <td class="yen">1,200,000</td><td class="yen">683,000</td><td class="yen">517,000</td><td class="yen">0</td><td class="yen">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>単一基準配賦法 vs 複数基準配賦法（補助部門費の配賦基準）</h3>
+    <p>補助部門費を変動費と固定費に分けるかどうかによって、次の2パターンが出題されます。</p>
+    <ul>
+      <li><strong>単一基準配賦法：</strong> 変動費・固定費を分けず、1つの基準（主に<strong>実際用役消費量</strong>）だけで配賦する。</li>
+      <li><strong>複数基準配賦法：</strong>
+        <ul>
+          <li><strong>変動費部分</strong> → 使った分だけ発生する費用なので<strong>実際消費量</strong>（例：実際消費電力量 kWh）で配賦。</li>
+          <li><strong>固定費部分</strong> → 「いつでも使える設備」のための費用なので<strong>最大消費能力（予定消費量）</strong>で配賦！</li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- ひっかけ注意・CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>ワナ① 相互配賦法の「第2次配賦」の割合：</strong> 第2次配賦では、補助部門に再配賦してはいけません！必ず「製造部門どうしの割合（例：50%：30% → 5：3）」に直して配賦します。</li>
+        <li><strong>ワナ② 予算差異の計算で「基準操業度の予算」を引いてしまう：</strong> 公式法変動予算では、必ず<strong>実際操業度における予算許容額</strong>（変動費率×実際時間＋固定費）と実際発生額を比較します！</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      部門別計算の第4問(2)では、部門費配賦表の合計欄（製造部門費合計）で<strong>「第1次集計の全社合計と最終の製造部門費合計が一致するか」</strong>を必ず検算してください（例：1,200,000 ＝ 683,000＋517,000）。これでケアレスミスを100%防げます！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第19章 1ページまとめカード</div>
+      <ul>
+        <li><strong>予定配賦：</strong> <code>予定配賦率 ＝ 年間予算 ÷ 年間基準操業度</code>。<code>予定配賦額 ＝ 予定配賦率 × 実際操業度</code>。</li>
+        <li><strong>シュラッター図（2分法）：</strong>
+          <code>予算差異 ＝ 予算許容額（変動費率×実際＋固定費） − 実際発生額</code><br>
+          <code>操業度差異 ＝ 予定配賦額 − 予算許容額 ＝ 固定費率 ×（実際操業度 − 基準操業度）</code></li>
+        <li><strong>部門別計算3ステップ：</strong> ①第1次集計（個別費＋共通費按分）→ ②第2次集計（補助部門費を製造部門へ：直接配賦法／相互配賦法［簡便法］）→ ③第3次集計（各製造部門から製品へ予定配賦）。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第19章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：製造間接費の予定配賦とシュラッター図分析</div>
+        <p>当社の製造間接費に関する月間データは次のとおりである。公式法変動予算により、(1)〜(4)を求め、仕訳を示しなさい。</p>
+        <ul>
+          <li>月間基準操業度（直接作業時間）：2,000時間</li>
+          <li>変動費率：300円/時間 ／ 月間固定費予算：800,000円</li>
+          <li>当月の実際直接作業時間：1,800時間 ／ 当月の製造間接費実際発生額：1,380,000円</li>
+        </ul>
+        <ol>
+          <li>製造間接費の予定配賦率（変動費率・固定費率の内訳も含む）と、当月の予定配賦額</li>
+          <li>製造間接費配賦差異（総額）と有利・不利の別</li>
+          <li>予算差異と操業度差異（それぞれ有利・不利を明記）</li>
+          <li>予定配賦の仕訳と、配賦差異（<code>製造間接費配賦差異</code> 勘定）の計上仕訳</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：部門別計算（直接配賦法）</div>
+        <p>次の資料から、直接配賦法により第1製造部門と第2製造部門の部門費合計を求めなさい。</p>
+        <ul>
+          <li>第1次集計額：第1製造部門 300,000円、第2製造部門 250,000円、動力部門 100,000円、修繕部門 80,000円</li>
+          <li>補助部門の用役提供割合：動力部門（第1製造 48%・第2製造 32%・修繕 20%）、修繕部門（第1製造 20%・第2製造 60%・動力 20%）</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：部門別計算（相互配賦法・簡便法）</div>
+        <p>問題2と同じ資料を使って、<strong>相互配賦法（簡便法）</strong>により第1製造部門と第2製造部門の部門費合計を求めなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第19章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：製造間接費の予定配賦とシュラッター図分析</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>(1) 固定費率 ＝ 800,000円 ÷ 2,000h ＝ 400円/時。<br>
+              予定配賦率 ＝ 変動 300円 ＋ 固定 400円 ＝ <strong>700円/時間</strong>。<br>
+              予定配賦額 ＝ 700円 × 1,800時間 ＝ <strong>1,260,000円</strong>。</li>
+            <li>(2) 配賦差異 ＝ 予定 1,260,000円 − 実際 1,380,000円 ＝ <strong>−120,000円（不利差異＝借方差異）</strong>。</li>
+            <li>(3) 実際1,800hでの予算許容額 ＝ 300円 × 1,800h ＋ 800,000円 ＝ 1,340,000円。<br>
+              <strong>予算差異</strong> ＝ 1,340,000 − 1,380,000 ＝ <strong>−40,000円（不利差異）</strong>。<br>
+              <strong>操業度差異</strong> ＝ 1,260,000 − 1,340,000 ＝ <strong>−80,000円（不利差異）</strong>（別解：400円 × (1,800−2,000) ＝ −80,000円）。</li>
+          </ul>
+          <div class="journal-entry">
+            <div class="je-header">(4) 解答仕訳</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">1,260,000</td>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">1,260,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費配賦差異 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">1,380,000</td>
+                  <td>貸方合計</td><td class="yen">1,380,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：部門別計算（直接配賦法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="ledger-table">
+            <div class="ledger-caption">部門費配賦表（直接配賦法）</div>
+            <table>
+              <thead>
+                <tr><th>項目</th><th>合計</th><th>第1製造部門</th><th>第2製造部門</th><th>動力部門</th><th>修繕部門</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第1次集計額</td>
+                  <td class="yen">730,000</td><td class="yen">300,000</td><td class="yen">250,000</td><td class="yen">100,000</td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>動力部門費配賦（48：32＝3：2）</td>
+                  <td class="yen">0</td><td class="yen">60,000</td><td class="yen">40,000</td><td class="yen contra-amount">△100,000</td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>修繕部門費配賦（20：60＝1：3）</td>
+                  <td class="yen">0</td><td class="yen">20,000</td><td class="yen">60,000</td><td class="yen"></td><td class="yen contra-amount">△80,000</td>
+                </tr>
+                <tr class="ledger-total">
+                  <td>製造部門費合計</td>
+                  <td class="yen">730,000</td><td class="yen">380,000</td><td class="yen">350,000</td><td class="yen">0</td><td class="yen">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>答え：</strong> 第1製造部門 <strong>380,000円</strong> ／ 第2製造部門 <strong>350,000円</strong>（合計 730,000円一致）。</p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：部門別計算（相互配賦法・簡便法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="ledger-table">
+            <div class="ledger-caption">部門費配賦表（相互配賦法・簡便法）</div>
+            <table>
+              <thead>
+                <tr><th>項目</th><th>合計</th><th>第1製造部門</th><th>第2製造部門</th><th>動力部門</th><th>修繕部門</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第1次集計額</td>
+                  <td class="yen">730,000</td><td class="yen">300,000</td><td class="yen">250,000</td><td class="yen">100,000</td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>【1次】動力費（48%：32%：20%）</td>
+                  <td class="yen">0</td><td class="yen">48,000</td><td class="yen">32,000</td><td class="yen contra-amount">△100,000</td><td class="yen">20,000</td>
+                </tr>
+                <tr>
+                  <td>【1次】修繕費（20%：60%：20%）</td>
+                  <td class="yen">0</td><td class="yen">16,000</td><td class="yen">48,000</td><td class="yen">16,000</td><td class="yen contra-amount">△80,000</td>
+                </tr>
+                <tr>
+                  <td>【2次】動力受入分16,000（3：2）</td>
+                  <td class="yen">0</td><td class="yen">9,600</td><td class="yen">6,400</td><td class="yen contra-amount">△16,000</td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>【2次】修繕受入分20,000（1：3）</td>
+                  <td class="yen">0</td><td class="yen">5,000</td><td class="yen">15,000</td><td class="yen"></td><td class="yen contra-amount">△20,000</td>
+                </tr>
+                <tr class="ledger-total">
+                  <td>製造部門費合計</td>
+                  <td class="yen">730,000</td><td class="yen">378,600</td><td class="yen">351,400</td><td class="yen">0</td><td class="yen">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>答え：</strong> 第1製造部門 <strong>378,600円</strong> ／ 第2製造部門 <strong>351,400円</strong>（合計 730,000円一致）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

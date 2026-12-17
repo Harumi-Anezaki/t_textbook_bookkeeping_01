@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第21章 総合原価計算の応用（仕損減損・工程別・組別・等級別） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="20_ind_job_simple_process.html">← 第20章 前の章</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="21_ind_process_advanced">この章を学習完了にする</button>
+      <a href="22_ind_standard_costing.html">第22章 次の章 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 5：2級工業簿記②</span>
+        <span class="bridge-badge">第20章 単純総合 → 第21章 応用総合</span>
+        <span class="study-time">目安学習時間：80分</span>
+        <span class="cbt-tag">CBT第4問(2) 最頻出</span>
+      </div>
+      <h1>第21章：総合原価計算の応用（仕損減損・工程別・組別・等級別）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>度外視法による正常仕損・正常減損の「完成品のみ負担」と「両者負担」を発生点と月末進捗度から判定できる</li>
+          <li>正常仕損品に評価額がある場合の控除処理や、非度外視法・異常仕損の考え方を理解できる</li>
+          <li>工程別総合原価計算（累加法）で第1工程から第2工程へ「前工程費」を引き継ぐ計算・仕訳ができる</li>
+          <li>組別総合原価計算（組直接費・組間接費）と等級別総合原価計算（等価係数・積数）を正確に計算できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭スイーツ＆Tシャツ工場のリアルな悩み</div>
+      <p>
+        第20章では「1種類の商品を1つの工程で・失敗ゼロで作る」単純総合原価計算を学びました。でも、実際の工場はもっと複雑です！<br>
+        たとえば、文化祭で<strong>クッキー</strong>を焼けば数枚は焦げて割れてしまいます（<strong>仕損・減損</strong>）。
+        <strong>オリジナルTシャツ</strong>を作るなら、「裁断（第1工程）→プリント（第2工程）」とリレーで作り（<strong>工程別</strong>）、
+        さらに同じラインで「パーカー組」と「Tシャツ組」を作り分けたり（<strong>組別</strong>）、同じTシャツでも「S・M・Lサイズ」にコストを割り振ったりします（<strong>等級別</strong>）。<br>
+        この章では、2級本番の第4問(2)で最頻出の「4つの応用パターン」を、すべて第20章の<strong>2×2ボックス図の延長</strong>としてスッキリ攻略しましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 正常仕損・正常減損の処理（度外視法）</h2>
+    <p>
+      大量生産の工場では、どんなに気をつけても一定の不良品（<strong>仕損［しそん］</strong>：失敗作）や、材料の蒸発・目減り（<strong>減損［げんそん］</strong>）が発生します。簿記では、原因によって次の2つに分けます。
+    </p>
+    <ul>
+      <li><strong>正常仕損・正常減損</strong>：普通に作業しても避けられない一定範囲のロス → <strong>製品の製造原価に含める</strong>（完成品や月末仕掛品に負担させる）。</li>
+      <li><strong>異常仕損・異常減損</strong>：停電や操作ミスなど異常な原因によるロス → <strong>原価に算入しない</strong>（非原価項目として営業外費用・特別損失等へ）。</li>
+    </ul>
+
+    <h3>度外視法（どがいしほう）の考え方と「負担先」判定ルール</h3>
+    <p>
+      日商簿記2級で圧倒的に出題される<strong>度外視法</strong>とは、ボックス図の貸方（右側）から<strong>正常仕損・正常減損の数量を「最初からなかったもの（ゼロ）」として度外視</strong>し、残りの良品の数量比で原価を自動的に割り振る方法です。
+    </p>
+    <p>
+      ただし、最も大切なのが<strong>「正常仕損費を誰が負担するか？」</strong>という判定です。ルールはたった1つ、<strong>「月末仕掛品が、仕損（減損）の発生点を通過しているかどうか」</strong>で決まります！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正常仕損・減損の負担判定フロー図">
+        <defs>
+          <marker id="arr-dark-21" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+          </marker>
+          <marker id="arr-blue-21" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8"/>
+          </marker>
+          <marker id="arr-green-21" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#15803D"/>
+          </marker>
+        </defs>
+
+        <!-- Title bar -->
+        <text x="360" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E3A8A">正常仕損・正常減損の負担判定フロー（工程の始点0% → 終点100%）</text>
+
+        <!-- Start question box -->
+        <rect x="24" y="48" width="215" height="68" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="131" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">発生点と月末進捗度を比較</text>
+        <text x="131" y="92" text-anchor="middle" font-size="10" fill="#1E293B">月末仕掛品は発生点を</text>
+        <text x="131" y="106" text-anchor="middle" font-size="10" fill="#1E293B">すでに通過したか？</text>
+
+        <!-- Branch 1: Passed / Average -> Both bear -->
+        <line x1="239" y1="70" x2="318" y2="58" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr-blue-21)"/>
+        <text x="278" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">YES（通過済）</text>
+
+        <rect x="322" y="34" width="374" height="92" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="336" y="54" font-size="11.5" font-weight="800" fill="#1D4ED8">両者負担（完成品 ＋ 月末仕掛品）</text>
+        <text x="336" y="73" font-size="10" fill="#1E293B">・発生点 ≦ 月末仕掛品の進捗度（例：発生40% ≦ 月末60%）</text>
+        <text x="336" y="90" font-size="10" fill="#1E293B">・または工程を通じて平均的に発生（減損に多い）</text>
+        <text x="336" y="111" font-size="10" font-weight="700" fill="#1E3A8A">→ ボックス図から仕損数を消去（度外視）してそのまま按分！</text>
+
+        <!-- Branch 2: Not passed / End point -> Complete only -->
+        <line x1="239" y1="96" x2="318" y2="176" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green-21)"/>
+        <text x="262" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">NO（未通過）</text>
+
+        <rect x="322" y="140" width="374" height="106" rx="7" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="336" y="160" font-size="11.5" font-weight="800" fill="#15803D">完成品のみ負担</text>
+        <text x="336" y="179" font-size="10" fill="#1E293B">・発生点 ＞ 月末仕掛品の進捗度（例：発生80% ＞ 月末50%）</text>
+        <text x="336" y="196" font-size="10" fill="#1E293B">・または工程の終点（100%）で検査して発見される場合</text>
+        <text x="336" y="216" font-size="10" font-weight="700" fill="#166534">→ 一旦「月末仕掛品」にも単価を掛けて月末原価を出し、</text>
+        <text x="336" y="233" font-size="10" font-weight="700" fill="#166534">　 仕損分を含めた残額すべてを完成品原価にする！</text>
+
+        <!-- Mini progress bar legend on bottom-left -->
+        <rect x="24" y="148" width="215" height="98" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="131" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">進捗度のイメージ線</text>
+        <line x1="40" y1="192" x2="220" y2="192" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark-21)"/>
+        <circle cx="44" cy="192" r="3.5" fill="#1E293B"/>
+        <circle cx="115" cy="192" r="4" fill="#D97706"/>
+        <circle cx="155" cy="192" r="4" fill="#DC2626"/>
+        <circle cx="210" cy="192" r="3.5" fill="#15803D"/>
+        <text x="44" y="210" text-anchor="middle" font-size="8.8" fill="#475569">0%</text>
+        <text x="115" y="210" text-anchor="middle" font-size="8.8" font-weight="700" fill="#D97706">発生40%</text>
+        <text x="155" y="210" text-anchor="middle" font-size="8.8" font-weight="700" fill="#DC2626">月末60%</text>
+        <text x="210" y="210" text-anchor="middle" font-size="8.8" font-weight="700" fill="#15803D">100%</text>
+        <text x="131" y="232" text-anchor="middle" font-size="9" fill="#1E293B">月末が右にあれば「通過済→両者」</text>
+      </svg>
+      <div class="svg-diagram-caption">図21-1：正常仕損・正常減損の「両者負担 vs 完成品のみ負担」判定フロー</div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題21-1：度外視法による「完成品のみ負担」と「両者負担」の比較</div>
+      <div class="example-card-body">
+        <p>次の生産データ（月初仕掛品ゼロ、材料は始点投入）について、<strong>(A) 正常仕損が終点（100%）で発生した場合</strong>と、<strong>(B) 正常仕損が工程の30%地点で発生した場合</strong>の完成品原価と月末仕掛品原価を求めなさい。</p>
+        <ul>
+          <li>当月投入：<strong>1,000個</strong>（直接材料費 <strong>190,000円</strong>、加工費 <strong>153,000円</strong>）</li>
+          <li>完成品：<strong>750個</strong> ／ 正常仕損：<strong>50個</strong> ／ 月末仕掛品：<strong>200個（加工進捗度50%）</strong></li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 負担先の判定：</span>
+            <strong>(A) 終点100%発生</strong> ＞ 月末50% → 月末は未通過なので<strong>完成品のみ負担</strong>（仕損50個は加工進捗100%＝換算量50個）。<br>
+            <strong>(B) 30%地点発生</strong> ≦ 月末50% → 月末も通過済なので<strong>両者負担</strong>（材料・加工ともに50個を度外視）。
+          </li>
+          <li><span class="step-label">Step 2 (A) 完成品のみ負担の計算：</span>
+            直接材料費：単価 ＝ 190,000円 ÷ (750 ＋ 50 ＋ 200)個 ＝ <strong>190円/個</strong> → 月末：190円 × 200 ＝ <strong>38,000円</strong>、完成品：190円 × (750 ＋ 50) ＝ <strong>152,000円</strong><br>
+            加工費：単価 ＝ 153,000円 ÷ (750 ＋ 50 ＋ 100)個 ＝ 153,000円 ÷ 900個 ＝ <strong>170円/個</strong> → 月末：170円 × 100 ＝ <strong>17,000円</strong>、完成品：170円 × (750 ＋ 50) ＝ <strong>136,000円</strong><br>
+            → <strong>完成品原価 ＝ 288,000円</strong>（152,000＋136,000）、<strong>月末仕掛品原価 ＝ 55,000円</strong>（38,000＋17,000）
+          </li>
+          <li><span class="step-label">Step 3 (B) 両者負担の計算（度外視）：</span>
+            直接材料費：分母 ＝ 750 ＋ 200 ＝ 950個 → 単価 ＝ 190,000円 ÷ 950個 ＝ <strong>200円/個</strong> → 完成品：<strong>150,000円</strong>、月末：<strong>40,000円</strong><br>
+            加工費：分母 ＝ 750 ＋ 100 ＝ 850個 → 単価 ＝ 153,000円 ÷ 850個 ＝ <strong>180円/個</strong> → 完成品：<strong>135,000円</strong>、月末：<strong>18,000円</strong><br>
+            → <strong>完成品原価 ＝ 285,000円</strong>（150,000＋135,000）、<strong>月末仕掛品原価 ＝ 58,000円</strong>（40,000＋18,000）
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cost-box-grid">
+      <div class="cost-box">
+        <div class="cost-box-title">(A) 加工費ボックス（完成品のみ負担・終点発生）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品</div>
+              <div class="cost-cell-metrics"><span>0個 <span class="cost-cell-eq">(0)</span></span><span>0円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入（＠170円）</div>
+              <div class="cost-cell-metrics"><span>1,000個 <span class="cost-cell-eq">(900)</span></span><span>153,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（100%）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>127,500円</span></div>
+            </div>
+            <div class="cost-box-cell is-spoilage">
+              <div class="cost-cell-label">正常仕損（完成品へ加算＋8,500）</div>
+              <div class="cost-cell-metrics"><span>50個 <span class="cost-cell-eq">(50)</span></span><span>8,500円</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（50%）</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(100)</span></span><span>17,000円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>借方換算計 (900)</span><span>153,000円</span></div>
+          <div><span>貸方換算計 (900)</span><span>153,000円</span></div>
+        </div>
+      </div>
+
+      <div class="cost-box">
+        <div class="cost-box-title">(B) 加工費ボックス（両者負担・30%発生→度外視）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品</div>
+              <div class="cost-cell-metrics"><span>0個 <span class="cost-cell-eq">(0)</span></span><span>0円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入（度外視後＠180円）</div>
+              <div class="cost-cell-metrics"><span>1,000個 <span class="cost-cell-eq">(850)</span></span><span>153,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（100%）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>135,000円</span></div>
+            </div>
+            <div class="cost-box-cell is-spoilage">
+              <div class="cost-cell-label">正常仕損（度外視＝計算から除外）</div>
+              <div class="cost-cell-metrics"><span>50個 <span class="cost-cell-eq">(―)</span></span><span>―</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（50%）</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(100)</span></span><span>18,000円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>有効換算計 (850)</span><span>153,000円</span></div>
+          <div><span>有効換算計 (850)</span><span>153,000円</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！「完成品のみ負担」で単純に度外視してはいけないワケ</div>
+      <p style="margin:0;">
+        もし(A)完成品のみ負担のときに、うっかり正常仕損50個をボックスから消して（度外視して）按分すると、<strong>月末仕掛品（55,000円→58,000円）まで正常仕損費を負担してしまい「両者負担」になってしまいます！</strong><br>
+        <strong>鉄則：</strong><br>
+        ・<strong>両者負担</strong>のときだけ、度外視法では仕損・減損の数量を「消して」計算する。<br>
+        ・<strong>完成品のみ負担</strong>のときは、仕損・減損を消さずに残して（月末の取り分を正しく守り）、仕損分の原価をすべて完成品に足し上げる！<br>
+        ・さらに<strong>先入先出法＋正常仕損（両者負担）</strong>で、月初仕掛品がすでに発生点を通過済みの場合は、正常仕損はすべて「当月投入」から生じたものとして当月投入換算量から差し引いて単価を計算します。
+      </p>
+    </div>
+
+    <h3>正常仕損品に「評価額」がある場合と非度外視法</h3>
+    <p>
+      失敗した仕損品でも、スクラップ（鉄くず・端切れ）として売れる<strong>評価額</strong>がある場合は、<strong>正常仕損費から評価額を差し引いた金額（正味負担額）</strong>だけを完成品等に負担させます。
+    </p>
+    <div class="callout-box callout-rule">
+      <div class="callout-title">評価額・非度外視法の処理ルール</div>
+      <ul style="margin:0;">
+        <li><strong>非度外視法</strong>：正常仕損を消さずに、まず完成品・月末仕掛品と並ぶ「第3の項目」として<strong>正常仕損費</strong>を独立計算し、そこから評価額を控除した正味額を負担先（完成品のみ／両者）へ加算する厳密な方法。</li>
+        <li><strong>仕損品評価額の仕訳</strong>：スクラップを保管・売却できるときは、（借）仕損品（または貯蔵品）<span class="badge badge-asset">[資]</span> ／（貸）仕掛品 <span class="badge badge-asset">[資]</span> として仕掛品勘定から控除します。</li>
+      </ul>
+    </div>
+
+    <!-- 4. 工程別総合原価計算 -->
+    <h2>2. 工程別総合原価計算（累加法と前工程費）</h2>
+    <p>
+      1つの製品を「第1工程（生地裁断）→第2工程（プリント・縫製）」のように2つ以上の連続した工程で作る場合は、工程ごとに仕掛品勘定を設定します。日商簿記2級で出題される<strong>累加法（るいかほう）</strong>は、前の工程の完成品原価を次の工程へバトンリレーする超シンプルな方法です！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工程別総合原価計算 累加法バトンリレー図">
+        <defs>
+          <marker id="arr-21-p" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8"/>
+          </marker>
+          <marker id="arr-21-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#15803D"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">累加法：第1工程 → 第2工程への「前工程費」バトンリレー</text>
+
+        <rect x="20" y="45" width="175" height="90" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="107" y="70" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">第1工程仕掛品 [資]</text>
+        <text x="107" y="92" text-anchor="middle" font-size="10" fill="#1E293B">直接材料費＋第1工程加工費</text>
+        <text x="107" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">完成：480個 / 240,000円</text>
+
+        <line x1="195" y1="90" x2="275" y2="90" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#arr-21-p)"/>
+        <text x="235" y="75" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1D4ED8">前工程費</text>
+        <text x="235" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">240,000円</text>
+
+        <rect x="279" y="45" width="215" height="90" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="386" y="70" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">第2工程仕掛品 [資]</text>
+        <text x="386" y="92" text-anchor="middle" font-size="10" fill="#1E293B">前工程費（始点投入扱い！）</text>
+        <text x="386" y="110" text-anchor="middle" font-size="10" fill="#1E293B">＋ 第2工程加工費（138,000円）</text>
+
+        <line x1="494" y1="90" x2="564" y2="90" stroke="#15803D" stroke-width="2.5" marker-end="url(#arr-21-g)"/>
+        <text x="529" y="75" text-anchor="middle" font-size="9.8" font-weight="800" fill="#15803D">完成</text>
+        <text x="529" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">370,000円</text>
+
+        <rect x="568" y="45" width="132" height="90" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="634" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">製品 [資]</text>
+        <text x="634" y="99" text-anchor="middle" font-size="10" fill="#1E293B">460個完成</text>
+        <text x="634" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">370,000円</text>
+
+        <text x="360" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">※第2工程にとって「前工程費」は、第2工程のスタート時に100%投入される「直接材料費」と全く同じ扱い！</text>
+      </svg>
+      <div class="svg-diagram-caption">図21-2：工程別総合原価計算（累加法）の原価の流れ</div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題21-2：累加法による工程別総合原価計算（先入先出法）</div>
+      <div class="example-card-body">
+        <p>第1工程の完成品をすべて第2工程へ振り替える連続工程工場の生産データから、第1工程完成品原価・第2工程完成品原価・各月末仕掛品原価を求めなさい（直接材料費は第1工程の始点投入、両工程とも先入先出法）。</p>
+        <ul>
+          <li><strong>第1工程</strong>：月初 100個（進捗50%、材料18,000円・加工17,000円）／当月投入 500個（材料100,000円・加工147,000円）／第1工程完成 <strong>480個</strong>／月末 <strong>120個（進捗50%）</strong></li>
+          <li><strong>第2工程</strong>：月初 80個（進捗50%、前工程費42,000円・加工12,000円）／当月受入 <strong>480個</strong>（第2工程加工費138,000円）／第2工程完成 <strong>460個</strong>／月末 <strong>100個（進捗40%）</strong></li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 第1工程の計算（先入先出法）：</span>
+            ・直接材料費（当月500個・100,000円 → ＠200円）：月末 120×200 ＝ <strong>24,000円</strong>、完成 ＝ 18,000 ＋ 100,000 − 24,000 ＝ <strong>94,000円</strong><br>
+            ・加工費（当月換算＝480＋60−50＝490個・147,000円 → ＠300円）：月末 60×300 ＝ <strong>18,000円</strong>、完成 ＝ 17,000 ＋ 147,000 − 18,000 ＝ <strong>146,000円</strong><br>
+            → <strong>第1工程完成品原価 ＝ 94,000 ＋ 146,000 ＝ 240,000円</strong>（第1月末仕掛品 ＝ 42,000円）
+          </li>
+          <li><span class="step-label">Step 2 第2工程へ「前工程費」をバトンパス：</span>
+            第1工程完成品 480個・240,000円が、そのまま第2工程の「前工程費（始点投入）」の当月投入になる！<br>
+            ・前工程費（当月480個・240,000円 → ＠500円）：月末 100×500 ＝ <strong>50,000円</strong>、完成 ＝ 42,000 ＋ 240,000 − 50,000 ＝ <strong>232,000円</strong>
+          </li>
+          <li><span class="step-label">Step 3 第2工程加工費と完成品原価：</span>
+            ・加工費（当月換算＝460＋40−40＝460個・138,000円 → ＠300円）：月末 40×300 ＝ <strong>12,000円</strong>、完成 ＝ 12,000 ＋ 138,000 − 12,000 ＝ <strong>138,000円</strong><br>
+            → <strong>第2工程完成品原価 ＝ 232,000 ＋ 138,000 ＝ 370,000円</strong>（第2月末仕掛品 ＝ 62,000円）
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題21-2の工程間振替・製品完成仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第2工程仕掛品 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">240,000</td>
+            <td>第1工程仕掛品 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">240,000</td>
+          </tr>
+          <tr>
+            <td>製品 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">370,000</td>
+            <td>第2工程仕掛品 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">370,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td>
+            <td class="yen">610,000</td>
+            <td>貸方合計</td>
+            <td class="yen">610,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 第1工程から第2工程へ前工程費240,000円を振り替え、第2工程で完成した370,000円を製品勘定へ振り替える。</div>
+    </div>
+
+    <!-- 5. 組別総合原価計算 -->
+    <h2>3. 組別総合原価計算（異種製品を同じ工場で作る）</h2>
+    <p>
+      同じ工場で種類の異なる製品（例：<strong>A組＝チョコクッキー、B組＝抹茶クッキー</strong>）を連続生産するときに使うのが<strong>組別総合原価計算</strong>です。製造費用を各組に直結する<strong>組直接費</strong>と、両組に共通する<strong>組間接費</strong>（電気代・工場長給料など）に分けて計算します。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表21-1：組別総合原価計算の例（組間接費を直接作業時間で配賦）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>原価要素（当月投入）</th>
+            <th>合計</th>
+            <th>A組（チョコ）</th>
+            <th>B組（抹茶）</th>
+            <th>処理ルール</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>組直接費（直接材料費・直接労務費）</td>
+            <td class="yen">310,000</td>
+            <td class="yen">190,000</td>
+            <td class="yen">120,000</td>
+            <td>各組の仕掛品へ直接賦課</td>
+          </tr>
+          <tr>
+            <td>組間接費（直接作業時間：A 300h / B 200h）</td>
+            <td class="yen">150,000</td>
+            <td class="yen">90,000</td>
+            <td class="yen">60,000</td>
+            <td>配賦率 ＠300円/h で各組へ配賦</td>
+          </tr>
+          <tr class="ledger-total">
+            <td>当月製造費用合計</td>
+            <td class="yen">460,000</td>
+            <td class="yen">280,000</td>
+            <td class="yen">180,000</td>
+            <td>各組ごとに単純総合原価計算を実行</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      組間接費を各組へ配賦したあとは、<strong>「A組仕掛品」「B組仕掛品」のそれぞれで第20章と同じ単純総合原価計算（ボックス図）を行うだけ</strong>です！
+    </p>
+
+    <!-- 6. 等級別総合原価計算 -->
+    <h2>4. 等級別総合原価計算（サイズ違いの等価係数と積数）</h2>
+    <p>
+      同じ材料・同じ工程で作られるけれど、<strong>サイズや重さ・品質だけが異なる同種製品（等級製品）</strong>には<strong>等級別総合原価計算</strong>を使います。代表例が、サイズ違いの<strong>Tシャツ（S・M・L）</strong>です！
+    </p>
+    <p>
+      まずは<strong>「全体の完成品総合原価」を通常の単純総合原価計算で1つまとめて計算</strong>し、その完成品総合原価を<strong>等価係数（重みづけ比率）× 完成品数量 ＝ 積数（せきすう）</strong>の比で各等級に割り振ります。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題21-3：Tシャツ S・M・Lの等級別総合原価計算</div>
+      <div class="example-card-body">
+        <p>当月のTシャツ完成品総合原価は<strong>420,000円</strong>であった。次の生産データ・等価係数に基づき、各サイズの完成品原価と1枚あたり単位原価を求めなさい。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 各等級の「積数」を計算：</span> 積数 ＝ 完成品数量 × 等価係数（S：200×0.8＝160、M：300×1.0＝300、L：200×1.2＝240）</li>
+          <li><span class="step-label">Step 2 積数合計と積数1単位あたり原価：</span> 積数合計 ＝ 160 ＋ 300 ＋ 240 ＝ <strong>700</strong> → 単価 ＝ 420,000円 ÷ 700 ＝ <strong>600円</strong></li>
+          <li><span class="step-label">Step 3 各サイズの完成品原価と単位原価：</span> 積数 × 600円 で各等級の完成品原価を算出し、完成品枚数で割る。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表21-2：Tシャツ（S・M・L）の等価係数・積数計算表</div>
+      <table>
+        <thead>
+          <tr>
+            <th>等級（サイズ）</th>
+            <th class="num">完成品数量</th>
+            <th class="num">等価係数</th>
+            <th class="num">積数（数量×係数）</th>
+            <th class="num">完成品原価（＠600円）</th>
+            <th class="num">1枚あたり単位原価</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;"><strong>Sサイズ</strong></td>
+            <td class="num">200 枚</td>
+            <td class="num">0.8</td>
+            <td class="num">160</td>
+            <td class="yen">96,000</td>
+            <td class="yen">480</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;"><strong>Mサイズ（基準）</strong></td>
+            <td class="num">300 枚</td>
+            <td class="num">1.0</td>
+            <td class="num">300</td>
+            <td class="yen">180,000</td>
+            <td class="yen">600</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;"><strong>Lサイズ</strong></td>
+            <td class="num">200 枚</td>
+            <td class="num">1.2</td>
+            <td class="num">240</td>
+            <td class="yen">144,000</td>
+            <td class="yen">720</td>
+          </tr>
+          <tr class="ledger-total">
+            <td style="text-align:center;">合計</td>
+            <td class="num">700 枚</td>
+            <td class="num">―</td>
+            <td class="num">700</td>
+            <td class="yen">420,000</td>
+            <td class="yen">―</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">検算の裏ワザ！単位原価の比＝等価係数の比</div>
+      <p style="margin:0;">
+        上の表を見ると、単位原価が S 480円：M 600円：L 720円 ＝ <strong>0.8：1.0：1.2（等価係数そのまま！）</strong> になっています。基準（係数1.0）のMサイズが600円なので、Sは 600×0.8＝480円、Lは 600×1.2＝720円と一瞬で検算できます！
+      </p>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第21章 1ページまとめカード</div>
+      <ul>
+        <li><strong>正常仕損・減損（度外視法）</strong>：発生点 ＞ 月末進捗度（または終点100%）なら<strong>完成品のみ負担</strong>（仕損を消さず残額を完成品へ）。発生点 ≦ 月末進捗度（または平均的発生）なら<strong>両者負担</strong>（仕損を度外視＝消去して按分）。</li>
+        <li><strong>工程別（累加法）</strong>：第1工程完成品原価を第2工程の「<strong>前工程費</strong>（始点投入の直接材料費と同じ扱い）」として引き継ぐ。</li>
+        <li><strong>組別総合原価計算</strong>：組直接費は直課、組間接費は配賦基準で各組に配賦し、組ごとに単純総合原価計算。</li>
+        <li><strong>等級別総合原価計算</strong>：完成品総合原価をまず出し、<strong>積数（生産量 × 等価係数）</strong>の比で各等級へ按分する。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第21章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：正常仕損（度外視法・先入先出法）</div>
+        <p>次の資料に基づき、先入先出法・度外視法により完成品原価および月末仕掛品原価を求めなさい。直接材料はすべて工程の始点で投入し、正常仕損は工程の進捗度<strong>40%</strong>の時点で発生している。</p>
+        <ul>
+          <li>月初仕掛品：100個（進捗度50%、直接材料費 32,000円、加工費 14,000円）</li>
+          <li>当月投入：500個（直接材料費 141,000円、加工費 138,000円）</li>
+          <li>完成品：450個 ／ 正常仕損：30個 ／ 月末仕掛品：120個（進捗度50%）</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：工程別総合原価計算（累加法・平均法）</div>
+        <p>第1工程と第2工程からなる工場において、累加法・平均法により第1工程完成品原価、第2工程完成品原価、第2工程月末仕掛品原価を求めなさい。また、第1工程から第2工程への振替仕訳を示しなさい（直接材料は第1工程の始点投入）。</p>
+        <ul>
+          <li><strong>第1工程</strong>：月初 100個（進捗40%、材料21,000円・加工8,000円）／当月投入 400個（材料79,000円・加工84,000円）／完成（第2工程へ）<strong>400個</strong>／月末 <strong>100個（進捗60%）</strong></li>
+          <li><strong>第2工程</strong>：月初 50個（進捗60%、前工程費 20,000円・加工14,000円）／当月受入 <strong>400個</strong>（当月加工費 74,000円）／完成 <strong>350個</strong>／月末 <strong>100個（進捗50%）</strong></li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：等級別総合原価計算</div>
+        <p>当月の完成品総合原価は<strong>660,000円</strong>であった。次の等級製品の完成品数量と等価係数から、各製品の完成品原価および単位原価を求めなさい。</p>
+        <ul>
+          <li>甲製品：完成 400個、等価係数 <strong>1.0</strong></li>
+          <li>乙製品：完成 300個、等価係数 <strong>1.5</strong></li>
+          <li>丙製品：完成 100個、等価係数 <strong>2.5</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第21章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：正常仕損（度外視法・先入先出法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：完成品原価 271,000円 ／ 月末仕掛品原価 54,000円</strong></p>
+          <p>
+            <strong>判定：</strong> 発生点40% ≦ 月末進捗度50% なので<strong>両者負担</strong>。さらに月初仕掛品（50%）もすでに発生点（40%）を通過しているため、正常仕損30個は当月投入から発生したものとして、度外視法により当月投入分から30個（加工も換算除外）を差し引いて計算します。<br>
+            ・<strong>直接材料費</strong>：有効当月投入 ＝ 500 − 30 ＝ 470個 → 141,000円 ÷ 470個 ＝ <strong>＠300円</strong><br>
+            　月末仕掛品：120個 × 300円 ＝ <strong>36,000円</strong> ／ 完成品：32,000 ＋ 141,000 − 36,000 ＝ <strong>137,000円</strong><br>
+            ・<strong>加工費</strong>：完成450 ＋ 月末換算60 − 月初換算50 ＝ 460個（正常仕損はすでに度外視済）→ 138,000円 ÷ 460個 ＝ <strong>＠300円</strong><br>
+            　月末仕掛品：60個 × 300円 ＝ <strong>18,000円</strong> ／ 完成品：14,000 ＋ 138,000 − 18,000 ＝ <strong>134,000円</strong><br>
+            ・<strong>合計</strong>：完成品原価 ＝ 137,000 ＋ 134,000 ＝ <strong>271,000円</strong>、月末仕掛品原価 ＝ 36,000 ＋ 18,000 ＝ <strong>54,000円</strong><br>
+            （検算：借方計 32,000＋14,000＋141,000＋138,000 ＝ 325,000円 ／ 貸方計 271,000＋54,000 ＝ 325,000円）
+          </p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：工程別総合原価計算（累加法・平均法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：第1工程完成品原価 160,000円 ／ 第2工程完成品原価 217,000円 ／ 第2工程月末仕掛品原価 51,000円</strong></p>
+          <p>
+            <strong>(1) 第1工程（平均法）：</strong><br>
+            ・直接材料費：(21,000＋79,000) ÷ (400＋100) ＝ 100,000 ÷ 500 ＝ ＠200円 → 完成 80,000円、月末 20,000円<br>
+            ・加工費：(8,000＋84,000) ÷ (400＋60) ＝ 92,000 ÷ 460 ＝ ＠200円 → 完成 80,000円、月末 12,000円<br>
+            → 第1工程完成品原価 ＝ 80,000 ＋ 80,000 ＝ <strong>160,000円</strong>（第1月末：32,000円）<br>
+            <strong>(2) 第2工程（平均法）：</strong><br>
+            ・前工程費：(20,000＋160,000) ÷ (350＋100) ＝ 180,000 ÷ 450 ＝ ＠400円 → 完成 140,000円、月末 40,000円<br>
+            ・加工費：(14,000＋74,000) ÷ (350＋50) ＝ 88,000 ÷ 400 ＝ ＠220円 → 完成 77,000円、月末 11,000円<br>
+            → 第2工程完成品原価 ＝ 140,000 ＋ 77,000 ＝ <strong>217,000円</strong>、第2工程月末仕掛品原価 ＝ 40,000 ＋ 11,000 ＝ <strong>51,000円</strong><br>
+            （検算：第2工程 借方計 20,000＋14,000＋160,000＋74,000 ＝ 268,000円 ／ 貸方計 217,000＋51,000 ＝ 268,000円）
+          </p>
+          <div class="journal-entry">
+            <div class="je-header">第1工程 → 第2工程 振替仕訳</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第2工程仕掛品 <span class="badge badge-asset">[資]</span></td>
+                  <td class="yen">160,000</td>
+                  <td>第1工程仕掛品 <span class="badge badge-asset">[資]</span></td>
+                  <td class="yen">160,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：第1工程完成品原価160,000円を第2工程仕掛品勘定へ振り替える。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：等級別総合原価計算</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：甲 240,000円（＠600円）／ 乙 270,000円（＠900円）／ 丙 150,000円（＠1,500円）</strong></p>
+          <p>
+            ・積数：甲 400×1.0＝400、乙 300×1.5＝450、丙 100×2.5＝250 → 積数合計 ＝ 400 ＋ 450 ＋ 250 ＝ <strong>1,100</strong><br>
+            ・積数1あたり単価 ＝ 660,000円 ÷ 1,100 ＝ <strong>600円</strong><br>
+            ・甲：400 × 600 ＝ <strong>240,000円</strong>（＠600円）<br>
+            ・乙：450 × 600 ＝ <strong>270,000円</strong>（＠900円）<br>
+            ・丙：250 × 600 ＝ <strong>150,000円</strong>（＠1,500円）<br>
+            合計確認：240,000 ＋ 270,000 ＋ 150,000 ＝ 660,000円
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

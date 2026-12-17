@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10章 有価証券の4区分と償却原価法 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="09_com_notes_credit.html">← 第9章：手形・電子記録債権・貸倒</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="10_com_securities">この章を学習完了にする</button>
+      <a href="11_com_fixed_assets_lease.html">第11章：固定資産・リース取引 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 2：2級商業簿記①</span>
+        <span class="bridge-badge">2級新分野</span>
+        <span class="study-time">目安学習時間：70分</span>
+        <span class="cbt-tag">CBT第1問・第2問・第3問 超頻出</span>
+      </div>
+      <h1>第10章：有価証券の4区分と償却原価法</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>有価証券の購入時の付随費用と、社債売買に伴う「端数利息」を日割計算で処理できる</li>
+          <li>有価証券を保有目的別に「4区分」に分類し、それぞれの期末評価ルールを説明できる</li>
+          <li>満期保有目的債券の「償却原価法（定額法）」と、その他有価証券の「全部純資産直入法・翌期首再振替」を正確に仕訳できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：同じ「推しのグッズやカード」でも持ち方が違えば扱いが変わる？</div>
+      <p>
+        高校2年生のケンタは、トレカ（トレーディングカード）を集めるのが趣味。でも同じカードでも、
+        「①値上がりしたらすぐ転売する用」「②公式大会まで絶対に手放さず保管する用」「③コラボ相手のチームの応援証として持つ用」「④とりあえず長期コレクション用」では、毎日値段をチェックするかどうかも変わりますよね。
+        会社の<strong>有価証券（株式や社債）</strong>もまったく同じ！<strong>「なぜ持っているのか（保有目的）」によって4つに分類</strong>し、決算での評価ルールを変えるのが2級の大きなポイントです。
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 有価証券の取得原価と端数利息（タイムテーブル）</h2>
+    <p>
+      株式や社債を購入したときは、<strong>購入代価 ＋ 付随費用（売買手数料など）</strong>を<strong>取得原価</strong>にします。
+    </p>
+    <p>
+      ただし<strong>社債（国債や社債などの公社債）を利払日と利払日の途中で売買</strong>したときは、前回の利払日の翌日から売買当日までの利息を売り手から買い手が立て替える<strong>端数利息</strong>が発生します。端数利息は取得原価に含めず、<strong>有価証券利息 <span class="badge badge-revenue">[収]</span></strong> 勘定で別処理します！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="社債の端数利息タイムテーブル">
+        <defs>
+          <marker id="ch10-arr1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">端数利息のタイムテーブル（額面 1,000,000円・年利率 3.65%・利払日 3/31 と 9/30）</text>
+
+        <line x1="45" y1="88" x2="675" y2="88" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch10-arr1)"/>
+
+        <!-- Seller's period -->
+        <rect x="110" y="64" width="215" height="24" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+        <text x="217" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">売り手の保有期間（4/1〜6/29：90日）</text>
+
+        <!-- Buyer's period -->
+        <rect x="325" y="64" width="235" height="24" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+        <text x="442" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">買い手（当社）の保有期間（93日）</text>
+
+        <circle cx="110" cy="88" r="4" fill="#1E293B"/>
+        <text x="110" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">3/31 前回利払日</text>
+
+        <circle cx="325" cy="88" r="5" fill="#DC2626"/>
+        <text x="325" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">6/29 売買日（購入）</text>
+        <text x="325" y="123" text-anchor="middle" font-size="9" fill="#DC2626">端数利息 9,000円を支払</text>
+
+        <circle cx="560" cy="88" r="4" fill="#15803D"/>
+        <text x="560" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">9/30 利払日</text>
+        <text x="560" y="123" text-anchor="middle" font-size="9" fill="#15803D">半年分 18,250円を受取</text>
+
+        <text x="360" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">端数利息 ＝ 1,000,000 × 3.65% × (90日 ÷ 365日) ＝ 9,000円（購入時に有価証券利息[収]の借方に記入）</text>
+        <text x="360" y="170" text-anchor="middle" font-size="9" fill="#475569">→ 9/30に半年分18,250円を受け取ると、差し引き 18,250 − 9,000 ＝ 9,250円 が正味の利息収益になります！</text>
+      </svg>
+      <div class="svg-diagram-caption">図10-1：社債購入時の端数利息タイムテーブル（有価証券利息の借方で相殺予約する仕組み）</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題10-1：端数利息を伴う社債の購入（＠98円）と半年後の利払い</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【6/29 購入】売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">980,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">989,000</td>
+          </tr>
+          <tr>
+            <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">9,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>【9/30 利払】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">18,250</td>
+            <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">18,250</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 社債の単価は額面100円あたりの金額（＠98円なら 1,000,000 × 98 ÷ 100 ＝ 980,000円）で計算します。端数利息9,000円は取得原価に入れず、有価証券利息の借方に置きます。なお売却時は逆に売り手が端数利息を受け取るため、貸方に <strong>有価証券利息 [収]</strong> が立ちます。</div>
+    </div>
+
+    <h2>2. 有価証券の4区分マトリクス（全体像）</h2>
+    <p>
+      簿記2級では、有価証券を次の<strong>4つの区分</strong>に分けて管理します。この一覧表を頭に叩き込むことが攻略の第一歩です！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表10-1：有価証券の4区分 完全マトリクス</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">保有目的区分</th>
+            <th style="width:16%;">B/S表示区分</th>
+            <th style="width:18%;">対象となる証券</th>
+            <th style="width:20%;">期末の評価方法</th>
+            <th style="width:28%;">評価差額の扱い</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 売買目的有価証券</strong> <span class="badge badge-asset">[資]</span></td>
+            <td>流動資産</td>
+            <td>株式・社債<br>（短期の値上がり益狙い）</td>
+            <td><strong>時価法</strong></td>
+            <td><strong>P/Lに計上（当期の損益）</strong><br><strong>有価証券評価益[収] / 評価損[費]</strong></td>
+          </tr>
+          <tr>
+            <td><strong>② 満期保有目的債券</strong> <span class="badge badge-asset">[資]</span></td>
+            <td>投資その他の資産<br>（1年内満期は流動）</td>
+            <td>社債・国債のみ<br>（満期まで保有する意思）</td>
+            <td><strong>償却原価法</strong><br>（定額法）</td>
+            <td>時価評価しない。<br>金利調整差額を <strong>有価証券利息[収]</strong> へ</td>
+          </tr>
+          <tr>
+            <td><strong>③ 子会社株式・<br>関連会社株式</strong> <span class="badge badge-asset">[資]</span></td>
+            <td>投資その他の資産</td>
+            <td>株式のみ<br>（子会社50%超／関連会社20%〜50%）</td>
+            <td><strong>取得原価法</strong><br>（評価替えしない）</td>
+            <td><strong>評価差額なし</strong><br>（時価が動いてもそのまま）</td>
+          </tr>
+          <tr>
+            <td><strong>④ その他有価証券</strong> <span class="badge badge-asset">[資]</span></td>
+            <td>投資その他の資産</td>
+            <td>株式・社債<br>（①〜③以外の長期保有）</td>
+            <td><strong>時価法</strong></td>
+            <td><strong>B/S純資産直入（全部純資産直入法）</strong><br><strong>その他有価証券評価差額金[純]</strong><br>※翌期首に再振替（洗替法）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 売買目的有価証券の売却（移動平均法）と期末評価</h2>
+    <p>
+      同じ銘柄の株式を単価を変えて複数回買った場合、1株あたりの帳簿価額は<strong>移動平均法</strong>（買うたびに合計金額÷合計株数で平均単価を出し直す方法）で計算します。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題10-2：売買目的有価証券の移動平均法・売却・期末評価</div>
+      <div class="example-card-body">
+        <p>当期におけるA社株式（売買目的）の取引と決算データは次のとおりである。</p>
+        <ul>
+          <li>5月10日：A社株式 100株を＠1,000円で購入し、売買手数料 2,000円とともに当座預金から支払った。</li>
+          <li>8月20日：A社株式 100株を＠1,180円（手数料なし）で追加購入し、当座預金から支払った。</li>
+          <li>11月5日：A社株式 120株を＠1,250円で売却し、代金は普通預金に入金された。</li>
+          <li>3月31日（決算）：A社株式の期末時価は＠1,050円であった。</li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 移動平均単価の算定：</span> 5/10＝102,000円（100株）。8/20追加＝118,000円（100株）。合計 <strong>220,000円 ÷ 200株 ＝ @1,100円</strong>。</li>
+          <li><span class="step-label">Step 2 売却損益の算定：</span> 売価 120株×1,250円 ＝ 150,000円。原価 120株×1,100円 ＝ 132,000円 → <strong>有価証券売却益 18,000円</strong>。</li>
+          <li><span class="step-label">Step 3 期末時価評価：</span> 残80株（帳簿 80×1,100 ＝ 88,000円）vs 期末時価（80×1,050 ＝ 84,000円）→ <strong>有価証券評価損 4,000円</strong>。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題10-2 解答：売却時と決算時の仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【11/5 売却】普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+            <td>売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">132,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>有価証券売却益 <span class="badge badge-revenue">[収]</span></td><td class="yen">18,000</td>
+          </tr>
+          <tr>
+            <td>【3/31 決算】有価証券評価損 <span class="badge badge-expense">[費]</span></td><td class="yen">4,000</td>
+            <td>売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 売買目的有価証券の期末評価は「切放法」（評価後の84,000円をそのまま翌期へ繰り越し、翌期首に戻さない）が2級の標準です（問題で洗替法の指示がある場合のみ翌期首に戻します）。</div>
+    </div>
+
+    <h2>4. 満期保有目的債券と償却原価法（定額法タイムテーブル）</h2>
+    <p>
+      たとえば額面 1,000,000円の社債を 960,000円（割引発行）で買って満期まで持つと、満期日には 1,000,000円が戻ってきます。この差額 <strong>40,000円は実質的な「利息の追加」</strong>（金利の調整）です。
+      そこで満期までの期間にわたって、毎年コツコツ帳簿価額を額面に近づけていく方法が<strong>償却原価法（定額法）</strong>です！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="満期保有目的債券の償却原価法 定額法タイムテーブル">
+        <defs>
+          <marker id="ch10-arr2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">償却原価法（定額法）タイムテーブル：額面 1,000,000円 ／ 取得価額 960,000円 ／ 償還期間 5年</text>
+
+        <line x1="50" y1="95" x2="670" y2="95" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch10-arr2)"/>
+
+        <!-- 5 yearly segments -->
+        <rect x="80" y="70" width="110" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+        <text x="135" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">1年目 +8,000</text>
+
+        <rect x="190" y="70" width="110" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+        <text x="245" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">2年目 +8,000</text>
+
+        <rect x="300" y="70" width="110" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+        <text x="355" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">3年目 +8,000</text>
+
+        <rect x="410" y="70" width="110" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+        <text x="465" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">4年目 +8,000</text>
+
+        <rect x="520" y="70" width="110" height="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+        <text x="575" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">5年目 +8,000</text>
+
+        <!-- Ticks & Values -->
+        <circle cx="80" cy="95" r="4" fill="#1E293B"/>
+        <text x="80" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">X1/4/1</text>
+        <text x="80" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">960,000</text>
+
+        <circle cx="190" cy="95" r="4" fill="#1E293B"/>
+        <text x="190" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">X2/3/31</text>
+        <text x="190" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">968,000</text>
+
+        <circle cx="300" cy="95" r="4" fill="#1E293B"/>
+        <text x="300" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">X3/3/31</text>
+        <text x="300" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">976,000</text>
+
+        <circle cx="410" cy="95" r="4" fill="#1E293B"/>
+        <text x="410" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">X4/3/31</text>
+        <text x="410" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">984,000</text>
+
+        <circle cx="520" cy="95" r="4" fill="#1E293B"/>
+        <text x="520" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">X5/3/31</text>
+        <text x="520" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">992,000</text>
+
+        <circle cx="630" cy="95" r="5" fill="#15803D"/>
+        <text x="630" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">X6/3/31満期</text>
+        <text x="630" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">1,000,000</text>
+
+        <text x="360" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">1年あたりの償却額 ＝ (1,000,000 − 960,000) ÷ 5年(60か月) ＝ 8,000円/年</text>
+        <text x="360" y="174" text-anchor="middle" font-size="9" fill="#475569">※期中取得の場合は「取得月から決算月までの月数 ÷ 満期までの総月数」で月割計算します！</text>
+      </svg>
+      <div class="svg-diagram-caption">図10-2：償却原価法（定額法）による帳簿価額の推移（毎年8,000円ずつ額面へ近づく）</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">図10-2の決算仕訳（クーポン利息1%＝10,000円受取 ＋ 償却原価法 8,000円）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【クーポン】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+            <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>【償却原価】満期保有目的債券 <span class="badge badge-asset">[資]</span></td><td class="yen">8,000</td>
+            <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">8,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> もし期末時価が950,000円に下がっていても、満期保有目的債券は時価評価しません（B/S価額は968,000円）。なお取得価額が額面より高い（例：1,040,000円）ときは、逆に毎年8,000円減額する逆仕訳になります。</div>
+    </div>
+
+    <h2>5. 子会社・関連会社株式と「その他有価証券」</h2>
+    <ul>
+      <li><strong>子会社株式・関連会社株式 <span class="badge badge-asset">[資]</span>：</strong> 支配・影響力の維持が目的なので売る予定がなく、決算で時価が上下しても<strong>取得原価のまま据え置き</strong>ます（仕訳なし）。</li>
+      <li><strong>その他有価証券 <span class="badge badge-asset">[資]</span>：</strong> 長期保有や取引先との付き合いで持つ株など。時価評価しますが、すぐ売るわけではないので損益計算書（P/L）には入れず、純資産の部に設ける<strong>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></strong> に直接計上します（<strong>全部純資産直入法</strong>）。そして<strong>翌期首に必ず逆仕訳（再振替仕訳＝洗替法）</strong>で取得原価に戻します！</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題10-3：その他有価証券（取得原価 500,000円 → 期末時価 560,000円）の期末と翌期首</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【X1年度末】その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">60,000</td>
+            <td>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">60,000</td>
+          </tr>
+          <tr>
+            <td>【X2年度期首】その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">60,000</td>
+            <td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">60,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> もし期末時価が 470,000円（値下がり30,000円）だった場合でも、全部純資産直入法では借方に <strong>その他有価証券評価差額金 [純]</strong> 30,000 ／ 貸方に <strong>その他有価証券 [資]</strong> 30,000 とします（※第14章で「税効果会計」と組み合わせる重要論点にもなります）。</div>
+    </div>
+
+    <!-- 4. ひっかけ注意 / CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>評価差額の科目ミス：</strong> 売買目的は <strong>有価証券評価益/損</strong>（P/L）、その他有価証券は <strong>その他有価証券評価差額金</strong>（B/S純資産）！ 逆にしてしまうミスが最も多いです。</li>
+        <li><strong>期中取得の償却原価法：</strong> 「10月1日に償還まで残り3年6か月（42か月）の社債を取得し、3月31日に決算」のとき、取得から決算までの月数は <strong>6か月（42分の6）</strong> です。1年丸ごと増やさないようタイムテーブルを描いて確認しましょう！</li>
+        <li><strong>配当金と利息：</strong> 株式から受け取るのは <strong>受取配当金 [収]</strong>、社債から受け取るのは <strong>有価証券利息 [収]</strong> です。</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      第3問の財務諸表作成では、期末残高試算表に「その他有価証券評価差額金」が載っていなくても、その他有価証券の時価評価でB/Sの純資産の部に自分で追加する必要があります。また売買目的有価証券はB/S「流動資産」、その他3区分は「投資その他の資産」に分かれる点もチェック！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第10章 1ページまとめカード</div>
+      <ul>
+        <li><strong>取得原価と端数利息：</strong> 売買手数料は取得原価に含める。社債売買の端数利息は別建てで <strong>有価証券利息[収]</strong>。</li>
+        <li><strong>4区分の評価ルール：</strong>
+          ①売買目的＝時価（P/L：<strong>有価証券評価損益</strong>）
+          ②満期保有＝償却原価法（定額法で <strong>有価証券利息</strong>）
+          ③子会社・関連会社＝取得原価
+          ④その他＝時価（B/S：<strong>その他有価証券評価差額金[純]</strong>、翌期首に再振替）</li>
+        <li><strong>移動平均法：</strong> 追加購入のたびに「総帳簿金額÷総株数」で平均単価を更新してから売却原価を求める。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第10章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：社債の購入と端数利息・償却原価法</div>
+        <p>(1) 8月29日、売買目的でB社社債（額面 730,000円、年利率 2.5%、利払日は6月末と12月末）を額面100円につき97円で購入し、前回利払日の翌日から売買当日までの60日分の端数利息とともに当座預金から支払った。<br>
+           (2) X1年10月1日、満期保有目的でC社社債（額面 1,000,000円、満期日 X5年3月31日［残存42か月］、無利息）を958,000円で取得し、普通預金から支払った。X2年3月31日（決算日）における償却原価法（定額法）の決算整理仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：売買目的有価証券の移動平均法・売却・決算評価</div>
+        <p>期首保有のD社株式（売買目的）100株（帳簿価額 110,000円）に加え、期中に100株を＠1,300円で購入した。その後150株を＠1,350円で売却し（代金は普通預金）、期末時価は＠1,280円であった。追加購入時・売却時・期末決算時の仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：有価証券4区分の期末評価総合</div>
+        <p>決算（3月31日）において、保有する次の有価証券の期末評価仕訳（全部純資産直入法）を示しなさい（仕訳不要のものは「仕訳なし」と記すこと）。<br>
+           ・売買目的有価証券（帳簿 300,000円 ／ 時価 325,000円）<br>
+           ・関連会社株式（帳簿 800,000円 ／ 時価 650,000円）<br>
+           ・その他有価証券（取得原価 450,000円 ／ 時価 420,000円）</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第10章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：社債の購入と端数利息・償却原価法</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>(1) 購入代価 ＝ 730,000 × 97 ÷ 100 ＝ 708,100円 ／ 端数利息 ＝ 730,000 × 2.5% × 60 ÷ 365 ＝ <strong>3,000円</strong></li>
+            <li>(2) 金利調整差額 ＝ 1,000,000 − 958,000 ＝ 42,000円。1か月あたり ＝ 42,000 ÷ 42か月 ＝ 1,000円/月。当期（10/1〜3/31＝6か月分）＝ <strong>6,000円</strong>。</li>
+          </ul>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1)】売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">708,100</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">711,100</td>
+                </tr>
+                <tr>
+                  <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">3,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>【(2)】満期保有目的債券 <span class="badge badge-asset">[資]</span></td><td class="yen">6,000</td>
+                  <td>有価証券利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">6,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：期中取得の償却原価法は、必ず「取得から満期までの総月数」で割って月単価を出してから当期保有月数を掛けます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：売買目的有価証券の移動平均法</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>追加購入後の平均単価 ＝ (110,000 ＋ 130,000) ÷ 200株 ＝ <strong>@1,200円</strong></li>
+            <li>売却原価 ＝ 150株 × 1,200 ＝ 180,000円 ／ 売価 ＝ 150株 × 1,350 ＝ 202,500円 → 売却益 <strong>22,500円</strong></li>
+            <li>期末残50株（帳簿 50×1,200 ＝ 60,000円）vs 時価（50×1,280 ＝ 64,000円）→ 評価益 <strong>4,000円</strong></li>
+          </ul>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【購入】売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">130,000</td>
+                  <td>当座預金（または現金等） <span class="badge badge-asset">[資]</span></td><td class="yen">130,000</td>
+                </tr>
+                <tr>
+                  <td>【売却】普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">202,500</td>
+                  <td>売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">180,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>有価証券売却益 <span class="badge badge-revenue">[収]</span></td><td class="yen">22,500</td>
+                </tr>
+                <tr>
+                  <td>【決算】売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+                  <td>有価証券評価益 <span class="badge badge-revenue">[収]</span></td><td class="yen">4,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：問題文に決済手段の指定がない購入時は、当座預金や現金等を用います（試験では必ず支払手段が明記されます）。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：有価証券4区分の期末評価</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>※ <strong>関連会社株式</strong>は取得原価評価のため <strong>仕訳なし</strong>（時価が下落しても評価替えしない。ただし著しい下落＝減損を除く）。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【売買目的】売買目的有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+                  <td>有価証券評価益 <span class="badge badge-revenue">[収]</span></td><td class="yen">25,000</td>
+                </tr>
+                <tr>
+                  <td>【その他】その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">30,000</td>
+                  <td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：その他有価証券は時価が下がった場合も、全部純資産直入法では借方に「その他有価証券評価差額金 [純]」を計上します（翌期首に再振替仕訳を行います）。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

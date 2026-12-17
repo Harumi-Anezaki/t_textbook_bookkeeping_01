@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第18章 費目別計算（材料費・労務費・経費） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="17_ind_overview_flow.html">← 前の章（第17章）</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="18_ind_elements">この章を学習完了にする</button>
+      <a href="19_ind_overhead_dept.html">次の章（第19章） →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 4：2級工業簿記①</span>
+        <span class="bridge-badge">商簿→工簿：仕入・給料の進化版</span>
+        <span class="study-time">目安学習時間：65分</span>
+        <span class="cbt-tag">CBT第4問 頻出</span>
+      </div>
+      <h1>第18章：費目別計算（材料費・労務費・経費）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>材料の購入原価（材料副費の予定配賦と材料受入価格差異）を計算・仕訳できる</li>
+          <li>材料消費額の計算（継続記録法 vs 棚卸計算法、先入先出法・移動平均法・予定価格法と材料消費価格差異、棚卸減耗費）を理解できる</li>
+          <li>労務費の支払額と消費額のズレ（前月未払・当月未払タイムライン）と、直接工・間接工の分類、予定賃率・賃率差異を計算できる</li>
+          <li>経費の4分類（支払・月割・測定・発生経費）と外注加工賃を正しく処理できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：ケースの送料・バイトの締め日・工房の電気代</div>
+      <p>
+        スマホケース工房を始めたミユは、実務の壁にぶつかりました。「ネットで買った透明ケース、本体は1枚300円だけど送料（材料副費）が毎回バラバラで計算が大変！」「しかもバイトの給料日は25日なのに、原価計算は1日〜末日で集計したい！」「電気代や減価償却費ってどうやって1か月分にするの？」。
+      </p>
+      <p>
+        この章では、原価計算のステップ1である<strong>費目別計算（材料費・労務費・経費を正確に計算して仕掛品・製造間接費へ流す方法）</strong>をマスターします！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 材料費の計算①：購入原価と材料副費の予定配賦</h2>
+    <p>
+      材料を買ったときの原価（購入原価）は、商業簿記の「仕入諸掛」と同じく、<strong>購入代価＋付随費用（材料副費）</strong>で計算します。材料副費には次の2種類があります。
+    </p>
+    <ul>
+      <li><strong>外部材料副費：</strong> 買入運賃、荷役費、購入手数料、関税など（業者に払うコスト）。</li>
+      <li><strong>内部材料副費：</strong> 購入事務費、検収費、整理費、手入費、保管費など（社内倉庫や購買係のコスト）。</li>
+    </ul>
+    <p>
+      特に内部材料副費は月末にならないと実際額がわからないため、購入のたびに<strong>予定配賦率（例：購入代価の5%）</strong>を使ってスピード計上し、月末に実際額との差を<strong>材料受入価格差異 <span class="badge badge-expense">[費]</span></strong> として処理します。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題18-1：材料副費の予定配賦と材料受入価格差異</div>
+      <div class="example-card-body">
+        <p>材料200,000円を掛けで購入した。材料副費は購入代価の5%を予定配賦する。なお、当月の材料副費の実際発生額は12,500円（現金払い）であった。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 購入時の予定配賦：</span> 200,000円 × 5% ＝ 10,000円。<br>
+            材料勘定には 200,000 ＋ 10,000 ＝ <strong>210,000円</strong> を計上する。</li>
+          <li><span class="step-label">Step 2 差異の判定（予定 − 実際）：</span> 予定配賦額 10,000円 − 実際発生額 12,500円 ＝ <strong>−2,500円（借方差異＝不利差異）</strong>。</li>
+          <li><span class="step-label">Step 3 仕訳の確定：</span> <code>材料副費</code> の貸方に2,500円を足して残高をゼロにし、借方に <code>材料受入価格差異</code> を立てる。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">仕訳：材料購入・材料副費実際発生・差異の計上</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 材料 <span class="badge badge-asset">[資]</span></td><td class="yen">210,000</td>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>② 材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">12,500</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">12,500</td>
+          </tr>
+          <tr>
+            <td>③ 材料受入価格差異 <span class="badge badge-expense">[費]</span></td><td class="yen">2,500</td>
+            <td>材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">2,500</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">225,000</td>
+            <td>貸方合計</td><td class="yen">225,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>差異の覚え方：</strong> 常に<strong>「予定 − 実際」</strong>で計算！ マイナス（予定＜実際＝思ったより高くついた）なら<strong>不利差異（借方差異）</strong>、プラスなら<strong>有利差異（貸方差異）</strong>です。
+      </div>
+    </div>
+
+    <h2>2. 材料費の計算②：消費数量・消費単価・棚卸減耗費</h2>
+    <p>倉庫から工場へ材料を払い出したときの「消費額 ＝ 消費数量 × 消費単価」には、それぞれ次の方法があります。</p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表18-1：材料消費数量の把握方法（継続記録法 vs 棚卸計算法）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">方法</th>
+            <th style="width:42%;">計算の仕組み</th>
+            <th style="width:40%;">メリット・デメリット（棚卸減耗）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>継続記録法</strong><br>（原則）</td>
+            <td>入出庫のたびに材料元帳に記録し、<strong>払出伝票の合計</strong>で消費数量を把握する。</td>
+            <td>帳簿上の月末在庫がわかるため、実地棚卸とのズレを<strong>棚卸減耗費</strong>として正確に発見できる！</td>
+          </tr>
+          <tr>
+            <td><strong>棚卸計算法</strong></td>
+            <td>期首数量 ＋ 当月購入数量 − 月末実地棚卸数量 ＝ 当月消費数量。</td>
+            <td>計算は簡単だが、盗難・紛失などの<strong>棚卸減耗</strong>がすべて消費量に混ざってしまい原因が見えない。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>消費単価の計算（先入先出法・移動平均法・予定価格法）</h3>
+    <p>第2章の商品有高帳で学んだ「先入先出法」「移動平均法」に加え、工業簿記では計算スピードを上げるために<strong>予定価格法</strong>がよく使われます。</p>
+
+    <div class="ledger-table ledger-stock">
+      <div class="ledger-caption">例：材料元帳（先入先出法による実際消費額の計算：月初100個@300円、10日購入200個@330円、15日消費220個）</div>
+      <table>
+        <colgroup>
+          <col class="col-st-date"><col class="col-st-desc">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">日付</th><th rowspan="2">摘要</th>
+            <th colspan="3">受入</th><th colspan="3">払出（消費）</th><th colspan="3">残高</th>
+          </tr>
+          <tr>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">4/1</td><td>前月繰越</td>
+            <td class="num">100</td><td class="yen">300</td><td class="yen">30,000</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">100</td><td class="yen">300</td><td class="yen">30,000</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">4/10</td><td>購入</td>
+            <td class="num">200</td><td class="yen">330</td><td class="yen">66,000</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">100<br>200</td><td class="yen">300<br>330</td><td class="yen">30,000<br>66,000</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">4/15</td><td>消費（直）</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">100<br>120</td><td class="yen">300<br>330</td><td class="yen">30,000<br>39,600</td>
+            <td class="num">80</td><td class="yen">330</td><td class="yen">26,400</td>
+          </tr>
+          <tr class="ledger-total">
+            <td></td><td>合計</td>
+            <td class="num">300</td><td class="yen"></td><td class="yen">96,000</td>
+            <td class="num">220</td><td class="yen"></td><td class="yen">69,600</td>
+            <td class="num">80</td><td class="yen">330</td><td class="yen">26,400</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      もし上の取引で<strong>予定消費価格 @320円</strong>を使っていたらどうなるでしょうか？
+      また、月末に実地棚卸をしたところ<strong>75個（帳簿80個より5個少ない）</strong>だった場合の<strong>棚卸減耗費</strong>もあわせて確認しましょう！
+    </p>
+    <ul>
+      <li><strong>予定消費額：</strong> 220個 × @320円 ＝ <strong>70,400円</strong> → 期中に <code>仕掛品 70,400 ／ 材料 70,400</code></li>
+      <li><strong>実際消費額（先入先出法）：</strong> 30,000 ＋ 39,600 ＝ <strong>69,600円</strong></li>
+      <li><strong>材料消費価格差異（予定 − 実際）：</strong> 70,400 − 69,600 ＝ <strong>＋800円（貸方差異＝有利差異！）</strong><br>
+        → 予定より安く済んだため、<code>材料 800 ／ 材料消費価格差異 800</code> で調整します。</li>
+      <li><strong>棚卸減耗費：</strong> （帳簿80個 − 実地75個）＝ 5個紛失。単価は実際単価 @330円（先入先出法の末尾単価）または予定単価 @320円（問題の指示に従う；ここでは実際単価@330円とすると 5個 × 330円 ＝ <strong>1,650円</strong>）を <code>製造間接費 1,650 ／ 材料 1,650</code> と処理します！</li>
+    </ul>
+
+    <div class="t-account">
+      <div class="t-account-title">材料 <span class="badge badge-asset">[資]</span>（予定価格法＋棚卸減耗の例）</div>
+      <table>
+        <colgroup>
+          <col class="col-date"><col class="col-item"><col class="col-amt">
+          <col class="col-date"><col class="col-item"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="t-date">4/1</td><td class="t-carryover">前月繰越</td><td class="yen t-carryover">30,000</td>
+            <td class="t-date">4/15</td><td>仕掛品（予定）</td><td class="yen">70,400</td>
+          </tr>
+          <tr>
+            <td class="t-date">4/10</td><td>買掛金</td><td class="yen">66,000</td>
+            <td class="t-date">4/30</td><td>製造間接費（減耗）</td><td class="yen">1,650</td>
+          </tr>
+          <tr>
+            <td class="t-date">4/30</td><td>材料消費価格差異</td><td class="yen">800</td>
+            <td class="t-date">4/30</td><td class="t-carryover">次月繰越（75個×330）</td><td class="yen t-carryover">24,750</td>
+          </tr>
+          <tr class="t-total">
+            <td></td><td>合計</td><td class="yen">96,800</td>
+            <td></td><td>合計</td><td class="yen">96,800</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 労務費の計算：タイムライン・直接工と間接工・予定賃率</h2>
+    <p>
+      材料費の次はヒトのコスト、<strong>労務費</strong>です。労務費で高校生が一番混乱しやすいのは、<strong>「給料の締め日・支払日（前月21日〜当月20日など）」と「原価計算期間（当月1日〜末日）」がズレている</strong>点です！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="賃金の支払額と消費額のタイムライン">
+        <defs>
+          <marker id="ch18-t-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">賃金支払と当月消費額（要支払額）のタイムライン（毎月20日締め・25日払い）</text>
+
+        <!-- Main axis -->
+        <line x1="30" y1="92" x2="690" y2="92" stroke="#1E293B" stroke-width="2" marker-end="url(#ch18-t-arrow)"/>
+
+        <!-- Period boxes -->
+        <!-- 前月分（前月21日〜末日）= 前月未払 -->
+        <rect x="75" y="64" width="135" height="28" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+        <text x="142" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">前月未払（80,000円）</text>
+
+        <!-- 当月前半（1日〜20日） -->
+        <rect x="210" y="64" width="210" height="28" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="315" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">当月1日〜20日（160,000円）</text>
+
+        <!-- 当月後半（21日〜末日）= 当月未払 -->
+        <rect x="420" y="64" width="150" height="28" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <text x="495" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">当月未払（90,000円）</text>
+
+        <!-- Ticks -->
+        <circle cx="75" cy="92" r="4" fill="#1E293B"/>
+        <text x="75" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">前月21日</text>
+
+        <circle cx="210" cy="92" r="5" fill="#1D4ED8"/>
+        <text x="210" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">当月1日</text>
+
+        <circle cx="420" cy="92" r="4" fill="#1E293B"/>
+        <text x="420" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">当月20日締め</text>
+
+        <circle cx="465" cy="92" r="4" fill="#15803D"/>
+        <text x="465" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">25日払(240k)</text>
+
+        <circle cx="570" cy="92" r="5" fill="#DC2626"/>
+        <text x="570" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">当月末日</text>
+
+        <!-- Brackets -->
+        <!-- 当月支払額 (75..420) -->
+        <line x1="75" y1="45" x2="420" y2="45" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="75" y1="40" x2="75" y2="50" stroke="#15803D" stroke-width="1.8"/>
+        <line x1="420" y1="40" x2="420" y2="50" stroke="#15803D" stroke-width="1.8"/>
+        <text x="247" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">当月支払額 240,000円（前月未払を含む）</text>
+
+        <!-- 当月消費額 (210..570) -->
+        <line x1="210" y1="145" x2="570" y2="145" stroke="#1D4ED8" stroke-width="2"/>
+        <line x1="210" y1="140" x2="210" y2="150" stroke="#1D4ED8" stroke-width="2"/>
+        <line x1="570" y1="140" x2="570" y2="150" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="390" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8">当月消費額（要支払額）＝ 240,000 − 80,000 ＋ 90,000 ＝ 250,000円</text>
+        <text x="390" y="182" text-anchor="middle" font-size="9" fill="#475569">公式：当月消費額 ＝ 当月支払額 − 前月未払賃金 ＋ 当月未払賃金</text>
+      </svg>
+      <div class="svg-diagram-caption">図18-1：賃金支払額と当月消費額（要支払額）のタイムライン</div>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">なぜ「当月支払額 − 前月未払 ＋ 当月未払」になるの？（3級とのブリッジ）</div>
+      当月1日に前月末の未払賃金80,000円を再振替仕訳で <code>（借）未払費用 80,000 ／（貸）賃金・給料 80,000</code> と戻しているため、<code>賃金・給料</code> 勘定の貸方に80,000円が先に入ります。
+      その後、25日の支払（借方240,000）と月末の未払計上（借方90,000）を足すと借方合計330,000円。ここから貸方の前月未払80,000円を引いた残高 <strong>250,000円</strong> が「当月分の本当の消費額（要支払額）」になります！
+    </div>
+
+    <h3>直接工の作業時間内訳と予定賃率・賃率差異</h3>
+    <p>
+      工場で直接モノを作る人（<strong>直接工</strong>）の給料でも、<strong>すべてが直接労務費になるわけではありません！</strong>
+      作業時間の内容によって、次のように厳密に振り分けます。
+    </p>
+    <ul>
+      <li><strong>直接作業時間</strong>（ケースを組み立て・印刷している時間） → 直接労務費 → <code>仕掛品</code> <span class="badge badge-asset">[資]</span></li>
+      <li><strong>間接作業時間</strong>（機械の清掃、段取り、運搬）＋ <strong>手待時間</strong>（材料切れや停電で待機している時間） → 間接労務費 → <code>製造間接費</code> <span class="badge badge-expense">[費]</span></li>
+      <li><strong>間接工の賃金・工場事務員の給料・賞与引当金繰入・法定福利費（社会保険料会社負担分）</strong> → すべて間接労務費 → <code>製造間接費</code> <span class="badge badge-expense">[費]</span></li>
+    </ul>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題18-2：直接工の予定賃率と賃率差異の算定</div>
+      <div class="example-card-body">
+        <p>直接工の予定賃率は 1,200円/時 である。当月の作業時間は直接作業 150時間、間接作業 20時間、手待時間 10時間（合計180時間）であった。なお、当月の賃金実際支払額は 215,000円、前月未払賃金は 50,000円、当月未払賃金は 60,000円である。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 予定消費額の計算：</span>
+            直接労務費 ＝ 1,200円 × 150時間 ＝ <strong>180,000円</strong>（→ <code>仕掛品</code>）<br>
+            間接労務費 ＝ 1,200円 ×（20＋10）時間 ＝ <strong>36,000円</strong>（→ <code>製造間接費</code>）<br>
+            予定消費額合計 ＝ 180,000 ＋ 36,000 ＝ <strong>216,000円</strong></li>
+          <li><span class="step-label">Step 2 実際消費額（要支払額）の計算：</span>
+            215,000円 − 前月未払 50,000円 ＋ 当月未払 60,000円 ＝ <strong>225,000円</strong></li>
+          <li><span class="step-label">Step 3 賃率差異の計算：</span>
+            予定消費額 216,000円 − 実際消費額 225,000円 ＝ <strong>−9,000円（借方差異＝不利差異）</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="t-account">
+      <div class="t-account-title">賃金・給料 <span class="badge badge-expense">[費]</span>（例題18-2の勘定記入）</div>
+      <table>
+        <colgroup>
+          <col class="col-date"><col class="col-item"><col class="col-amt">
+          <col class="col-date"><col class="col-item"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="t-date">当月</td><td>現金（支払額）</td><td class="yen">215,000</td>
+            <td class="t-date">月初</td><td class="t-carryover">未払費用（前月）</td><td class="yen t-carryover">50,000</td>
+          </tr>
+          <tr>
+            <td class="t-date">月末</td><td class="t-carryover">未払費用（当月）</td><td class="yen t-carryover">60,000</td>
+            <td class="t-date">当月</td><td>仕掛品（150h）</td><td class="yen">180,000</td>
+          </tr>
+          <tr>
+            <td class="t-date"></td><td></td><td class="yen"></td>
+            <td class="t-date">当月</td><td>製造間接費（30h）</td><td class="yen">36,000</td>
+          </tr>
+          <tr>
+            <td class="t-date"></td><td></td><td class="yen"></td>
+            <td class="t-date">月末</td><td>賃率差異（不利）</td><td class="yen">9,000</td>
+          </tr>
+          <tr class="t-total">
+            <td></td><td>合計</td><td class="yen">275,000</td>
+            <td></td><td>合計</td><td class="yen">275,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. 経費の計算：4つの測定基準と外注加工賃</h2>
+    <p>
+      材料費・労務費以外の原価がすべて<strong>経費</strong>です。1か月分の消費額を計算するルールによって、試験では次の<strong>4種類</strong>に分類されます。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表18-2：経費の4分類（計算方法と主な科目）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">分類</th>
+            <th style="width:32%;">1か月の消費額の計算方法</th>
+            <th style="width:26%;">主な経費科目</th>
+            <th style="width:26%;">直接 or 間接</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>支払経費</strong></td>
+            <td>当月支払額（未払・前払があれば調整）</td>
+            <td>外注加工賃、修繕費、特許権使用料、旅費交通費</td>
+            <td>外注加工賃・特許権使用料は<strong>直接経費</strong>、他は間接経費</td>
+          </tr>
+          <tr>
+            <td><strong>月割経費</strong></td>
+            <td>年額・半年額を月数で割る（例：年額 ÷ 12）</td>
+            <td>減価償却費、工場建物保険料、固定資産税、賃借料</td>
+            <td>すべて<strong>間接経費</strong> → <code>製造間接費</code></td>
+          </tr>
+          <tr>
+            <td><strong>測定経費</strong></td>
+            <td>メーター検針で使用量を測定して計算</td>
+            <td>電力料、水道料、ガス代</td>
+            <td>すべて<strong>間接経費</strong> → <code>製造間接費</code></td>
+          </tr>
+          <tr>
+            <td><strong>発生経費</strong></td>
+            <td>現金の支払を伴わず発生する損失</td>
+            <td>材料の<strong>棚卸減耗費</strong></td>
+            <td>正常な減耗は<strong>間接経費</strong> → <code>製造間接費</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題：外注加工賃（直接経費）と月割経費（減価償却費・保険料）の仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">45,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">45,000</td>
+          </tr>
+          <tr>
+            <td>② 製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td>
+            <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>前払費用 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">75,000</td>
+            <td>貸方合計</td><td class="yen">75,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> 月次原価計算では <code>経費</code> 勘定を経由せず、直接経費はそのまま <code>仕掛品</code>、間接経費はそのまま <code>製造間接費</code> へダイレクトに記帳することも多いので両方に対応できるようにしましょう！
+      </div>
+    </div>
+
+    <!-- ひっかけ注意・CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>ワナ① 手待時間を直接労務費にしてしまう：</strong> 直接工の「手待時間（材料待ち・機械故障待ち）」は直接作業ではないため、<strong>必ず間接労務費（製造間接費）</strong>に入れます。</li>
+        <li><strong>ワナ② 差異の借方・貸方を逆にする：</strong> 「予定 ＞ 実際」なら安く済んだのでお得（<strong>有利差異＝貸方</strong>）、「予定 ＜ 実際」なら高くついたので損（<strong>不利差異＝借方</strong>）。<code>予定 − 実際</code> の符号で一発判定！</li>
+        <li><strong>ワナ③ 月割経費で「年額」をそのまま入れる：</strong> 「年間火災保険料 120,000円」「年間減価償却費 240,000円」とあるときは、必ず <strong>÷ 12か月</strong> をして1か月分を計算します。</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      CBT第4問(1)では「材料消費価格差異」と「材料受入価格差異」、および「賃率差異」がよく出ます。問題文が「購入時の予定配賦」か「消費時の予定価格」かを落ち着いて読み分けましょう。
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第18章 1ページまとめカード</div>
+      <ul>
+        <li><strong>材料費：</strong> 購入時＝<code>材料</code>（代価＋副費）、消費時＝継続記録法が原則。<code>材料消費価格差異 ＝ 予定消費額 − 実際消費額</code>（プラス有利・マイナス不利）。棚卸減耗費は <code>製造間接費</code> へ。</li>
+        <li><strong>労務費：</strong> <code>当月消費額 ＝ 当月支払額 − 前月未払 ＋ 当月未払</code>。直接作業→<code>仕掛品</code>、間接作業・手待・間接工→<code>製造間接費</code>。<code>賃率差異 ＝ 予定賃金 − 実際消費賃金</code>。</li>
+        <li><strong>経費：</strong> 支払・月割（÷12）・測定（検針）・発生（棚卸減耗費）の4区分。外注加工賃・特許権使用料は直接経費（<code>仕掛品</code>）、他は間接経費（<code>製造間接費</code>）。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第18章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：材料費の購入（材料副費予定配賦）と消費（予定価格法・棚卸減耗）</div>
+        <p>次の取引について、(1)〜(4)の仕訳を示しなさい。</p>
+        <ol>
+          <li>素材Aを 400,000円 で掛け購入した。なお、材料副費として購入代価の 4% を予定配賦する。</li>
+          <li>当月の材料副費の実際発生額は 18,000円（現金払い）であった。材料受入価格差異を計上する。</li>
+          <li>素材A（月初在庫なし、予定消費価格 1kgあたり 1,040円）のうち、製造のために 300kg（直接材料 250kg、間接材料 50kg）を消費した。</li>
+          <li>月末に素材Aの実地棚卸を行ったところ、帳簿残高 100kg に対して実際有高は 95kg であった。なお、素材Aの実際購入単価（副費込）は 1,040円/kg で、棚卸減耗は正常なものである（消費価格差異はゼロとする）。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：労務費の計算と賃率差異</div>
+        <p>当社は直接工に予定賃率（1時間あたり 1,500円）を適用している。次のデータから、(1)〜(3)に答えなさい。</p>
+        <ul>
+          <li>直接工の当月支払賃金：380,000円（現金払い）</li>
+          <li>前月未払賃金：70,000円 ／ 当月未払賃金：90,000円</li>
+          <li>当月作業時間：直接作業 210時間、間接作業 30時間、手待時間 20時間</li>
+        </ul>
+        <ol>
+          <li>当月の実際消費賃金（要支払額）を求めなさい。</li>
+          <li>直接工賃金の消費額を <code>仕掛品</code> と <code>製造間接費</code> に振り替える仕訳を示しなさい。</li>
+          <li><code>賃率差異</code> の金額と有利・不利の別を答え、差異計上仕訳を示しなさい。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：経費の計算と仕訳</div>
+        <p>当月（1か月間）の次の工場経費について、消費額を計算し、仕訳を示しなさい（経費勘定を経由せず、直接 <code>仕掛品</code> または <code>製造間接費</code> に計上すること）。</p>
+        <ol>
+          <li>特定製品#201のための外注加工賃 85,000円 を普通預金から振り込んだ。</li>
+          <li>工場用機械の年間減価償却費は 360,000円（間接法）である。当月分を計上する。</li>
+          <li>工場建物の年間火災保険料 144,000円（期首に全額 <code>前払費用</code> 処理済）の当月分を計上する。</li>
+          <li>工場の当月分の電力料（測定経費）は 42,000円 であり、月末に未払計上した（<code>未払費用</code> を使う）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第18章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：材料費の購入と消費・棚卸減耗</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">解答仕訳 (1)〜(4)</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>(1) 材料 <span class="badge badge-asset">[資]</span></td><td class="yen">416,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">400,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">16,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">18,000</td>
+                </tr>
+                <tr>
+                  <td>材料受入価格差異 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000</td>
+                  <td>材料副費 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">260,000</td>
+                  <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">312,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">52,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(4) 製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">5,200</td>
+                  <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">5,200</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">753,200</td>
+                  <td>貸方合計</td><td class="yen">753,200</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>解説：</strong> (1) 予定副費＝400,000×4%＝16,000円。(2) 予定16,000−実際18,000＝−2,000円（不利＝借方差異）。(3) 直接250kg×1,040＝260,000円、間接50kg×1,040＝52,000円。(4) 減耗5kg×1,040円＝5,200円を <code>製造間接費</code> へ。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：労務費の計算と賃率差異</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>(1) 実際消費賃金：</strong> 380,000円 − 前月未払 70,000円 ＋ 当月未払 90,000円 ＝ <strong>400,000円</strong></p>
+          <p><strong>(2) 消費仕訳：</strong> 直接作業 210h × 1,500 ＝ 315,000円（<code>仕掛品</code>）、間接＋手待 50h × 1,500 ＝ 75,000円（<code>製造間接費</code>）。予定合計 ＝ 390,000円。</p>
+          <p><strong>(3) 賃率差異：</strong> 予定 390,000円 − 実際 400,000円 ＝ <strong>−10,000円（不利差異＝借方差異）</strong></p>
+          <div class="journal-entry">
+            <div class="je-header">解答仕訳 (2)・(3)</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>(2) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">315,000</td>
+                  <td>賃金・給料 <span class="badge badge-expense">[費]</span></td><td class="yen">390,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">75,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(3) 賃率差異 <span class="badge badge-expense">[費]</span></td><td class="yen">10,000</td>
+                  <td>賃金・給料 <span class="badge badge-expense">[費]</span></td><td class="yen">10,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">400,000</td>
+                  <td>貸方合計</td><td class="yen">400,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：経費の計算と仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">解答仕訳 (1)〜(4)</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>(1) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">85,000</td>
+                  <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">85,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td>
+                  <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td>
+                  <td>前払費用 <span class="badge badge-asset">[資]</span></td><td class="yen">12,000</td>
+                </tr>
+                <tr>
+                  <td>(4) 製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">42,000</td>
+                  <td>未払費用 <span class="badge badge-liability">[負]</span></td><td class="yen">42,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">169,000</td>
+                  <td>貸方合計</td><td class="yen">169,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>解説：</strong> (1) 外注加工賃は直接経費なので <code>仕掛品</code>。(2) 360,000 ÷ 12 ＝ 30,000円。(3) 144,000 ÷ 12 ＝ 12,000円。(4) 測定経費は当月消費分を未払費用で計上。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

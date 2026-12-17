@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第8章 商品売買・収益認識会計基準 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="07_com_cash_bank.html">← 第7章：現金預金（銀行勘定調整表）</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="08_com_merchandise_revenue">この章を学習完了にする</button>
+      <a href="09_com_notes_credit.html">第9章：手形・電子記録債権・貸倒 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 2：2級商業簿記①</span>
+        <span class="bridge-badge">3級→2級 ブリッジ解説</span>
+        <span class="study-time">目安学習時間：75分</span>
+        <span class="cbt-tag">CBT第1問・第3問 超重要</span>
+      </div>
+      <h1>第8章：商品売買・収益認識会計基準</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>「売上原価対立法」の仕訳（仕入・販売・返品）を三分法と対比しながら正確にできる</li>
+          <li>ボックス図を使って「棚卸減耗損」と「商品評価損」を計算し、P/L上の表示区分を判断できる</li>
+          <li>収益認識会計基準の5ステップと「出荷/引渡/検収基準」「契約資産と売掛金の違い」「契約負債」「返金負債（売上割戻・返品権付販売）」「役務収益・役務原価」を処理できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：スマホショップの予約・ポイント・在庫ロス</div>
+      <p>
+        高校生のハルカは、ネット通販で新作イヤホンを予約注文し、同時に「2年間延長保証サービス」もセットで申し込んで代金を先払いしました。
+        お店側からすると、「先にもらったお金」はすぐに全部が売上になるわけではありません。イヤホンを渡した分だけ売上になり、2年保証の分は2年かけて少しずつ売上になります。
+        さらに、倉庫の在庫を数えたら「20個消えていた（棚卸減耗損）」「旧モデルが値崩れした（商品評価損）」なんてことも起きます。
+        第8章では、2級の商品管理法と<strong>最新の「収益認識会計基準」</strong>をスッキリ整理しましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 売上原価対立法（三分法との違い）</h2>
+    <p>
+      3級では、仕入時に <strong>仕入 [費]</strong> を使い、決算で「し・く・り・く・り・し」をする<strong>三分法</strong>を学びました。
+      2級ではさらに、<strong>商品を販売するつど原価を売上原価に振り替える「売上原価対立法」</strong>が登場します。POSレジなどで在庫原価をリアルタイムに把握する現代のビジネスにピッタリの方法です。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表8-1：三分法と売上原価対立法の仕訳比較（期首商品100,000円／100個@1,000円）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">取引内容</th>
+            <th style="width:38%;">三分法（3級の基本）</th>
+            <th style="width:38%;">売上原価対立法（2級の新ルール）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 掛け仕入</strong><br>200個 @1,000円</td>
+            <td>（借）仕入 <span class="badge badge-expense">[費]</span> 200,000<br>（貸）買掛金 <span class="badge badge-liability">[負]</span> 200,000</td>
+            <td>（借）<strong>商品</strong> <span class="badge badge-asset">[資]</span> 200,000<br>（貸）買掛金 <span class="badge badge-liability">[負]</span> 200,000</td>
+          </tr>
+          <tr>
+            <td><strong>② 掛け販売</strong><br>150個（売価@1,600円<br>／原価@1,000円）</td>
+            <td>（借）売掛金 <span class="badge badge-asset">[資]</span> 240,000<br>（貸）売上 <span class="badge badge-revenue">[収]</span> 240,000<br><span style="font-size:8pt; color:#64748B;">※原価の仕訳は期末にまとめて行う</span></td>
+            <td>（借）売掛金 <span class="badge badge-asset">[資]</span> 240,000<br>（貸）売上 <span class="badge badge-revenue">[収]</span> 240,000<br>（借）<strong>売上原価</strong> <span class="badge badge-expense">[費]</span> 150,000<br>（貸）<strong>商品</strong> <span class="badge badge-asset">[資]</span> 150,000</td>
+          </tr>
+          <tr>
+            <td><strong>③ 売上返品</strong><br>10個（売価16,000円<br>／原価10,000円）</td>
+            <td>（借）売上 <span class="badge badge-revenue">[収]</span> 16,000<br>（貸）売掛金 <span class="badge badge-asset">[資]</span> 16,000</td>
+            <td>（借）売上 <span class="badge badge-revenue">[収]</span> 16,000<br>（貸）売掛金 <span class="badge badge-asset">[資]</span> 16,000<br>（借）<strong>商品</strong> <span class="badge badge-asset">[資]</span> 10,000<br>（貸）<strong>売上原価</strong> <span class="badge badge-expense">[費]</span> 10,000</td>
+          </tr>
+          <tr>
+            <td><strong>④ 決算整理（通常）</strong></td>
+            <td>「し・く・り・く・り・し」が必要</td>
+            <td><strong>すでに商品勘定が期末残高・売上原価勘定が確定済のため不要！</strong>（減耗・評価損があるときだけ調整）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. 期末商品評価（棚卸減耗損・商品評価損とボックス図）</h2>
+    <p>
+      決算時に倉庫の商品を実際に数える（<strong>実地棚卸</strong>）と、帳簿上の数量より少なくなっていたり（紛失・破損＝<strong>棚卸減耗損</strong>）、流行遅れで価値が下がっていたり（<strong>商品評価損</strong>）することがあります。
+      これらは次の<strong>「L字型ボックス図」</strong>を描けば、どんな問題も面積計算で一発解決できます！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="variance-svg" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="棚卸減耗損と商品評価損のボックス図">
+        <defs>
+          <marker id="ch8-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">棚卸減耗損・商品評価損の面積ボックス図（例：帳簿500個@1,200円 ／ 実地480個・時価@1,050円）</text>
+
+        <!-- Axes -->
+        <line x1="120" y1="215" x2="585" y2="215" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ch8-arr)"/>
+        <line x1="120" y1="220" x2="120" y2="42" stroke="#1E293B" stroke-width="1.8" marker-end="url(#ch8-arr)"/>
+
+        <!-- Main B/S Asset Box (480 x 1,050) -->
+        <rect x="120" y="95" width="350" height="120" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="295" y="148" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">B/S計上額（期末商品）</text>
+        <text x="295" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">480個 × @1,050円 ＝ 504,000円</text>
+
+        <!-- Product Valuation Loss (top strip: 480 x (1200-1050)) -->
+        <rect x="120" y="55" width="350" height="40" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+        <text x="295" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">商品評価損：480個 × (1,200 − 1,050) ＝ 72,000円</text>
+
+        <!-- Inventory Shrinkage Loss (right strip: (500-480) x 1,200) -->
+        <rect x="470" y="55" width="70" height="160" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="505" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">棚卸</text>
+        <text x="505" y="137" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">減耗損</text>
+        <text x="505" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">20個×1,200</text>
+        <text x="505" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">24,000円</text>
+
+        <!-- Y labels -->
+        <text x="112" y="59" text-anchor="end" font-size="10" font-weight="700" fill="#1E293B">帳簿単価 @1,200</text>
+        <text x="112" y="99" text-anchor="end" font-size="10" font-weight="700" fill="#D97706">正味売却価額 @1,050</text>
+        <text x="112" y="218" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+
+        <!-- X labels -->
+        <text x="466" y="233" text-anchor="end" font-size="10" font-weight="700" fill="#1D4ED8">実地数量 480個</text>
+        <text x="544" y="233" text-anchor="start" font-size="10" font-weight="700" fill="#DC2626">帳簿数量 500個</text>
+        <text x="594" y="213" font-size="10" font-weight="700" fill="#1E293B">数量</text>
+        <text x="360" y="255" text-anchor="middle" font-size="9.5" fill="#475569">※ 棚卸減耗損は「帳簿単価」、商品評価損は「実地数量」を掛けて計算する！</text>
+      </svg>
+      <div class="svg-diagram-caption">図8-1：棚卸減耗損・商品評価損のボックス図（帳簿棚卸高600,000円 − 24,000円 − 72,000円 ＝ 504,000円）</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">図8-1の決算整理仕訳（売上原価対立法 vs 三分法）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【対立法】棚卸減耗損 <span class="badge badge-expense">[費]</span></td><td class="yen">24,000</td>
+            <td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">96,000</td>
+          </tr>
+          <tr>
+            <td>商品評価損 <span class="badge badge-expense">[費]</span></td><td class="yen">72,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>対立法 合計</td><td class="yen">96,000</td><td>対立法 合計</td><td class="yen">96,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>三分法の場合：</strong> まず「（借）繰越商品 600,000 ／（貸）仕入 600,000」で帳簿期末残高を出し、続けて「（借）棚卸減耗損 24,000、商品評価損 72,000 ／（貸）繰越商品 96,000」を行います（問題の指示で <strong>仕入</strong> へ振り替える場合もあります）。</div>
+    </div>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">P/L上の表示区分ルール</div>
+      <ul>
+        <li><strong>商品評価損：</strong> 常に<strong>売上原価</strong>の内訳項目（売上原価に加算）として表示します。</li>
+        <li><strong>棚卸減耗損：</strong> 原価性がある場合（通常の保管で生じるロス）は<strong>売上原価</strong>、原価性がない場合は<strong>販売費及び一般管理費</strong>に表示します（試験では指示に従います）。</li>
+      </ul>
+    </div>
+
+    <h2>3. 収益認識会計基準（5ステップと計上時点）</h2>
+    <p>
+      かつては「モノを出荷したら売上」とざっくり決めていましたが、現在は世界共通の<strong>「収益認識に関する会計基準」</strong>に従い、<strong>「顧客に約束した財・サービス（履行義務）を引き渡して支配が移転したとき」</strong>に収益を認識します。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表8-2：収益認識の5ステップと出荷・引渡・検収基準</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">5ステップ</th>
+            <th style="width:76%;">具体的な内容（スマホ＋2年保証の例）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Step 1：契約の識別</strong></td><td>顧客と「スマホ本体＋2年保証で合計200,000円」の契約を結ぶ</td></tr>
+          <tr><td><strong>Step 2：履行義務の識別</strong></td><td>約束を「①スマホの引渡し」と「②2年間の保守サービス」の2つに分ける</td></tr>
+          <tr><td><strong>Step 3：取引価格の算定</strong></td><td>リベート（売上割戻）や返品見込を差し引いて実質的な対価を決める</td></tr>
+          <tr><td><strong>Step 4：取引価格の配分</strong></td><td>独立販売価格の比率などで、①スマホ 180,000円、②保守 20,000円 に配分</td></tr>
+          <tr><td><strong>Step 5：履行義務の充足</strong></td><td>①は引渡時点（一時点）、②は2年間（一定期間）にわたって収益計上！</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul>
+      <li><strong>一時点の収益認識の3基準：</strong> ①<strong>出荷基準</strong>（出荷日＝日本基準の特例で、出荷〜引渡の期間が通常であれば可）、②<strong>引渡基準</strong>（顧客に手渡した日）、③<strong>検収基準</strong>（顧客が品質検査を完了した日＝契約上検収が条件の場合）。</li>
+    </ul>
+
+    <h2>4. 契約資産・契約負債・返金負債・役務収益の仕訳</h2>
+    <p>
+      収益認識会計基準で新しく登場した勘定科目を、高校生向けにスッキリ整理しましょう。
+    </p>
+
+    <h3>(1) 契約資産と売掛金の違い</h3>
+    <p>
+      どちらも「あとでお金をもらえる権利 <span class="badge badge-asset">[資]</span>」ですが、決定的な違いは<strong>「請求できる条件がすべて揃っているか」</strong>です。
+    </p>
+    <ul>
+      <li><strong>契約資産 <span class="badge badge-asset">[資]</span>：</strong> 履行義務の一部は果たした（売上は立った）が、<strong>まだ別の義務（据付工事など）を残しているため無条件に請求できない権利</strong>。</li>
+      <li><strong>売掛金 <span class="badge badge-asset">[資]</span>：</strong> 時間の経過さえ待てば<strong>無条件にお金を請求できる法的な金銭債権</strong>。</li>
+    </ul>
+
+    <div class="example-card">
+      <div class="example-card-header">例題8-1：契約資産と売掛金（商品Aの引渡し＋商品Bの据付完了で請求可）</div>
+      <div class="example-card-body">
+        <p>商品A（配分額 300,000円）と据付作業B（配分額 200,000円）をセットで500,000円で契約した。両方の完了をもって代金を請求できる。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 商品A引渡時：</span> Aの支配は移転したが、まだBが終わっていないため請求不可 → <strong>契約資産 [資]</strong> で売上計上。</li>
+          <li><span class="step-label">Step 2 据付B完了時：</span> 500,000円全額を請求できる無条件の権利に変わった → 契約資産を <strong>売掛金 [資]</strong> に振り替え、B分の売上も計上。</li>
+          <li><span class="step-label">Step 3 代金入金時：</span> 売掛金 500,000円を普通預金で回収する。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題8-1 解答：契約資産 → 売掛金への振替仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【Step1】契約資産 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td>【Step2】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+            <td>契約資産 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td>【Step3】普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> Step2では借方500,000円＝貸方（300,000＋200,000＝500,000円）で完全一致！</div>
+    </div>
+
+    <h3>(2) 契約負債・役務収益・役務原価</h3>
+    <p>
+      顧客から先に受け取った代金（従来の前受金に相当）は<strong>契約負債 <span class="badge badge-liability">[負]</span></strong>で処理します。
+      また、IT保守サービスや講座など「サービス（役務）の提供」を本業とする場合は、売上・仕入のかわりに<strong>役務収益 <span class="badge badge-revenue">[収]</span></strong>・<strong>役務原価 <span class="badge badge-expense">[費]</span></strong>（未完了の累積コストは<strong>仕掛品 <span class="badge badge-asset">[資]</span></strong>）を使います。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題8-2：セット販売と一定期間の役務提供（本体180,000円＋2年保守20,000円を現金受領）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【販売時】現金 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">180,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>契約負債 <span class="badge badge-liability">[負]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td>【1年経過】契約負債 <span class="badge badge-liability">[負]</span></td><td class="yen">10,000</td>
+            <td>役務収益 <span class="badge badge-revenue">[収]</span></td><td class="yen">10,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 保守サービス2年分（20,000円）のうち、1年目経過分（10,000円）だけ契約負債を取り崩して役務収益（または売上）に計上します。なお役務提供にかかった費用は発生時に <strong>仕掛品 [資]</strong> に集計し、収益認識時に <strong>（借）役務原価 [費] ／（貸）仕掛品 [資]</strong> と振り替えます。</div>
+    </div>
+
+    <h3>(3) 売上割戻（変動対価）と返品権付販売の概要（返金負債）</h3>
+    <p>
+      「たくさん買ってくれたらあとで3%キャッシュバック（売上割戻＝リベート）」や「返品されたら返金する（返品権付販売）」のように、後から返す可能性が高い金額は<strong>返金負債 <span class="badge badge-liability">[負]</span></strong>として、販売時点から売上高には含めません（＝<strong>変動対価の制限</strong>）。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題8-3：売上割戻（リベート）と返品権付販売の仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【割戻見込】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">97,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>返金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">3,000</td>
+          </tr>
+          <tr>
+            <td>【確定・2,000円割戻】返金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">3,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">1,000</td>
+          </tr>
+          <tr>
+            <td>【返品権付（売価100,000・返品見込10%）】<br>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">90,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>返金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>【同・原価60,000・対立法】<br>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">54,000</td>
+            <td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">60,000</td>
+          </tr>
+          <tr>
+            <td>返品資産 <span class="badge badge-asset">[資]</span></td><td class="yen">6,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 返品権付販売では、返品見込10%分について売価側を「返金負債 10,000円」、原価側を「返品資産 6,000円（戻ってくる商品の権利）」として別建てにします。</div>
+    </div>
+
+    <!-- 4. ひっかけ注意 / CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>棚卸減耗損と商品評価損の掛け算：</strong> 棚卸減耗損は「（帳簿数量−実地数量）× <strong>帳簿単価</strong>」、商品評価損は「<strong>実地数量</strong> ×（帳簿単価−正味売却価額）」です。実地数量ではなく帳簿数量を掛けてしまう二重カウントに注意！</li>
+        <li><strong>契約負債 vs 返金負債：</strong> 商品やサービスをまだ渡していない前受金は「契約負債」、リベートや返品などお金を返す見込みは「返金負債」です。</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      第1問の仕訳問題で「売上原価対立法」と「契約資産／契約負債／返金負債」は非常に狙われます。問題文の「当社は売上原価対立法を採用している」を見落とすと三分法で答えて失点するので、必ず問題文の前提にマークを付けましょう。
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第8章 1ページまとめカード</div>
+      <ul>
+        <li><strong>売上原価対立法：</strong> 仕入時は <strong>商品[資]</strong>、売上時は <strong>売掛金 / 売上</strong> と同時に <strong>売上原価[費] / 商品[資]</strong> の2本立て！</li>
+        <li><strong>ボックス図2公式：</strong> 棚卸減耗損＝減耗数量 × 帳簿単価 ／ 商品評価損＝実地数量 × 下落単価（B/S価額＝実地数量 × 正味売却価額）。</li>
+        <li><strong>契約資産 vs 売掛金：</strong> 条件付きなら <strong>契約資産[資]</strong>、無条件の請求権になったら <strong>売掛金[資]</strong> へ振替。</li>
+        <li><strong>契約負債と返金負債：</strong> 未履行分の前受＝<strong>契約負債[負]</strong>、リベートや返品見込額＝<strong>返金負債[負]</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第8章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：売上原価対立法の取引仕訳</div>
+        <p>売上原価対立法を採用している当社の次の取引を仕訳しなさい。<br>
+           (1) 商品 100個（単価 @800円）を掛けで仕入れた。<br>
+           (2) 上記商品のうち 60個を単価 @1,200円で掛け販売した。<br>
+           (3) (2)で販売した商品のうち 5個が品違いで返品された。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：棚卸減耗損と商品評価損（ボックス図）</div>
+        <p>決算における期末商品（売上原価対立法を採用）のデータは次のとおりである。棚卸減耗損・商品評価損・B/S計上額を計算し、決算整理仕訳を示しなさい。<br>
+           帳簿棚卸数量：400個（帳簿単価 @1,500円） ／ 実地棚卸数量：385個 ／ 期末正味売却価額：@1,360円</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：収益認識会計基準（契約資産・契約負債・返金負債）</div>
+        <p>次の各取引の仕訳を示しなさい。<br>
+           (1) 商品X（配分額 400,000円）と設定作業Y（配分額 100,000円）を計 500,000円で契約した（Y完了後に請求可能）。本日、Xを顧客へ引き渡した。<br>
+           (2) その後、設定作業Yを完了し、顧客の検収を受けて全額請求できる状態になった。<br>
+           (3) 顧客へ商品 300,000円を掛け販売した。取引条件により、2%の売上割戻（6,000円）が見込まれる。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第8章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：売上原価対立法の取引仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1)】商品 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>【(2) 売価】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">72,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">72,000</td>
+                </tr>
+                <tr>
+                  <td>【(2) 原価】売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">48,000</td>
+                  <td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">48,000</td>
+                </tr>
+                <tr>
+                  <td>【(3) 売価】売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">6,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">6,000</td>
+                </tr>
+                <tr>
+                  <td>【(3) 原価】商品 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+                  <td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">4,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：(2)の原価は60個×800円＝48,000円。(3)の返品時は売価（5個×1,200円＝6,000円）と原価（5個×800円＝4,000円）の両方を逆仕訳します。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：棚卸減耗損と商品評価損</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>棚卸減耗損：</strong> (400 − 385)個 × @1,500円 ＝ <strong>22,500円</strong></li>
+            <li><strong>商品評価損：</strong> 385個 × (@1,500 − @1,360)円 ＝ 385 × 140 ＝ <strong>53,900円</strong></li>
+            <li><strong>B/S計上額：</strong> 385個 × @1,360円 ＝ <strong>523,600円</strong>（検算：600,000 − 22,500 − 53,900 ＝ 523,600円）</li>
+          </ul>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>棚卸減耗損 <span class="badge badge-expense">[費]</span></td><td class="yen">22,500</td>
+                  <td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">76,400</td>
+                </tr>
+                <tr>
+                  <td>商品評価損 <span class="badge badge-expense">[費]</span></td><td class="yen">53,900</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr class="je-total">
+                  <td>合計</td><td class="yen">76,400</td><td>合計</td><td class="yen">76,400</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：売上原価対立法では「商品」勘定の帳簿残高から減耗・評価損の合計76,400円を直接減額します。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：収益認識会計基準</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1)】契約資産 <span class="badge badge-asset">[資]</span></td><td class="yen">400,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">400,000</td>
+                </tr>
+                <tr>
+                  <td>【(2)】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+                  <td>契約資産 <span class="badge badge-asset">[資]</span></td><td class="yen">400,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">100,000</td>
+                </tr>
+                <tr>
+                  <td>【(3)】売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">294,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>返金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">6,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：(1)(2)は契約資産から売掛金への振替がポイント。(3)は割戻見込額6,000円を返金負債[負]とし、売上から控除します。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章 債権・債務・手形・貸倒引当金 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="02_cash_merchandise.html">← 第2章：現金・預金と商品売買</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="03_receivables_payables">この章を学習完了にする</button>
+      <a href="04_fixed_assets_other.html">第4章：固定資産・資本・税金 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+        <span class="bridge-badge">3級→2級：手形裏書・割引＆個別評価の土台</span>
+        <span class="study-time">目安学習時間：60分</span>
+        <span class="cbt-tag">第1問 頻出</span>
+      </div>
+      <h1>第3章：債権・債務・手形・貸倒引当金</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>「売掛/買掛」「未収入/未払」「前払/前受」「貸付/借入」「仮払/仮受」「立替/預り」の6ペアを瞬時に使い分ける</li>
+          <li>クレジット売掛金（支払手数料の処理）、約束手形、電子記録債権・債務の仕訳を書けるようにする</li>
+          <li>給料の支払いにおける源泉所得税・社会保険料の「預り金」と、会社負担分「法定福利費」を処理する</li>
+          <li>貸倒損失・償却債権取立益、および期末の貸倒引当金（差額補充法）の計算と仕訳をマスターする</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：お金の「ツケ・手付金・給料天引き・踏み倒しピンチ」</div>
+      <p>
+        セレクトショップも人気が出て、パソコン（備品）を買ったり、お客さんからクレジットカード払いや手付金をもらったりと、取引がどんどん高度になってきました。
+        さらに店長が「今月から君のバイト代のほかに、正社員の給料から税金や社会保険料を天引きする処理もお願いね。あと、先月ツケで売った取引先の1社が倒産しちゃったんだ…」と大ピンチ！
+        この章では、将来の「もらえる権利（債権）」と「払う義務（債務）」をすっきり整理します。
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 似て非なる「債権・債務の6ペア」を一気に整理！</h2>
+    <p>
+      簿記初心者が一番迷いやすいのが「未収入金と売掛金の違いは？」「前払金と立替金の違いは？」という債権・債務のペアです。
+      ポイントは<strong>「商品売買かどうか」</strong>と<strong>「金額が決まっているか」</strong>の2つだけです！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表3-1：債権 <span class="badge badge-asset">[資]</span> と債務 <span class="badge badge-liability">[負]</span> の6大ペア完全対照表</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">資産（権利）<span class="badge badge-asset">[資]</span></th>
+            <th style="width:22%;">負債（義務）<span class="badge badge-liability">[負]</span></th>
+            <th style="width:56%;">使う場面・見分け方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>売掛金</strong></td>
+            <td><strong>買掛金</strong></td>
+            <td><strong>【本業の商品】</strong>を売り・買いして、代金をあとから受け取る／払う（ツケ）</td>
+          </tr>
+          <tr>
+            <td><strong>未収入金</strong></td>
+            <td><strong>未払金</strong></td>
+            <td><strong>【商品以外（備品・土地など）】</strong>を売り・買いして、代金をあとから受け取る／払う</td>
+          </tr>
+          <tr>
+            <td><strong>前払金</strong></td>
+            <td><strong>前受金</strong></td>
+            <td><strong>【商品の売買前】</strong>に手付金・内金を先に払った／先に受け取った</td>
+          </tr>
+          <tr>
+            <td><strong>短期貸付金</strong></td>
+            <td><strong>短期借入金</strong></td>
+            <td><strong>【お金そのもの】</strong>を貸した／借りた（利息は受取利息[収]・支払利息[費]）。※手形借入等も使用</td>
+          </tr>
+          <tr>
+            <td><strong>立替金</strong></td>
+            <td><strong>預り金</strong></td>
+            <td>相手や従業員のために一時的に<strong>立て替えて払った</strong>／税金などを一時的に<strong>預かった</strong></td>
+          </tr>
+          <tr>
+            <td><strong>仮払金</strong></td>
+            <td><strong>仮受金</strong></td>
+            <td>出張旅費の概算渡しや内容不明の入金など、<strong>金額または科目がまだ未確定</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3-1：前受金と未払金・仮払金の精算仕訳</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">20,000</td>
+            <td>前受金 <span class="badge badge-liability">[負]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td>② 前受金 <span class="badge badge-liability">[負]</span></td><td class="yen">20,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">100,000</td>
+          </tr>
+          <tr>
+            <td>　 売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>③ 旅費交通費 <span class="badge badge-expense">[費]</span></td><td class="yen">26,000</td>
+            <td>仮払金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+          </tr>
+          <tr>
+            <td>　 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①商品100,000円の注文時に内金20,000円を現金で受領（この時点ではまだ売上にしない！）。 ②商品を引渡し、残額80,000円は掛けとした。 ③出張時に仮払金30,000円を渡し、帰社後に実費26,000円の報告と残金4,000円の返還を受けた。
+      </div>
+    </div>
+
+    <h2>2. クレジット売掛金・約束手形・電子記録債権/債務</h2>
+    <h3>(1) クレジット売掛金</h3>
+    <p>
+      クレジットカード払いで商品を売ったときは、カード会社に対する債権として<strong>クレジット売掛金 <span class="badge badge-asset">[資]</span></strong> を使います。カード会社に取られる決済手数料は、<strong>販売した時点で支払手数料 <span class="badge badge-expense">[費]</span></strong> として差し引きます。
+    </p>
+    <div class="journal-entry">
+      <div class="je-header">例題3-2：クレジットカード払いによる売上（手数料率4%）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>クレジット売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">48,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td>支払手数料 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 売上は総額50,000円。手数料 50,000 × 4% ＝ 2,000円を「支払手数料」とし、差額48,000円を「クレジット売掛金」に計上。</div>
+    </div>
+
+    <h3>(2) 約束手形と電子記録債権・電子記録債務</h3>
+    <p>
+      「〇月〇日に必ず〇〇円払います」という紙の証券が<strong>約束手形</strong>です。受け取る権利は<strong>受取手形 <span class="badge badge-asset">[資]</span></strong>、振り出して支払う義務は<strong>支払手形 <span class="badge badge-liability">[負]</span></strong> を使います。
+      また、紙の手形の代わりにネット（でんさいネット）上で記録する現代版が手形にあたる<strong>電子記録債権 <span class="badge badge-asset">[資]</span></strong>・<strong>電子記録債務 <span class="badge badge-liability">[負]</span></strong> です（売掛金・買掛金の代わりに発生記録をした場合など）。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3-3：約束手形の受取と電子記録債務の発生記録</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 受取手形 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">150,000</td>
+          </tr>
+          <tr>
+            <td>② 買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+            <td>電子記録債務 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>解説：</strong> ①商品150,000円を売り上げ、約束手形を受け取った。②買掛金200,000円の支払いのため電子記録債務の発生記録を行った。なお2級（第9章）では手形を途中で現金化する「割引・裏書」を学びます。</div>
+    </div>
+
+    <h2>3. 給料の支払いと預り金・法定福利費</h2>
+    <p>
+      会社が従業員に給料を払うときは、<strong>「総支給額」をそのまま渡すのではなく、所得税や社会保険料を天引き（源泉徴収）して差額を振り込みます</strong>。天引きしたお金は国や年金事務所に代わりに納めるため、一時的に<strong>預り金 <span class="badge badge-liability">[負]</span></strong>（負債）として預かります。
+      さらに社会保険料（健康保険・厚生年金など）は<strong>従業員と会社が半分ずつ負担するルール</strong>になっており、会社が負担する分は<strong>法定福利費 <span class="badge badge-expense">[費]</span></strong> で処理します！
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3-4：給料の支給と社会保険料の会社負担・納付</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 給料 <span class="badge badge-expense">[費]</span></td><td class="yen">300,000</td>
+            <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>所得税預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">15,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>社会保険料預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">35,000</td>
+          </tr>
+          <tr>
+            <td>② 法定福利費 <span class="badge badge-expense">[費]</span></td><td class="yen">35,000</td>
+            <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">85,000</td>
+          </tr>
+          <tr>
+            <td>　 所得税預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">15,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>　 社会保険料預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">35,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①総支給額300,000円から所得税15,000円と社会保険料35,000円を天引きし、差額250,000円を普通預金から振込（勘定科目は「預り金」一本でも可）。 ②翌月、預り金計50,000円と会社負担の社会保険料35,000円（法定福利費）を合わせて85,000円納付。
+      </div>
+    </div>
+
+    <h2>4. 貸倒損失と貸倒引当金（差額補充法）</h2>
+    <p>
+      売掛金や受取手形が取引先の倒産などで回収できなくなることを<strong>貸倒れ（かしだおれ）</strong>といいます。
+      将来ダメになりそうな分をあらかじめ見積もっておく保険のような科目が<strong>貸倒引当金 <span class="badge badge-asset">[資]</span></strong>（資産のマイナス＝評価勘定なので、増えるときは貸方に書きます！）です。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題3-1：期末の貸倒引当金設定（差額補充法・3ステップ）</div>
+      <div class="example-card-body">
+        <p>決算にあたり、売掛金期末残高600,000円と受取手形期末残高200,000円の合計に対して2%の貸倒引当金を<strong>差額補充法</strong>で設定する。なお、決算整理前の貸倒引当金残高は11,000円である。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 目標残高の計算：</span> （売掛金 600,000 ＋ 受取手形 200,000）× 2% ＝ <strong>16,000円</strong></li>
+          <li><span class="step-label">Step 2 今の残高との差額を計算：</span> 目標 16,000円 − 整理前残高 11,000円 ＝ <strong>＋5,000円（不足分を繰り入れる）</strong></li>
+          <li><span class="step-label">Step 3 仕訳の確定：</span> （借）貸倒引当金繰入 <span class="badge badge-expense">[費]</span> 5,000 ／ （貸）貸倒引当金 <span class="badge badge-asset">[資]</span> 5,000</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3-5：実際に貸し倒れたとき＆前期貸倒分の回収（償却債権取立益）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 貸倒引当金 <span class="badge badge-asset">[資]</span></td><td class="yen">11,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+          </tr>
+          <tr>
+            <td>　 貸倒損失 <span class="badge badge-expense">[費]</span></td><td class="yen">14,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>② 貸倒損失 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">18,000</td>
+          </tr>
+          <tr>
+            <td>③ 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+            <td>償却債権取立益 <span class="badge badge-revenue">[収]</span></td><td class="yen">10,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①<strong>前期以前</strong>の売掛金25,000円が貸倒れ（引当金11,000円あり）→まず引当金を使い切り、足りない14,000円を貸倒損失に。 ②<strong>当期</strong>発生の売掛金18,000円が貸倒れ→当期分には引当金を設定していないため全額「貸倒損失」。 ③前期に貸倒処理済みの債権から10,000円を現金回収→「償却債権取立益」[収]。
+      </div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>「当期発生」の売掛金が貸し倒れたら引当金は使えない！</strong> 貸倒引当金は前期末の債権に対して設定されているため、当期に売ったばかりの売掛金が貸し倒れても、前期の引当金を取り崩さず全額「貸倒損失」にします。</li>
+        <li><strong>整理前残高が目標残高より「多い」場合：</strong> 例えば目標10,000円なのに残高が13,000円あるときは、3,000円減らすために <strong>（借）貸倒引当金 3,000 ／（貸）貸倒引当金戻入 <span class="badge badge-revenue">[収]</span> 3,000</strong> となります！</li>
+        <li><strong>手形によるお金の貸し借り（手形貸付・手形借入）：</strong> 「借用証書の代わりに約束手形を振り出して借りた」場合は <strong>支払手形</strong> ではなく <strong>短期借入金</strong>（貸した場合は <strong>短期貸付金</strong>）を使います（商品売買の手形ではないため）。</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第3章 1ページまとめカード</div>
+      <ul>
+        <li><strong>商品以外・未確定の債権債務：</strong> 商品以外の売買は <strong>未収入金／未払金</strong>、手付金は <strong>前払金／前受金</strong>、未確定は <strong>仮払金／仮受金</strong>、一時立替／預りは <strong>立替金／預り金</strong>。</li>
+        <li><strong>クレジット売掛金：</strong> 手数料は販売時に <strong>支払手数料 <span class="badge badge-expense">[費]</span></strong> として控除し、残りを <strong>クレジット売掛金 <span class="badge badge-asset">[資]</span></strong> に計上。</li>
+        <li><strong>給料と社会保険料：</strong> 従業員負担分＝<strong>預り金 <span class="badge badge-liability">[負]</span></strong>、会社負担分＝<strong>法定福利費 <span class="badge badge-expense">[費]</span></strong>。</li>
+        <li><strong>貸倒れの判定：</strong> 前期分→<strong>貸倒引当金</strong>を優先充当（不足は<strong>貸倒損失</strong>）。当期分→全額<strong>貸倒損失</strong>。回収時は<strong>償却債権取立益 <span class="badge badge-revenue">[収]</span></strong>。</li>
+        <li><strong>差額補充法：</strong> 目標残高（期末債権×設定率）と整理前残高の<strong>差額</strong>だけを <strong>貸倒引当金繰入</strong>（または戻入）する。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第3章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：6ペアの債権・債務の使い分け</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>業務用パソコン160,000円を購入し、代金は翌月払いとした。</li>
+          <li>得意先に商品300,000円を注文してもらい、手付金として50,000円を普通預金に受け入れた。</li>
+          <li>内容不明の入金45,000円が普通預金口座にあった。後日、うち30,000円は売掛金の回収、15,000円は前受金と判明した（入金時と判明時の2本を仕訳）。</li>
+          <li>取引先に現金200,000円を貸し付け、借用証書の代わりに同額の約束手形を受け取った。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：クレジット売掛金と電子記録債権・手形</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>商品120,000円をクレジットカード払いで売り上げた。信販会社への決済手数料は販売代金の3%である。</li>
+          <li>売掛金250,000円の回収として、取引銀行を通じて電子記録債権の発生記録を行った。</li>
+          <li>買掛金180,000円の支払いのため、約束手形を振り出して渡した。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：給料の支払いと社会保険料の納付</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>従業員の給料総額400,000円から、源泉所得税22,000円および社会保険料（従業員負担分）48,000円を差し引き、手取額を普通預金から振り込んだ（預り金は「預り金」一本で処理すること）。</li>
+          <li>翌月10日、上記(1)で預かっていた源泉所得税および社会保険料と、社会保険料の会社負担分（従業員負担と同額）を合わせて普通預金から納付した。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題4：貸倒損失・償却債権取立益・差額補充法（連続問題）</div>
+        <p>次の(1)〜(3)の連続取引を仕訳しなさい。なお、期首（前期末）の貸倒引当金残高は30,000円である。</p>
+        <ol>
+          <li>期中に、<strong>前期に売り上げた</strong>A社に対する売掛金42,000円が回収不能となり、貸倒処理した。</li>
+          <li>期中に、前期に貸倒処理済みだったB社への売掛金のうち15,000円を現金で回収した。</li>
+          <li>決算にあたり、期末の売掛金残高800,000円と受取手形残高400,000円の合計に対して2%の貸倒引当金を差額補充法により設定した（※(1)の後の残高に注意！）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第3章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：6ペアの債権・債務の使い分け</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 備品 <span class="badge badge-asset">[資]</span></td><td class="yen">160,000</td>
+                  <td>未払金 <span class="badge badge-liability">[負]</span></td><td class="yen">160,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">50,000</td>
+                  <td>前受金 <span class="badge badge-liability">[負]</span></td><td class="yen">50,000</td>
+                </tr>
+                <tr>
+                  <td>(3-入金) 普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">45,000</td>
+                  <td>仮受金 <span class="badge badge-liability">[負]</span></td><td class="yen">45,000</td>
+                </tr>
+                <tr>
+                  <td>(3-判明) 仮受金 <span class="badge badge-liability">[負]</span></td><td class="yen">45,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>前受金 <span class="badge badge-liability">[負]</span></td><td class="yen">15,000</td>
+                </tr>
+                <tr>
+                  <td>(4) 短期貸付金 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)商品以外なので未払金。(4)お金の貸し付けは手形を受け取っても「短期貸付金（または手形貸付金）」であり受取手形ではありません。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：クレジット売掛金と電子記録債権・手形</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) クレジット売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">116,400</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">120,000</td>
+                </tr>
+                <tr>
+                  <td>　　支払手数料 <span class="badge badge-expense">[費]</span></td><td class="yen">3,600</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(2) 電子記録債権 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">180,000</td>
+                  <td>支払手形 <span class="badge badge-liability">[負]</span></td><td class="yen">180,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)支払手数料 ＝ 120,000 × 3% ＝ 3,600円、クレジット売掛金 ＝ 120,000 − 3,600 ＝ 116,400円。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：給料の支払いと社会保険料の納付</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 給料 <span class="badge badge-expense">[費]</span></td><td class="yen">400,000</td>
+                  <td>預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">70,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">330,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 預り金 <span class="badge badge-liability">[負]</span></td><td class="yen">70,000</td>
+                  <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">118,000</td>
+                </tr>
+                <tr>
+                  <td>　　法定福利費 <span class="badge badge-expense">[費]</span></td><td class="yen">48,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)預り金 ＝ 22,000＋48,000 ＝ 70,000円、手取振込 ＝ 400,000−70,000 ＝ 330,000円。(2)会社負担分の社会保険料48,000円が「法定福利費」になります。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答4：貸倒損失・償却債権取立益・差額補充法</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 貸倒引当金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">42,000</td>
+                </tr>
+                <tr>
+                  <td>　　貸倒損失 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(2) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">15,000</td>
+                  <td>償却債権取立益 <span class="badge badge-revenue">[収]</span></td><td class="yen">15,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 貸倒引当金繰入 <span class="badge badge-expense">[費]</span></td><td class="yen">24,000</td>
+                  <td>貸倒引当金 <span class="badge badge-asset">[資]</span></td><td class="yen">24,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>解説：</strong> (1)で期首残高30,000円を全額取り崩したため、決算整理前の貸倒引当金残高は<strong>0円</strong>になっています！ (3)目標残高 ＝ (800,000＋400,000) × 2% ＝ 24,000円。残高0円なので全額24,000円を繰り入れます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav screen-only" style="margin-top: 18px;">
+      <a href="02_cash_merchandise.html">← 第2章：現金・預金と商品売買</a>
+      <a href="../index.html">目次ポータル</a>
+      <a href="04_fixed_assets_other.html">第4章：固定資産・資本・税金 →</a>
+    </nav>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

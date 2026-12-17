@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第22章 標準原価計算と原価差異分析 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="21_ind_process_advanced.html">← 第21章 前の章</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="22_ind_standard_costing">この章を学習完了にする</button>
+      <a href="23_ind_direct_cvp.html">第23章 次の章 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 5：2級工業簿記②</span>
+        <span class="bridge-badge">第19章シュラッター図 → 第22章 標準原価計算</span>
+        <span class="study-time">目安学習時間：80分</span>
+        <span class="cbt-tag">CBT第5問 最頻出</span>
+      </div>
+      <h1>第22章：標準原価計算と原価差異分析</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>標準原価計算の目的と標準原価カードの読み方を理解し、月初・月末仕掛品がある場合の当月標準消費量・標準作業時間を計算できる</li>
+          <li>「標準（内側）− 実際（外側）」のルールを使って、符号ミスゼロで直接材料費差異・直接労務費差異の面積ボックス図を描ける</li>
+          <li>製造間接費のシュラッター図を描き、3分法（予算・能率・操業度差異）および2分法を計算できる</li>
+          <li>パーシャル・プランとシングル・プランの仕掛品勘定の違い、および原価差異の売上原価賦課仕訳をマスターする</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭スイーツ店の「目標コスト」と反省会</div>
+      <p>
+        文化祭で大人気だったスイーツ班。今年は<strong>「1個あたり材料2kg×500円＝1,000円、作る手間1.5時間×1,200円＝1,800円」</strong>という理想のレシピ（＝<strong>標準原価カード</strong>）を作ってからスタートしました。<br>
+        ところが月末に実際の出費を集計すると、予定より高くついた材料費と、逆にスピードアップで節約できた人件費がごちゃ混ぜに！
+        「材料が値上がりしたせい？（<strong>価格差異</strong>）それとも材料を使いすぎたせい？（<strong>数量差異</strong>）」と原因をピタリと切り分けるのが、この章の<strong>標準原価計算と差異分析</strong>です。第5問で満点が狙える得点源にしましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 標準原価計算と標準原価カード</h2>
+    <p>
+      これまで学んだ「実際にかかったお金を月末に集計する方法（実際原価計算）」は、月末にならないと1個あたりの原価がわからず、ムダ遣い（非能率）にも気づきにくいという弱点があります。そこで、あらかじめ科学的に決めた目標コスト＝<strong>標準原価（Standard Cost）</strong>を使って計算するのが<strong>標準原価計算</strong>です。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表22-1：標準原価カード（製品X 1個あたり）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>原価要素</th>
+            <th class="num">標準単価（標準賃率・配賦率）</th>
+            <th class="num">標準消費量（標準時間）</th>
+            <th class="num">標準原価（1個あたり）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>直接材料費</td>
+            <td class="yen">＠500</td>
+            <td class="num">2 kg</td>
+            <td class="yen">1,000</td>
+          </tr>
+          <tr>
+            <td>直接労務費</td>
+            <td class="yen">＠1,200</td>
+            <td class="num">1.5 時間</td>
+            <td class="yen">1,800</td>
+          </tr>
+          <tr>
+            <td>製造間接費（※）</td>
+            <td class="yen">＠800</td>
+            <td class="num">1.5 時間</td>
+            <td class="yen">1,200</td>
+          </tr>
+          <tr class="ledger-total">
+            <td colspan="3" style="text-align:center;">製品X 1個あたり標準製造原価合計</td>
+            <td class="yen">4,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:9pt; color:#475569;">
+      ※製造間接費の標準配賦率＠800円/時間は、月間基準操業度800時間をもとに<strong>変動費率＠500円/時間 ＋ 固定費率＠300円/時間</strong>（月間固定費予算240,000円÷800時間）として設定されています。
+    </p>
+
+    <h2>2. 「標準（内側）− 実際（外側）」で絶対に符号ミスしない黄金ルール</h2>
+    <p>
+      原価差異の計算で高校生が最もよくやってしまうミスが、「有利差異と不利差異のプラス・マイナス逆転」です。今日から次の<strong>たった1つの引き算</strong>だけを徹底してください！
+    </p>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">符号ミスゼロの黄金ルール：つねに「標準（内側）− 実際（外側）」！</div>
+      <ul style="margin:0;">
+        <li><strong>計算式：原価差異 ＝ 標準原価（予算・目標） − 実際原価（実績）</strong></li>
+        <li><strong>答えがプラス（＋） → 有利差異（貸方差異）</strong>：目標より安く済んだ！うれしい差異。</li>
+        <li><strong>答えがマイナス（△） → 不利差異（借方差異）</strong>：目標より高くついた！反省すべき差異（費用と同じ<strong>借方</strong>に記録）。</li>
+      </ul>
+    </div>
+
+    <h2>3. 直接材料費・直接労務費の差異分析（SVG面積ボックス図）</h2>
+    <p>
+      製品Xを当月<strong>500個</strong>生産した（月初・月末仕掛品はともに0個）と仮定し、表22-1の標準原価カードを使って直接材料費と直接労務費の差異を分析してみましょう。
+    </p>
+    <ul>
+      <li><strong>直接材料費</strong>：標準＝500個×2kg＝<strong>1,000kg</strong>（＠500円 → 500,000円） ／ 実際＝<strong>1,050kg</strong>（＠520円 → 546,000円）</li>
+      <li><strong>直接労務費</strong>：標準＝500個×1.5時間＝<strong>750時間</strong>（＠1,200円 → 900,000円） ／ 実際＝<strong>720時間</strong>（＠1,250円 → 900,000円）</li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="variance-svg" viewBox="0 0 720 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="直接材料費と直接労務費の差異分析ボックス図">
+        <!-- Left: Direct Material Variance -->
+        <text x="185" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">A. 直接材料費の差異ボックス図</text>
+
+        <!-- Price variance top strip (y=62..102, x=75..305) -->
+        <rect x="75" y="62" width="230" height="40" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+        <!-- Quantity variance right strip (x=250..305, y=102..227) -->
+        <rect x="250" y="102" width="55" height="125" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <!-- Standard core (x=75..250, y=102..227) -->
+        <rect x="75" y="102" width="175" height="125" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+
+        <text x="162" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">標準材料費</text>
+        <text x="162" y="176" text-anchor="middle" font-size="10" fill="#1E293B">500円 × 1,000kg</text>
+        <text x="162" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">＝ 500,000円</text>
+
+        <text x="190" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">価格差異：(500−520)×1,050</text>
+        <text x="190" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">＝ △21,000円（不利）</text>
+
+        <text x="277" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">数量</text>
+        <text x="277" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">差異</text>
+        <text x="277" y="185" text-anchor="middle" font-size="8.8" font-weight="800" fill="#B45309">△25,000</text>
+
+        <!-- Axis labels Left -->
+        <text x="69" y="68" text-anchor="end" font-size="9.5" font-weight="700" fill="#DC2626">実際 @520</text>
+        <text x="69" y="106" text-anchor="end" font-size="9.5" font-weight="700" fill="#1D4ED8">標準 @500</text>
+        <text x="69" y="230" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+
+        <text x="242" y="245" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">標準 1,000kg</text>
+        <text x="312" y="245" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">実際 1,050kg</text>
+        <text x="185" y="268" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合計差異：△21,000 ＋ △25,000 ＝ △46,000円（不利）</text>
+        <text x="185" y="286" text-anchor="middle" font-size="9" fill="#475569">※混合差異（右上の角）は必ず「価格差異」に含める！</text>
+
+        <!-- Right: Direct Labor Variance (Actual time 720h < Standard 750h!) -->
+        <text x="535" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">B. 直接労務費の差異ボックス図</text>
+
+        <!-- Wage rate variance: top strip over actual time 720h (x=440..605, y=62..102) -->
+        <rect x="440" y="62" width="165" height="40" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+        <!-- Standard core (x=440..660, y=102..227) -->
+        <rect x="440" y="102" width="220" height="125" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <!-- Time variance favorable right strip inside standard box (x=605..660, y=102..227) -->
+        <rect x="605" y="102" width="55" height="125" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+
+        <text x="522" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">標準労務費</text>
+        <text x="522" y="176" text-anchor="middle" font-size="10" fill="#1E293B">1,200円 × 750h</text>
+        <text x="522" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">＝ 900,000円</text>
+
+        <text x="522" y="80" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B91C1C">賃率差異：(1,200−1,250)×720</text>
+        <text x="522" y="95" text-anchor="middle" font-size="9.8" font-weight="800" fill="#B91C1C">＝ △36,000円（不利）</text>
+
+        <text x="632" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">時間</text>
+        <text x="632" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">差異</text>
+        <text x="632" y="185" text-anchor="middle" font-size="8.8" font-weight="800" fill="#15803D">＋36,000</text>
+
+        <!-- Axis labels Right -->
+        <text x="434" y="68" text-anchor="end" font-size="9.5" font-weight="700" fill="#DC2626">実際 @1,250</text>
+        <text x="434" y="106" text-anchor="end" font-size="9.5" font-weight="700" fill="#1D4ED8">標準 @1,200</text>
+        <text x="434" y="230" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+
+        <text x="598" y="245" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">実際 720h</text>
+        <text x="664" y="245" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">標準 750h</text>
+        <text x="550" y="268" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">合計差異：△36,000 ＋ 36,000 ＝ 0円（見かけ上ゼロ）</text>
+        <text x="550" y="286" text-anchor="middle" font-size="9" fill="#475569">※横軸は「左の実際720h」を横幅に賃率差異を計算！</text>
+      </svg>
+      <div class="svg-diagram-caption">図22-1：直接材料費・直接労務費の差異分析ボックス図（「標準−実際」ルール）</div>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">ボックス図の絶対ルール：上の横帯（価格・賃率差異）の幅はいつも「実際」！</div>
+      <p style="margin:0;">
+        図22-1のAとBを見比べてください！Bでは実際時間（720h）が標準時間（750h）より短いですが、<strong>価格差異・賃率差異は「つねに実際数量（実際時間）を掛けて計算する」</strong>ため、上の赤い帯の横幅はどちらも「実際」になります。そして縦の帯（数量差異・作業時間差異）の高さはつねに「標準単価（標準賃率）」です！
+      </p>
+    </div>
+
+    <h2>4. 製造間接費のシュラッター図（3分法＆2分法）</h2>
+    <p>
+      続いて製造間接費です。月間基準操業度 <strong>800時間</strong>、変動費率 <strong>＠500円/時間</strong>、固定費予算 <strong>240,000円/月</strong>（固定費率＠300円/時間、合計標準配賦率＠800円/時間）のもとで、当月の実績は次の通りだったとします。
+    </p>
+    <ul>
+      <li>標準作業時間（S）：<strong>750時間</strong>（＝標準配賦額 750×800 ＝ <strong>600,000円</strong>）</li>
+      <li>実際作業時間（A）：<strong>720時間</strong> ／ 実際発生額：<strong>620,000円</strong></li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="variance-svg" viewBox="0 0 720 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="製造間接費シュラッター図 3分法">
+        <defs>
+          <marker id="v22-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+
+        <text x="360" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E3A8A">製造間接費 シュラッター図（公式法変動予算・3分法）</text>
+
+        <!-- Axes -->
+        <line x1="95" y1="260" x2="540" y2="260" stroke="#1E293B" stroke-width="2" marker-end="url(#v22-arr)"/>
+        <line x1="95" y1="270" x2="95" y2="38" stroke="#1E293B" stroke-width="2" marker-end="url(#v22-arr)"/>
+        <text x="550" y="264" font-size="10" font-weight="700" fill="#475569">操業度（時間）</text>
+        <text x="89" y="42" text-anchor="end" font-size="10" font-weight="700" fill="#475569">金額（円）</text>
+
+        <!-- Coordinates:
+             Origin (0,0) = (95, 260)
+             Scale X: 800h -> +360px (0.45 px/h):
+               A=720h -> x = 95 + 324 = 419
+               S=750h -> x = 95 + 337.5 = 432.5 (let's separate S and A visually clearly: put A=360, S=415, N=475 so labels don't crowd!)
+             Let's use clean visual spacing:
+               x_A = 350 (720h), x_S = 410 (750h), x_N = 480 (800h)
+             Note: here S=750 > A=720!
+             On standard line (from (95,260) through N(480, 95) -> slope):
+               At N=480: y = 95 (640,000円)
+               Budget line starts at y_fixed = 198 (240,000円), passes through N(480, 95).
+               At A=350 (left of S=410):
+                 budget_y(350) = 198 - (198-95)*(350-95)/(480-95) = 198 - 103*255/385 = 129.8 (~130)
+                 std_y(350)    = 260 - (260-95)*(350-95)/(480-95) = 260 - 165*255/385 = 150.7 (~151)
+               At S=410:
+                 budget_y(410) = 198 - 103*315/385 = 113.7 (~114)
+                 std_y(410)    = 260 - 165*315/385 = 125.0 (125)
+               Actual line at y_act = 100 (620,000円) -> above budget_y(350)=130!
+        -->
+
+        <!-- Fixed budget horizontal reference -->
+        <line x1="95" y1="198" x2="500" y2="198" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="89" y="202" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">固定費 240,000</text>
+
+        <!-- Shaded Regions -->
+        <!-- Budget variance at A (x=344..356, y=100..130) -->
+        <rect x="344" y="100" width="12" height="30" fill="#FCA5A5" opacity="0.75"/>
+        <!-- Volume variance at A (x=344..356, y=130..151) -->
+        <rect x="344" y="130" width="12" height="21" fill="#93C5FD" opacity="0.8"/>
+        <!-- Efficiency variance between A(350) and S(410) along std line (approx band) -->
+        <polygon points="350,151 410,125 410,145 350,171" fill="#DCFCE7" opacity="0.8"/>
+
+        <!-- Actual cost horizontal line -->
+        <line x1="95" y1="100" x2="365" y2="100" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <text x="89" y="104" text-anchor="end" font-size="9.5" font-weight="700" fill="#DC2626">実際 620,000</text>
+
+        <!-- Budget line (240,000 + 500x) -->
+        <line x1="95" y1="198" x2="505" y2="88" stroke="#0284C7" stroke-width="2.2"/>
+        <text x="510" y="88" font-size="9.5" font-weight="700" fill="#0284C7">公式法変動予算線</text>
+        <text x="510" y="101" font-size="8.8" fill="#0284C7">（変動＠500＋固定24万）</text>
+
+        <!-- Standard allocation line (800x) -->
+        <line x1="95" y1="260" x2="505" y2="84" stroke="#1D4ED8" stroke-width="2.2"/>
+        <text x="510" y="122" font-size="9.5" font-weight="700" fill="#1D4ED8">標準配賦線（＠800）</text>
+
+        <!-- Vertical markers A=350, S=410, N=480 -->
+        <line x1="350" y1="260" x2="350" y2="100" stroke="#DC2626" stroke-width="1.5"/>
+        <line x1="410" y1="260" x2="410" y2="125" stroke="#15803D" stroke-width="1.4" stroke-dasharray="4,2"/>
+        <line x1="480" y1="260" x2="480" y2="95" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <text x="342" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">実際(A) 720h</text>
+        <text x="415" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">標準(S) 750h</text>
+        <text x="488" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">基準(N) 800h</text>
+
+        <!-- Variance callout labels -->
+        <line x1="344" y1="115" x2="295" y2="75" stroke="#B91C1C" stroke-width="1"/>
+        <text x="290" y="72" text-anchor="end" font-size="9.8" font-weight="700" fill="#B91C1C">①予算差異：△20,000円（不利）</text>
+
+        <line x1="356" y1="142" x2="420" y2="212" stroke="#1D4ED8" stroke-width="1"/>
+        <text x="424" y="216" text-anchor="start" font-size="9.8" font-weight="700" fill="#1D4ED8">③操業度差異：△24,000円（不利）</text>
+
+        <line x1="382" y1="148" x2="420" y2="174" stroke="#15803D" stroke-width="1"/>
+        <text x="424" y="178" font-size="9.8" font-weight="700" fill="#15803D">②能率差異：＋24,000円（有利）</text>
+
+        <text x="360" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">総差異 ＝ 標準配賦額600,000 − 実際発生額620,000 ＝ △20,000円（＝①＋②＋③）</text>
+      </svg>
+      <div class="svg-diagram-caption">図22-2：製造間接費のシュラッター図（3分法：予算・能率・操業度差異）</div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表22-2：製造間接費の3分法（標準形）・3分法（変動のみ）・2分法の比較</div>
+      <table>
+        <thead>
+          <tr>
+            <th>差異の名称</th>
+            <th>3分法（標準：能率＝変動＋固定）</th>
+            <th>2分法（参考・出題指示時）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>予算差異</strong><br>（2分法は管理可能差異）</td>
+            <td>実際Aの予算許容額(600,000) − 実際(620,000)<br>＝ <strong>△20,000円（不利差異）</strong></td>
+            <td>標準Sの予算許容額(615,000) − 実際(620,000)<br>＝ <strong>△5,000円（不利差異）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>能率差異</strong></td>
+            <td>(標準S 750h − 実際A 720h) × 標準配賦率＠800<br>＝ <strong>＋24,000円（有利差異）</strong></td>
+            <td>（2分法では管理可能差異に含める）</td>
+          </tr>
+          <tr>
+            <td><strong>操業度差異</strong></td>
+            <td>(実際A 720h − 基準N 800h) × 固定費率＠300<br>＝ <strong>△24,000円（不利差異）</strong></td>
+            <td>(標準S 750h − 基準N 800h) × 固定費率＠300<br>＝ <strong>△15,000円（不利差異）</strong></td>
+          </tr>
+          <tr class="ledger-total">
+            <td>製造間接費差異合計</td>
+            <td><strong>△20,000円（不利差異）</strong></td>
+            <td><strong>△20,000円（不利差異）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:9pt; color:#475569;">
+      ※問題文で「能率差異は変動費のみで算定する」と指示がある場合は、能率差異＝(750−720)×＠500＝＋15,000円、操業度差異＝(750−800)×＠300＝△15,000円（合計△20,000円）となります。
+    </p>
+
+    <h2>5. 仕掛品勘定の記帳（パーシャル・プラン vs シングル・プラン）</h2>
+    <p>
+      標準原価計算を帳簿（仕掛品勘定）に記入する方法には、<strong>パーシャル・プラン</strong>と<strong>シングル・プラン</strong>の2種類があります。上記の500個の例（完成品標準原価 2,000,000円、総差異 △66,000円＝不利差異）で比較しましょう！
+    </p>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">仕掛品（パーシャル・プラン） <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date" style="width:9%;"><col class="col-item" style="width:18%;"><col class="col-amt" style="width:23%;">
+            <col class="col-date" style="width:9%;"><col class="col-item" style="width:18%;"><col class="col-amt" style="width:23%;">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">当月</td><td>材料（実際）</td><td class="yen">546,000</td>
+              <td class="t-date">完成</td><td>製品（標準）</td><td class="yen">2,000,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>賃金（実際）</td><td class="yen">900,000</td>
+              <td class="t-date">月末</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">0</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>製造間接費(実)</td><td class="yen">620,000</td>
+              <td class="t-date">差異</td><td>原価差異</td><td class="yen">66,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">2,066,000</td>
+              <td></td><td>合計</td><td class="yen">2,066,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">仕掛品（シングル・プラン） <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date" style="width:9%;"><col class="col-item" style="width:18%;"><col class="col-amt" style="width:23%;">
+            <col class="col-date" style="width:9%;"><col class="col-item" style="width:18%;"><col class="col-amt" style="width:23%;">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">当月</td><td>材料（標準）</td><td class="yen">500,000</td>
+              <td class="t-date">完成</td><td>製品（標準）</td><td class="yen">2,000,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>賃金（標準）</td><td class="yen">900,000</td>
+              <td class="t-date">月末</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">0</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>製造間接費(標)</td><td class="yen">600,000</td>
+              <td class="t-date">―</td><td>（差異なし）</td><td class="yen">0</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">2,000,000</td>
+              <td></td><td>合計</td><td class="yen">2,000,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ul>
+      <li><strong>パーシャル・プラン（部分的標準）</strong>：仕掛品の借方は<strong>実際原価</strong>、貸方（完成品・月末仕掛品）は<strong>標準原価</strong>で記入し、月末に貸借差額で原価差異を把握します。</li>
+      <li><strong>シングル・プラン（全部標準）</strong>：仕掛品の借方も貸方もすべて<strong>標準原価</strong>で記入します。そのため材料や賃金を投入した時点で原価差異を抜き出して記録します。</li>
+    </ul>
+
+    <div class="example-card">
+      <div class="example-card-header">例題22-1：月初・月末仕掛品があるときの「当月投入標準原価」の計算</div>
+      <div class="example-card-body">
+        <p>製品X（表22-1の標準原価カード使用）について、月初仕掛品 <strong>100個（進捗40%）</strong>、当月完成品 <strong>500個</strong>、月末仕掛品 <strong>100個（進捗60%）</strong>、直接材料は始点投入であった。当月投入の標準材料消費量と標準作業時間を求めなさい。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 ボックス図で当月投入数量・換算量を出す：</span>
+            ・材料（始点投入）：完成500 ＋ 月末100 − 月初100 ＝ <strong>500個</strong><br>
+            ・加工（労務・間接）：完成500 ＋ 月末換算60 − 月初換算40 ＝ <strong>520個</strong>
+          </li>
+          <li><span class="step-label">Step 2 1個あたり標準消費量・標準時間を掛ける：</span>
+            ・当月標準直接材料消費量 ＝ 500個 × 2kg ＝ <strong>1,000kg</strong>（標準直接材料費 500,000円）<br>
+            ・当月標準作業時間 ＝ 520個 × 1.5時間 ＝ <strong>780時間</strong>（標準直接労務費 936,000円、標準製造間接費 624,000円）
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>6. 原価差異の会計処理（売上原価賦課）</h2>
+    <p>
+      年度末（決算）に各差異勘定にたまった原価差異は、原則としてすべて<strong>売上原価</strong>に賦課（加減）して処理します。
+    </p>
+    <div class="journal-entry">
+      <div class="je-header">決算仕訳例：当期の原価差異（純額66,000円の不利差異）を売上原価へ賦課</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>売上原価 <span class="badge badge-expense">[費]</span></td>
+            <td class="yen">66,000</td>
+            <td>原価差異 <span class="badge badge-expense">[費]</span></td>
+            <td class="yen">66,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 不利差異（借方残高66,000円）を貸方に振り替えてゼロにし、売上原価（費用）を66,000円増加させる。逆に有利差異（貸方残高）の場合は借方に原価差異、貸方に売上原価として売上原価を減額する。</div>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第22章 1ページまとめカード</div>
+      <ul>
+        <li><strong>黄金ルール</strong>：すべての差異は <strong>「標準（内側）− 実際（外側）」</strong>。＋＝有利差異（貸方）、△＝不利差異（借方）。</li>
+        <li><strong>材料・労務ボックス</strong>：価格（賃率）差異の横幅は<strong>実際量</strong>、数量（時間）差異の高さは<strong>標準単価（賃率）</strong>。</li>
+        <li><strong>シュラッター図（3分法）</strong>：予算差異（A線の差）、能率差異（(S−A)×標準配賦率）、操業度差異（(A−N)×固定費率）。</li>
+        <li><strong>仕掛品勘定</strong>：パーシャルは借方実際・貸方標準（差額で差異）、シングルは借方も貸方も標準。期末の差異は原則<strong>売上原価に賦課</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第22章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：直接材料費・直接労務費の差異分析（仕掛品あり）</div>
+        <p>ある工場の標準原価カード（1個あたり）は、直接材料費 <strong>3kg × ＠400円 ＝ 1,200円</strong>、直接労務費 <strong>2時間 × ＠1,000円 ＝ 2,000円</strong> である。次の当月実績から、材料価格差異・材料数量差異・賃率差異・作業時間差異を求め、それぞれ有利差異・不利差異のいずれかも答えなさい（材料は始点投入）。</p>
+        <ul>
+          <li>生産量：月初仕掛品 50個（進捗40%）、当月完成品 400個、月末仕掛品 80個（進捗50%）</li>
+          <li>材料実際消費：1,350kg、実際単価 ＠390円（実際消費額 526,500円）</li>
+          <li>実際直接作業時間：820時間、実際賃率 ＠1,050円（実際支払額 861,000円）</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：製造間接費の差異分析（3分法＆2分法）</div>
+        <p>問題1と同じ工場の製造間接費データについて、<strong>(1) 3分法</strong>（予算差異・能率差異・操業度差異、ただし能率差異は標準配賦率を用いる標準法）および <strong>(2) 2分法</strong>（管理可能差異・操業度差異）を計算しなさい。</p>
+        <ul>
+          <li>月間基準操業度：<strong>1,000時間</strong> ／ 月間固定費予算：<strong>400,000円</strong> ／ 変動費率：<strong>＠600円/時間</strong></li>
+          <li>当月標準作業時間（問題1と同じ）：<strong>840時間</strong> ／ 実際作業時間：<strong>820時間</strong> ／ 実際発生額：<strong>910,000円</strong></li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：原価差異の売上原価賦課仕訳</div>
+        <p>問題1と問題2（3分法）で算出されたすべての原価差異勘定を、決算において売上原価勘定に賦課する複合仕訳を答えなさい（勘定科目は「材料価格差異」「材料数量差異」「賃率差異」「作業時間差異」「製造間接費予算差異」「製造間接費能率差異」「製造間接費操業度差異」を使用すること）。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第22章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：直接材料費・直接労務費の差異分析</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：材料価格差異 ＋13,500円（有利）／ 材料数量差異 △24,000円（不利）／ 賃率差異 △41,000円（不利）／ 作業時間差異 ＋20,000円（有利）</strong></p>
+          <p>
+            ・当月標準投入量（材料）：(400＋80−50)個 × 3kg ＝ 430個 × 3kg ＝ <strong>1,290kg</strong><br>
+            ・当月標準作業時間（加工）：(400＋40−20)時間換算 ＝ 420個 × 2時間 ＝ <strong>840時間</strong><br>
+            ・材料価格差異 ＝ (＠400 − ＠390) × 1,350kg ＝ <strong>＋13,500円（有利差異）</strong><br>
+            ・材料数量差異 ＝ (1,290kg − 1,350kg) × ＠400 ＝ <strong>△24,000円（不利差異）</strong><br>
+            ・賃率差異 ＝ (＠1,000 − ＠1,050) × 820時間 ＝ <strong>△41,000円（不利差異）</strong><br>
+            ・作業時間差異 ＝ (840時間 − 820時間) × ＠1,000 ＝ <strong>＋20,000円（有利差異）</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：製造間接費の差異分析（3分法＆2分法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：(1) 3分法：予算 △18,000円（不利）／ 能率 ＋20,000円（有利）／ 操業度 △72,000円（不利）<br>(2) 2分法：管理可能 △6,000円（不利）／ 操業度 △64,000円（不利）</strong></p>
+          <p>
+            固定費率 ＝ 400,000円 ÷ 1,000時間 ＝ ＠400円/時間、標準配賦率 ＝ 600 ＋ 400 ＝ ＠1,000円/時間。<br>
+            <strong>(1) 3分法：</strong><br>
+            ・予算差異 ＝ (400,000 ＋ 600×820) − 910,000 ＝ 892,000 − 910,000 ＝ <strong>△18,000円（不利差異）</strong><br>
+            ・能率差異 ＝ (840 − 820) × ＠1,000 ＝ <strong>＋20,000円（有利差異）</strong><br>
+            ・操業度差異 ＝ (820 − 1,000) × ＠400 ＝ <strong>△72,000円（不利差異）</strong><br>
+            （検算：総差異 ＝ 840×1,000 − 910,000 ＝ △70,000円 ＝ −18,000＋20,000−72,000）<br>
+            <strong>(2) 2分法：</strong><br>
+            ・管理可能差異 ＝ (400,000 ＋ 600×840) − 910,000 ＝ 904,000 − 910,000 ＝ <strong>△6,000円（不利差異）</strong><br>
+            ・操業度差異 ＝ (840 − 1,000) × ＠400 ＝ <strong>△64,000円（不利差異）</strong>（合計 △70,000円）
+          </p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：原価差異の売上原価賦課仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">決算整理仕訳：原価差異の売上原価賦課</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>材料価格差異 <span class="badge badge-expense">[費]</span></td><td class="yen">13,500</td>
+                  <td>材料数量差異 <span class="badge badge-expense">[費]</span></td><td class="yen">24,000</td>
+                </tr>
+                <tr>
+                  <td>作業時間差異 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+                  <td>賃率差異 <span class="badge badge-expense">[費]</span></td><td class="yen">41,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費能率差異 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+                  <td>製造間接費予算差異 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td>
+                </tr>
+                <tr>
+                  <td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">101,500</td>
+                  <td>製造間接費操業度差異 <span class="badge badge-expense">[費]</span></td><td class="yen">72,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">155,000</td>
+                  <td>貸方合計</td><td class="yen">155,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>思考ステップ：</strong> 有利差異（貸方残高：13,500＋20,000＋20,000＝53,500円）を借方で消し、不利差異（借方残高：24,000＋41,000＋18,000＋72,000＝155,000円）を貸方で消した差額101,500円を売上原価に加算する。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

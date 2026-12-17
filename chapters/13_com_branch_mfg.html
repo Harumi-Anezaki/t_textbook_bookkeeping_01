@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13章 本支店会計と製造業会計（商簿視点） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション（印刷時非表示） -->
+    <nav class="chapter-nav screen-only">
+      <a href="12_com_fx_equity_tax.html">← 第12章へ</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="13_com_branch_mfg">この章を学習完了にする</button>
+      <a href="14_com_tax_effect.html">第14章へ →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 3：2級商業簿記②</span>
+        <span class="bridge-badge">2級新分野：本支店・製造業</span>
+        <span class="study-time">目安学習時間：70分</span>
+        <span class="cbt-tag">CBT第1問・第3問 頻出</span>
+      </div>
+      <h1>第13章：本支店会計と製造業会計（商簿視点）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>本店側の「支店」勘定と支店側の「本店」勘定の仕組み（照合勘定）と本店集中計算制度を理解する</li>
+          <li>決算時に発生する「未達事項」を受け取っていない側の帳簿で正しく整理できる</li>
+          <li>本支店間の内部取引相殺と、期末商品に含まれる「繰延内部利益」の計算・仕訳をマスターする</li>
+          <li>本支店合併精算表の流れと、製造業を営む会社の決算（製造原価報告書とP/Lの接続）を読み解く</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭カフェが「東京本店」と「大阪支店」の2店舗に拡大！</div>
+      <p>
+        高校2年生のハルトが企画した人気コーヒーショップ「ハルト珈琲」は、ついに<strong>東京本店</strong>と<strong>大阪支店</strong>の2店舗体制になりました！
+        毎日のレジや仕入はそれぞれの店舗で別々に記録していますが、年度末に「会社全体でいくら儲かったか」を発表するときには、2つの帳簿を合体させる必要があります。
+        ところがよく見ると、「東京から大阪へ送ったばかりのコーヒー豆がまだ届いていない（未達）」「本店がちょっと利益を乗せて支店に豆を送っていた（内部利益）」など、合体前に整理しないといけないポイントが見つかりました。さらに自家焙煎工場も始めたハルトと一緒に、本支店会計と製造業の決算をスッキリ攻略しましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 本支店会計の基本：照合勘定と支店間取引</h2>
+    <p>
+      本店と支店は法律上は「1つの会社」ですが、店舗ごとの成績を把握するために、それぞれ独立した帳簿をつけることがあります。
+      このとき、本店と支店のやりとりを記録するために使う「鏡写しのペア勘定」が<strong>照合勘定</strong>です。
+    </p>
+    <ul>
+      <li><strong>本店側の帳簿</strong>：支店への投資や債権のようなイメージで <strong>支店</strong> <span class="badge badge-asset">[資]</span>（通常は借方残高）を使います。</li>
+      <li><strong>支店側の帳簿</strong>：本店から預かった元手のようなイメージで <strong>本店</strong> <span class="badge badge-equity">[純]</span>（通常は貸方残高）を使います。</li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本店勘定と支店勘定の照合勘定関係図">
+        <defs>
+          <marker id="bm-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+          </marker>
+          <marker id="bm-arrow-rev" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
+            <path d="M7,1 L0,4 L7,7 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <!-- 本店ボックス -->
+        <rect x="30" y="25" width="250" height="130" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="155" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1E3A8A">東京本店（本店の帳簿）</text>
+        <rect x="50" y="65" width="210" height="36" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+        <text x="155" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">支店 [資]（借方残高）</text>
+        <rect x="50" y="109" width="210" height="34" rx="4" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+        <text x="155" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">支店へ売上 [収]（貸方）</text>
+
+        <!-- 中央の鏡写し矢印 -->
+        <line x1="290" y1="83" x2="430" y2="83" stroke="#1E293B" stroke-width="2" marker-start="url(#bm-arrow-rev)" marker-end="url(#bm-arrow)"/>
+        <text x="360" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">金額が必ず一致！</text>
+        <text x="360" y="99" text-anchor="middle" font-size="9.5" fill="#475569">（合併時は相殺消去）</text>
+
+        <line x1="290" y1="126" x2="430" y2="126" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="4,3" marker-start="url(#bm-arrow-rev)" marker-end="url(#bm-arrow)"/>
+        <text x="360" y="144" text-anchor="middle" font-size="9.5" fill="#475569">内部商品移動（相殺消去）</text>
+
+        <!-- 支店ボックス -->
+        <rect x="440" y="25" width="250" height="130" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+        <text x="565" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#5B21B6">大阪支店（支店の帳簿）</text>
+        <rect x="460" y="65" width="210" height="36" rx="4" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+        <text x="565" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7C3AED">本店 [純]（貸方残高）</text>
+        <rect x="460" y="109" width="210" height="34" rx="4" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+        <text x="565" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">本店より仕入 [費]（借方）</text>
+      </svg>
+      <div class="svg-diagram-caption">図13-1：本店と支店の照合勘定（鏡写しの関係）</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題1（本店側）：支店への現金送金（300,000円）と商品送付（200,000円）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>支店 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">500,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="yen"></td>
+            <td>支店へ売上 <span class="badge badge-revenue">[収]</span></td>
+            <td class="yen">200,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">500,000</td>
+            <td>貸方合計</td><td class="yen">500,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題1（支店側）：本店からの現金受取（300,000円）と商品仕入（200,000円）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">300,000</td>
+            <td>本店 <span class="badge badge-equity">[純]</span></td>
+            <td class="yen">500,000</td>
+          </tr>
+          <tr>
+            <td>本店より仕入 <span class="badge badge-expense">[費]</span></td>
+            <td class="yen">200,000</td>
+            <td></td>
+            <td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">500,000</td>
+            <td>貸方合計</td><td class="yen">500,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 本店は「支店」が500,000円増え、支店は「本店」が500,000円増えます（貸借が完全に逆）。</div>
+    </div>
+
+    <h3>支店が2つ以上あるとき：本店集中計算制度 vs 分散計算制度</h3>
+    <p>
+      大阪支店から名古屋支店へ現金100,000円を送金した場合のように、<strong>支店どうしで取引</strong>をしたときの記帳方法には2つあります。試験では指示がなければ原則として<strong>本店集中計算制度</strong>を使います。
+    </p>
+    <ul>
+      <li><strong>本店集中計算制度</strong>：「すべてのやりとりは本店を経由した」とみなします。大阪支店・名古屋支店はどちらも<strong>本店</strong> <span class="badge badge-equity">[純]</span> 勘定を使い、本店が両支店の残高を調整します。</li>
+      <li><strong>分散計算制度</strong>：支店どうしが直接相手の名前（<strong>名古屋支店</strong>・<strong>大阪支店</strong>）を使って記帳し、本店では仕訳を行いません。</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2（大阪支店）：名古屋支店へ現金100,000円を送金（本店集中計算制度）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>本店 <span class="badge badge-equity">[純]</span></td>
+            <td class="yen">100,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2（名古屋支店）：大阪支店から現金100,000円を受取（本店集中計算制度）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">100,000</td>
+            <td>本店 <span class="badge badge-equity">[純]</span></td>
+            <td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2（本店）：大阪支店から名古屋支店への送金振替（本店集中計算制度）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>名古屋支店 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">100,000</td>
+            <td>大阪支店 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>チェック：</strong> もし分散計算制度なら、大阪支店は「（借）名古屋支店 100,000／（貸）現金 100,000」、名古屋支店は「（借）現金 100,000／（貸）大阪支店 100,000」、本店は仕訳なしになります。</div>
+    </div>
+
+    <h2>2. 決算整理前の「未達事項」の整理</h2>
+    <p>
+      本来、本店の「支店」勘定と支店の「本店」勘定は必ず一致するはずですが、決算日に残高がズレていることがよくあります。
+      最大の理由が<strong>未達事項</strong>（輸送中や送金中で、片方が発送したのに相手側にまだ届いていない取引）です。
+    </p>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">未達事項の絶対ルール：「受け取っていない側」が仕訳する！</div>
+      発送した側・送金した側はすでに仕訳を済ませています。決算にあたっては、<strong>連絡がまだ届いていない側（未達の側）</strong>の帳簿に仕訳を追加して、両者の残高をピタリと一致させます。
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題3（3ステップ解法）：未達事項の整理と照合勘定の一致</div>
+      <div class="example-card-body">
+        <p>決算整理前残高試算表において、本店の「支店」勘定は借方残高 <strong>550,000円</strong>、支店の「本店」勘定は貸方残高 <strong>220,000円</strong> であった。調査したところ、以下の未達事項が判明した。</p>
+        <ul style="font-size:9.2pt;">
+          <li>① 本店から支店へ現金 80,000円 を送金したが、支店に未達であった。</li>
+          <li>② 本店から支店へ商品 150,000円 を発送したが、支店に未達であった。</li>
+          <li>③ 支店から本店へ現金 100,000円 を送金したが、本店に未達であった。</li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 誰が仕訳するか特定する：</span> ①・②は「支店未達」なので<strong>支店側</strong>が仕訳。③は「本店未達」なので<strong>本店側</strong>が仕訳します。</li>
+          <li><span class="step-label">Step 2 未達側の仕訳を切る：</span><br>
+            支店側：①（借）現金 <span class="badge badge-asset">[資]</span> 80,000 ／（貸）本店 <span class="badge badge-equity">[純]</span> 80,000<br>
+            支店側：②（借）本店より仕入 <span class="badge badge-expense">[費]</span> 150,000 ／（貸）本店 <span class="badge badge-equity">[純]</span> 150,000<br>
+            本店側：③（借）現金 <span class="badge badge-asset">[資]</span> 100,000 ／（貸）支店 <span class="badge badge-asset">[資]</span> 100,000
+          </li>
+          <li><span class="step-label">Step 3 照合勘定の一致を確認する：</span><br>
+            本店の「支店」＝ 550,000 − 100,000 ＝ <strong>450,000円（借方残）</strong><br>
+            支店の「本店」＝ 220,000 ＋ 80,000 ＋ 150,000 ＝ <strong>450,000円（貸方残）</strong> → 見事一致！
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">【本店】支店 <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">3/31</td><td>整理前残高</td><td class="yen">550,000</td>
+              <td class="t-date">3/31</td><td>現金（③）</td><td class="yen">100,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">3/31</td><td class="t-carryover">整理後残高</td><td class="yen t-carryover">450,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">550,000</td>
+              <td></td><td>合計</td><td class="yen">550,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">【支店】本店 <span class="badge badge-equity">[純]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">3/31</td><td class="t-carryover">整理後残高</td><td class="yen t-carryover">450,000</td>
+              <td class="t-date">3/31</td><td>整理前残高</td><td class="yen">220,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">3/31</td><td>現金（①）</td><td class="yen">80,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">3/31</td><td>本店より仕入（②）</td><td class="yen">150,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">450,000</td>
+              <td></td><td>合計</td><td class="yen">450,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！未達商品は「支店の期末商品」に足すのを忘れずに</div>
+      例題3の②のように本店から発送された「未達商品（150,000円）」がある場合、会社全体の在庫としてはすでに所有しています。そのため、支店が実地棚卸した手元商品だけでなく、<strong>未達商品も支店の期末商品棚卸高に加算</strong>して売上原価・繰延内部利益を計算します！
+    </div>
+
+    <h2>3. 内部取引の相殺と「繰延内部利益」の計算</h2>
+    <p>
+      未達事項を整理したら、本店と支店の財務諸表を合体させて<strong>合併損益計算書・合併貸借対照表</strong>を作ります。このとき必要な調整が2つあります。
+    </p>
+    <ol>
+      <li><strong>内部取引・照合勘定の相殺消去</strong>：会社内部のやりとりをゼロにする。</li>
+      <li><strong>繰延内部利益の調整</strong>：本店が支店へ商品を送るとき、原価に一定の利益（例：20%）を上乗せしていた場合、<strong>支店の期末商品（本店仕入分）の中にまだ外部へ売れていない「架空の利益」が混ざっている</strong>ため、これを取り除く！</li>
+    </ol>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！利益付加率（原価ベース）vs 内部利益率（売価ベース）</div>
+      <ul>
+        <li>「<strong>原価の20%</strong>を付加して送付」 → 振替価格は 100% + 20% = <strong>120%</strong>。<br>
+          よって内部利益 ＝ 本店仕入分商品 × <strong>20 ÷ 120</strong>（＝ 1/6）</li>
+        <li>「<strong>振替価格（売価）の20%</strong>が利益」 → 内部利益 ＝ 本店仕入分商品 × <strong>20%</strong>（＝ 0.2）</li>
+        <li>※ 支店が外部業者から直接仕入れた商品には内部利益は入っていないので、計算に含めません！</li>
+      </ul>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題4（3ステップ解法）：合併時の内部取引相殺と繰延内部利益</div>
+      <div class="example-card-body">
+        <p>本店は支店へ商品を発送する際、原価に <strong>20%</strong> の利益を付加している。未達整理後の各残高は以下のとおりである。</p>
+        <ul style="font-size:9.2pt;">
+          <li>照合勘定残高：本店の「支店」 450,000円 ／ 支店の「本店」 450,000円</li>
+          <li>内部商品移動：本店の「支店へ売上」 500,000円 ／ 支店の「本店より仕入」 500,000円</li>
+          <li>支店の期首商品（全額本店仕入）：60,000円 ／ 支店の期末商品（全額本店仕入）：96,000円</li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 内部取引の相殺：</span> 「本店 450,000 ／ 支店 450,000」および「支店へ売上 500,000 ／ 本店より仕入 500,000」で相殺消去します。</li>
+          <li><span class="step-label">Step 2 期首の繰延内部利益を戻し入れる：</span> 60,000円 × 20 ÷ 120 ＝ <strong>10,000円</strong><br>
+            前期に控除しておいた期首商品分の利益は、当期に売れたため当期の収益に戻します（<strong>繰延内部利益戻入</strong> <span class="badge badge-revenue">[収]</span>）。</li>
+          <li><span class="step-label">Step 3 期末の繰延内部利益を控除する：</span> 96,000円 × 20 ÷ 120 ＝ <strong>16,000円</strong><br>
+            期末に残った商品に含まれる未実現利益は、当期の利益から差し引きます（<strong>繰延内部利益控除</strong> <span class="badge badge-expense">[費]</span>）。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題4の合併整理仕訳（4本フルセット）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>本店 <span class="badge badge-equity">[純]</span></td><td class="yen">450,000</td>
+            <td>支店 <span class="badge badge-asset">[資]</span></td><td class="yen">450,000</td>
+          </tr>
+          <tr>
+            <td>支店へ売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">500,000</td>
+            <td>本店より仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">500,000</td>
+          </tr>
+          <tr>
+            <td>繰延内部利益 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000</td>
+            <td>繰延内部利益戻入 <span class="badge badge-revenue">[収]</span></td><td class="yen">10,000</td>
+          </tr>
+          <tr>
+            <td>繰延内部利益控除 <span class="badge badge-expense">[費]</span></td><td class="yen">16,000</td>
+            <td>繰延内部利益 <span class="badge badge-asset">[資]</span></td><td class="yen">16,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">976,000</td>
+            <td>貸方合計</td><td class="yen">976,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>ポイント：</strong> <strong>繰延内部利益</strong> は商品の評価勘定として <strong>[資]</strong> バッジを付け、合併B/Sでは期末商品（216,000円）から △16,000円 を控除して <strong>200,000円</strong> と表示します。</div>
+    </div>
+
+    <!-- 4. 本支店合併精算表（A4横向きセクション） -->
+    <section class="landscape-section">
+      <h2>4. 本支店合併精算表（A4横レイアウト）</h2>
+      <div class="landscape-badge">A4横レイアウト（印刷時は自動で横向きページになります）</div>
+      <div class="consolidation-ws">
+        <table>
+          <colgroup>
+            <col class="col-cws-acct">
+            <col class="col-cws-num"><col class="col-cws-num"><col class="col-cws-num">
+            <col class="col-cws-num"><col class="col-cws-num"><col class="col-cws-num">
+          </colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2">勘定科目</th>
+              <th rowspan="2">本店</th>
+              <th rowspan="2">支店</th>
+              <th rowspan="2">合算</th>
+              <th colspan="2">修正・消去</th>
+              <th rowspan="2">合併財務諸表</th>
+            </tr>
+            <tr>
+              <th>借方</th><th>貸方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cws-section"><td colspan="7">【損益計算書項目】</td></tr>
+            <tr>
+              <td>売上高（外部） <span class="badge badge-revenue">[収]</span></td>
+              <td class="yen">1,200,000</td><td class="yen">750,000</td><td class="yen">1,950,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">1,950,000</td>
+            </tr>
+            <tr>
+              <td>支店へ売上 <span class="badge badge-revenue">[収]</span></td>
+              <td class="yen">500,000</td><td class="yen"></td><td class="yen">500,000</td>
+              <td class="yen"><span class="adj-ref">(2)</span>500,000</td><td class="yen"></td><td class="yen">0</td>
+            </tr>
+            <tr>
+              <td>売上原価（外部・本店仕入含） <span class="badge badge-expense">[費]</span></td>
+              <td class="yen">880,000</td><td class="yen">464,000</td><td class="yen">1,344,000</td>
+              <td class="yen"></td><td class="yen"><span class="adj-ref">(2)</span>500,000</td><td class="yen">844,000</td>
+            </tr>
+            <tr>
+              <td>営業費 <span class="badge badge-expense">[費]</span></td>
+              <td class="yen">420,000</td><td class="yen">186,000</td><td class="yen">606,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">606,000</td>
+            </tr>
+            <tr>
+              <td>繰延内部利益戻入 <span class="badge badge-revenue">[収]</span></td>
+              <td class="yen"></td><td class="yen"></td><td class="yen"></td>
+              <td class="yen"></td><td class="yen"><span class="adj-ref">(3)</span>10,000</td><td class="yen">10,000</td>
+            </tr>
+            <tr>
+              <td>繰延内部利益控除 <span class="badge badge-expense">[費]</span></td>
+              <td class="yen"></td><td class="yen"></td><td class="yen"></td>
+              <td class="yen"><span class="adj-ref">(4)</span>16,000</td><td class="yen"></td><td class="yen">16,000</td>
+            </tr>
+            <tr class="cws-total">
+              <td>当期純利益</td>
+              <td class="yen">400,000</td><td class="yen">100,000</td><td class="yen">500,000</td>
+              <td class="yen">516,000</td><td class="yen">510,000</td><td class="yen">494,000</td>
+            </tr>
+
+            <tr class="cws-section"><td colspan="7">【貸借対照表項目】</td></tr>
+            <tr>
+              <td>諸資産 <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">1,500,000</td><td class="yen">600,000</td><td class="yen">2,100,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">2,100,000</td>
+            </tr>
+            <tr>
+              <td>商品（期末） <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">120,000</td><td class="yen">96,000</td><td class="yen">216,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">216,000</td>
+            </tr>
+            <tr>
+              <td>支店 <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">450,000</td><td class="yen"></td><td class="yen">450,000</td>
+              <td class="yen"></td><td class="yen"><span class="adj-ref">(1)</span>450,000</td><td class="yen">0</td>
+            </tr>
+            <tr class="cws-total">
+              <td>資産合計</td>
+              <td class="yen">2,070,000</td><td class="yen">696,000</td><td class="yen">2,766,000</td>
+              <td class="yen">0</td><td class="yen">450,000</td><td class="yen">2,316,000</td>
+            </tr>
+            <tr>
+              <td>諸負債 <span class="badge badge-liability">[負]</span></td>
+              <td class="yen">500,000</td><td class="yen">146,000</td><td class="yen">646,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">646,000</td>
+            </tr>
+            <tr>
+              <td>繰延内部利益（評価勘定） <span class="badge badge-asset">[資]</span></td>
+              <td class="yen">10,000</td><td class="yen"></td><td class="yen">10,000</td>
+              <td class="yen"><span class="adj-ref">(3)</span>10,000</td><td class="yen"><span class="adj-ref">(4)</span>16,000</td><td class="yen">16,000</td>
+            </tr>
+            <tr>
+              <td>本店 <span class="badge badge-equity">[純]</span></td>
+              <td class="yen"></td><td class="yen">450,000</td><td class="yen">450,000</td>
+              <td class="yen"><span class="adj-ref">(1)</span>450,000</td><td class="yen"></td><td class="yen">0</td>
+            </tr>
+            <tr>
+              <td>資本金 <span class="badge badge-equity">[純]</span></td>
+              <td class="yen">1,000,000</td><td class="yen"></td><td class="yen">1,000,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">1,000,000</td>
+            </tr>
+            <tr>
+              <td>繰越利益剰余金（期首） <span class="badge badge-equity">[純]</span></td>
+              <td class="yen">160,000</td><td class="yen"></td><td class="yen">160,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">160,000</td>
+            </tr>
+            <tr>
+              <td>当期純利益 <span class="badge badge-equity">[純]</span></td>
+              <td class="yen">400,000</td><td class="yen">100,000</td><td class="yen">500,000</td>
+              <td class="yen"></td><td class="yen"></td><td class="yen">494,000</td>
+            </tr>
+            <tr class="cws-total">
+              <td>負債・純資産合計</td>
+              <td class="yen">2,070,000</td><td class="yen">696,000</td><td class="yen">2,766,000</td>
+              <td class="yen">460,000</td><td class="yen">16,000</td><td class="yen">2,316,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:8.6pt; color:#475569; margin-top:4px;">※ 合併B/Sを提出する際は、<strong>繰延内部利益 16,000円</strong> を資産の部の <strong>商品 216,000円</strong> から直接控除して <strong>商品 200,000円</strong>（資産合計・負債純資産合計ともに <strong>2,300,000円</strong>）として表示します。また合併P/L上の売上原価は 844,000 − 10,000 ＋ 16,000 ＝ <strong>850,000円</strong> となります。</p>
+    </section>
+
+    <h2>5. 製造業を営む会社の決算（商業簿記の視点）</h2>
+    <p>
+      これまで学んだ商業簿記は「できあがった商品を仕入れて売る」商売でした。一方、<strong>製造業</strong>（ハルト珈琲の自家焙煎工場など）は、<strong>材料を買って加工し、製品にして売る</strong>ため、棚卸資産が<strong>3段階</strong>に分かれます。
+    </p>
+    <ul>
+      <li><strong>材料</strong> <span class="badge badge-asset">[資]</span>：まだ加工を始めていない生豆などの原料</li>
+      <li><strong>仕掛品</strong> <span class="badge badge-asset">[資]</span>：工場でいま製造途中のつくりかけ</li>
+      <li><strong>製品</strong> <span class="badge badge-asset">[資]</span>：完成して倉庫にある販売待ちの商品</li>
+    </ul>
+    <p>
+      商業簿記の決算問題（第3問など）に製造業が出るときは、<strong>製造原価報告書（C/R）</strong>で「当期製品製造原価」を計算し、それを<strong>損益計算書（P/L）</strong>の売上原価の計算にバトンタッチします（工業簿記の詳しい仕訳は Part 4・第17章以降で学びます）。
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題5：製造業の決算整理と C/R → P/L のつながり</div>
+      <div class="example-card-body">
+        <p>ハルト珈琲の自家焙煎事業（当期実績）のデータから、製造原価報告書（C/R）と損益計算書（P/L・売上総利益まで）を作成しよう。</p>
+        <ul style="font-size:9pt;">
+          <li>材料費：600,000円（期首材料 50,000円＋当期仕入 630,000円−期末材料 80,000円）</li>
+          <li>労務費：400,000円 ／ 製造経費：200,000円</li>
+          <li>仕掛品：期首 100,000円 ／ 期末 150,000円</li>
+          <li>製品：期首 80,000円 ／ 期末 130,000円 ／ 売上高：1,800,000円</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fs-card fs-cr">
+      <div class="fs-header">
+        <div class="fs-title">製 造 原 価 報 告 書（C/R）</div>
+        <div class="fs-subtitle"><span>自 20X4年4月1日 至 20X5年3月31日</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ⅰ 材料費</td><td class="yen"></td><td class="yen">600,000</td></tr>
+          <tr><td>Ⅱ 労務費</td><td class="yen"></td><td class="yen">400,000</td></tr>
+          <tr><td>Ⅲ 経費</td><td class="yen"></td><td class="yen">200,000</td></tr>
+          <tr class="fs-profit-row"><td>当期総製造費用</td><td class="yen"></td><td class="yen">1,200,000</td></tr>
+          <tr><td>期首仕掛品棚卸高</td><td class="yen"></td><td class="yen">100,000</td></tr>
+          <tr><td class="fs-indent-1">合計</td><td class="yen"></td><td class="yen">1,300,000</td></tr>
+          <tr><td>期末仕掛品棚卸高</td><td class="yen"></td><td class="yen contra-amount">△150,000</td></tr>
+          <tr class="fs-total-row"><td>当期製品製造原価（→ P/Lへ）</td><td class="yen"></td><td class="yen">1,150,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fs-card fs-pl">
+      <div class="fs-header">
+        <div class="fs-title">損 益 計 算 書（抜粋：売上総利益まで）</div>
+        <div class="fs-subtitle"><span>自 20X4年4月1日 至 20X5年3月31日</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ⅰ 売上高</td><td class="yen"></td><td class="yen">1,800,000</td></tr>
+          <tr><td>Ⅱ 売上原価</td><td class="yen"></td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">1. 期首製品棚卸高</td><td class="yen">80,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">2. 当期製品製造原価（← C/Rから）</td><td class="yen">1,150,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-2">合計</td><td class="yen">1,230,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">3. 期末製品棚卸高</td><td class="yen contra-amount">△130,000</td><td class="yen">1,100,000</td></tr>
+          <tr class="fs-profit-row"><td>売上総利益</td><td class="yen"></td><td class="yen">700,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      商業簿記で製造業が出るとき、「期首仕掛品」や「期末材料」などの勘定は、<strong>決算整理仕訳の相手勘定として 「製造」 [費]（または 「仕掛品」 [資]）</strong>を使う問題があります。C/Rの「当期総製造費用＋期首仕掛品−期末仕掛品＝当期製品製造原価」というボックスの足し引きを暗記しておけば、仕訳も穴埋め問題も迷わず解けます！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第13章 1ページまとめカード</div>
+      <ul>
+        <li><strong>照合勘定：</strong> 本店の <strong>支店</strong> <span class="badge badge-asset">[資]</span> と支店の <strong>本店</strong> <span class="badge badge-equity">[純]</span> は鏡写し。支店間取引は原則「本店集中計算制度（本店勘定経由）」。</li>
+        <li><strong>未達事項：</strong> 通知やモノを<strong>受け取っていない側</strong>が仕訳を追加する。未達商品は支店の期末商品に必ず加算！</li>
+        <li><strong>繰延内部利益：</strong> 支店の期末商品（本店仕入分のみ）から内部利益を控除する。付加率20%（原価基準）なら <strong>× 20 / 120</strong>、売価の20%なら <strong>× 20%</strong>。</li>
+        <li><strong>製造業C/R→P/L：</strong> 材料費＋労務費＋経費＝当期総製造費用 → ＋期首仕掛品−期末仕掛品＝<strong>当期製品製造原価</strong> → ＋期首製品−期末製品＝<strong>売上原価</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第13章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：本店集中計算制度による支店間取引</div>
+        <p>福岡支店が札幌支店の買掛金 250,000円 を現金で代わりに支払った。本店集中計算制度を採用している場合、<strong>福岡支店・札幌支店・本店</strong>それぞれの仕訳を答えなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：未達事項の整理と照合勘定の修正</div>
+        <p>決算にあたり、本店の「支店」勘定の残高は 680,000円（借方）、支店の「本店」勘定の残高は 540,000円（貸方）であった。未達事項を調べたところ次の2点が判明した。必要な仕訳を行い、整理後の照合勘定残高を求めなさい。</p>
+        <p>(1) 本店が支店の売掛金 90,000円 を回収したが、支店へ未通知であった。<br>
+           (2) 本店が支店へ商品 230,000円 を発送したが、支店へ未達であった。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：繰延内部利益の計算と仕訳</div>
+        <p>本店は支店へ商品を発送する際、原価に対して <strong>25%</strong> の利益を付加している。支店の期首商品（すべて本店仕入分）は 75,000円、支店の期末商品手元有高（すべて本店仕入分）は 100,000円、さらに期末において本店から発送済みの未達商品 25,000円 がある。合併財務諸表作成時の繰延内部利益に関する仕訳（戻入・控除）を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題4：製造原価報告書と売上原価の接続</div>
+        <p>次の資料から、当期総製造費用、当期製品製造原価、および売上原価を求めなさい。<br>
+        材料消費額：480,000円 ／ 労務費：320,000円 ／ 経費：150,000円<br>
+        期首仕掛品：90,000円 ／ 期末仕掛品：110,000円 ／ 期首製品：140,000円 ／ 期末製品：120,000円</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第13章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：本店集中計算制度による支店間取引</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">福岡支店の仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>本店 <span class="badge badge-equity">[純]</span></td><td class="yen">250,000</td><td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">札幌支店の仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">250,000</td><td>本店 <span class="badge badge-equity">[純]</span></td><td class="yen">250,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">本店の仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>札幌支店 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td><td>福岡支店 <span class="badge badge-asset">[資]</span></td><td class="yen">250,000</td></tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> 福岡支店は本店のために現金を払い、札幌支店は本店に買掛金を立て替えてもらったと考えます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：未達事項の整理と照合勘定の修正</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>整理後の照合勘定残高：680,000円</strong>（本店・支店ともに一致）</p>
+          <div class="journal-entry">
+            <div class="je-header">支店側の未達整理仕訳（(1)・(2)ともに支店への連絡が未達）</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>本店 <span class="badge badge-equity">[純]</span></td><td class="yen">90,000</td><td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td></tr>
+                <tr><td>本店より仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">230,000</td><td>本店 <span class="badge badge-equity">[純]</span></td><td class="yen">230,000</td></tr>
+                <tr class="je-total"><td>借方合計</td><td class="yen">320,000</td><td>貸方合計</td><td class="yen">320,000</td></tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>検算：</strong> 本店はすでに(1)貸方90,000・(2)借方230,000を記帳済みで「支店」＝ <strong>680,000円</strong>。支店は整理前 540,000 − 90,000 ＋ 230,000 ＝ <strong>680,000円</strong> となり、ぴったり一致します。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：繰延内部利益の計算と仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>原価に25%加算なので、振替価格は 125%（利益割合 ＝ <strong>25 ÷ 125 ＝ 20%</strong>）。<br>
+          ・期首繰延内部利益 ＝ 75,000円 × 25 ÷ 125 ＝ <strong>15,000円</strong><br>
+          ・期末商品（未達商品25,000円を加算！）＝ 100,000円 ＋ 25,000円 ＝ 125,000円<br>
+          ・期末繰延内部利益 ＝ 125,000円 × 25 ÷ 125 ＝ <strong>25,000円</strong></p>
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr><td>繰延内部利益 <span class="badge badge-asset">[資]</span></td><td class="yen">15,000</td><td>繰延内部利益戻入 <span class="badge badge-revenue">[収]</span></td><td class="yen">15,000</td></tr>
+                <tr><td>繰延内部利益控除 <span class="badge badge-expense">[費]</span></td><td class="yen">25,000</td><td>繰延内部利益 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td></tr>
+                <tr class="je-total"><td>借方合計</td><td class="yen">40,000</td><td>貸方合計</td><td class="yen">40,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答4：製造原価報告書と売上原価の接続</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>当期総製造費用</strong> ＝ 480,000 ＋ 320,000 ＋ 150,000 ＝ <strong>950,000円</strong></li>
+            <li><strong>当期製品製造原価</strong> ＝ 950,000 ＋ 90,000（期首仕掛品） − 110,000（期末仕掛品） ＝ <strong>930,000円</strong></li>
+            <li><strong>売上原価</strong> ＝ 140,000（期首製品） ＋ 930,000（当期製品製造原価） − 120,000（期末製品） ＝ <strong>950,000円</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

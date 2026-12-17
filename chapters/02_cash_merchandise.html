@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章 現金・預金と商品売買（三分法・商品有高帳） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="01_boki_basics.html">← 第1章：簿記の基本</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="02_cash_merchandise">この章を学習完了にする</button>
+      <a href="03_receivables_payables.html">第3章：債権・債務・手形 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+        <span class="bridge-badge">3級→2級：銀行勘定調整・原価対立法の土台</span>
+        <span class="study-time">目安学習時間：60分</span>
+        <span class="cbt-tag">第1問・第2問 基礎</span>
+      </div>
+      <h1>第2章：現金・預金と商品売買（三分法・商品有高帳）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>通貨代用証券を含めた簿記上の「現金」の範囲と、現金過不足の期中処理をマスターする</li>
+          <li>普通預金・定期預金・当座預金（小切手の受渡・当座借越）と、小口現金（インプレスト・システム）を区別する</li>
+          <li>三分法（仕入・売上・繰越商品）における諸掛・返品・値引きの仕訳を迷わず書けるようになる</li>
+          <li>主要簿と補助簿の役割を理解し、商品有高帳（先入先出法・移動平均法）を作成して売上原価を計算する</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：商店街セレクトショップのレジと在庫管理</div>
+      <p>
+        文化祭の経験から簿記にハマったユウキは、商店街のセレクトショップで会計アシスタントのバイトを始めました。
+        初日にレジを開けると、お札だけでなくお客さんが払った「小切手」や「郵便為替証書」も入っています。
+        さらに店長から「文房具用の小口現金が合わない！」「同じスニーカーでも仕入れた日によって原価が違うから、売れたときの原価を商品有高帳で計算して！」と頼まれました。
+        この章では、会社のお金（現金・預金）と商品の売買・在庫単価のルールを一気に攻略します。
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 簿記上の「現金」と現金過不足</h2>
+    <p>
+      日常で現金といえば硬貨とお札（通貨）だけですが、簿記の<strong>現金 <span class="badge badge-asset">[資]</span></strong> には、<strong>銀行に持っていけばすぐお金に換わる「通貨代用証券」も含まれます</strong>。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表2-1：簿記上の「現金」になるもの vs ならないもの</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50%;">現金 <span class="badge badge-asset">[資]</span> になるもの（通貨代用証券）</th>
+            <th style="width:50%;">現金にならないもの（別の勘定科目）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              ・硬貨、紙幣（通貨）<br>
+              ・<strong>他人振出小切手</strong>（他社や客が振り出した小切手）<br>
+              ・送金小切手、郵便為替証書<br>
+              ・期限の到来した公社債の利札、配当金領収証
+            </td>
+            <td>
+              ・<strong>自己振出小切手</strong> → 当座預金 <span class="badge badge-asset">[資]</span> の増加<br>
+              ・郵便切手 → 通信費 <span class="badge badge-expense">[費]</span>（期末未使用は貯蔵品 <span class="badge badge-asset">[資]</span>）<br>
+              ・収入印紙 → 租税公課 <span class="badge badge-expense">[費]</span>（期末未使用は貯蔵品 <span class="badge badge-asset">[資]</span>）<br>
+              ・先付小切手（日付が先）→ 受取手形 <span class="badge badge-asset">[資]</span> 等
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>現金過不足（帳簿残高と実際有高のズレ）</h3>
+    <p>
+      「帳簿上の現金は50,000円なのに、レジを数えたら実際は47,000円しかなかった！」というときは、帳簿の方を<strong>実際の金額に合わせる</strong>のが鉄則です。原因がわかるまで一時的に<strong>現金過不足 <span class="badge badge-asset">[資]</span></strong>（仮勘定）を使います。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2-1：現金過不足の発見と原因判明</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000</td>
+          </tr>
+          <tr>
+            <td>② 旅費交通費 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000</td>
+            <td>現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①帳簿50,000→実際47,000へ現金を3,000円減らす。②後日、旅費2,000円の記帳漏れが判明したため、現金過不足を2,000円取り消して旅費交通費へ振り替える（残り1,000円が決算まで不明なら雑損へ＝第5章）。
+      </div>
+    </div>
+
+    <h2>2. 預金（普通預金・定期預金・当座預金）と当座借越</h2>
+    <p>
+      銀行預金は種類ごとに勘定科目を分けます（<code>普通預金 [資]</code>・<code>定期預金 [資]</code>・<code>当座預金 [資]</code>）。
+      特に<strong>当座預金</strong>は、会社が現金を持ち歩かずに<strong>「小切手」</strong>を振り出して支払いをするための特別な口座です。
+    </p>
+    <ul>
+      <li><strong>小切手を振り出して支払ったとき：</strong> 銀行の当座預金から引き落とされるので、<strong>貸方：当座預金 <span class="badge badge-asset">[資]</span></strong>。</li>
+      <li><strong>他人振出小切手を受け取ったとき：</strong> 現金と同じ扱いなので <strong>借方：現金 <span class="badge badge-asset">[資]</span></strong>（※直ちに当座預金に預け入れたと問題文にあれば <strong>借方：当座預金</strong>）。</li>
+      <li><strong>自分が以前振り出した小切手（自己振出小切手）が戻ってきたとき：</strong> 当座預金から引き落とされずに済んだので、<strong>借方：当座預金 <span class="badge badge-asset">[資]</span></strong>！</li>
+      <li><strong>当座借越（とうざかりこし）：</strong> 銀行と「当座借越契約」を結んでおけば、当座預金残高を超えて小切手を振り出しても（一時的にマイナスになっても）銀行が立て替えてくれます。期中はすべて<strong>当座預金</strong>で処理し、決算時にマイナス分だけを<strong>当座借越 <span class="badge badge-liability">[負]</span></strong> へ振り替えます（2級第7章で二勘定制と銀行勘定調整表も学びます）。</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2-2：当座預金残高を超える小切手振出（当座借越契約あり・限度額200,000円）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">150,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 当座預金残高が100,000円しかなくても、契約限度額内なら期中は普通に「当座預金」を減額してOK（残高は貸方50,000円＝借越状態）。</div>
+    </div>
+
+    <h2>3. 小口現金（インプレスト・システム）</h2>
+    <p>
+      切手代や電車代など少額の支払いのたびに金庫や当座預金を使うのは大変です。そこで、係の人（用度係）に決まった金額（例：30,000円）をあらかじめ渡しておき、使った分だけ定期的に補充する仕組みを<strong>小口現金制度（定額資金前渡法／インプレスト・システム）</strong>といいます。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2-3：小口現金の前渡し・支払報告・補給</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 小口現金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+          </tr>
+          <tr>
+            <td>② 旅費交通費 <span class="badge badge-expense">[費]</span></td><td class="yen">4,500</td>
+            <td>小口現金 <span class="badge badge-asset">[資]</span></td><td class="yen">12,500</td>
+          </tr>
+          <tr>
+            <td>　 通信費 <span class="badge badge-expense">[費]</span></td><td class="yen">3,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>　 消耗品費 <span class="badge badge-expense">[費]</span></td><td class="yen">5,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>③ 小口現金 <span class="badge badge-asset">[資]</span></td><td class="yen">12,500</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">12,500</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>注意：</strong> 用度係が「支払った日」には会社全体の仕訳はしません。用度係から<strong>「報告を受けた日（②）」</strong>に小口現金を減らし、<strong>「補給した日（③）」</strong>に小口現金を増やします。なお②と③を同時に行ったときは、小口現金を相殺して貸方を「当座預金 12,500」と1本化することもできます。
+      </div>
+    </div>
+
+    <h2>4. 商品売買の記帳：三分法（さんぶんぽう）</h2>
+    <p>
+      商品の売買は、<strong>仕入 <span class="badge badge-expense">[費]</span></strong>、<strong>売上 <span class="badge badge-revenue">[収]</span></strong>、<strong>繰越商品 <span class="badge badge-asset">[資]</span></strong> の3つの科目で記録する<strong>三分法</strong>を使います（2級では第8章で「売上原価対立法」も学びます）。
+    </p>
+    <ul>
+      <li><strong>仕入諸掛（しいれしょかかり）：</strong> 商品を仕入れるときにかかった運賃・保険料のうち<strong>当社負担分</strong>は、<strong>仕入 <span class="badge badge-expense">[費]</span> の金額に含めます（取得原価算入）</strong>。</li>
+      <li><strong>売上諸掛（うりあげしょかかり）：</strong> 商品を発送するときの運賃のうち<strong>当社負担分</strong>は、<strong>発送費 <span class="badge badge-expense">[費]</span></strong> で処理します。</li>
+      <li><strong>相手負担の送料を当社が立て替えたとき：</strong> 仕入先や得意先が負担すべき送料を現金で立て替えたら、<strong>立替金 <span class="badge badge-asset">[資]</span></strong>（または買掛金から控除・売掛金に加算）で処理します。</li>
+      <li><strong>返品・値引き：</strong> 品違いの返品や値引きがあったら、仕入れたとき・売ったときの<strong>まったく逆の仕訳</strong>をします。</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2-4：仕入諸掛と売上諸掛（当社負担 vs 相手負担）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">103,000</td>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">100,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000</td>
+          </tr>
+          <tr>
+            <td>② 売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">150,000</td>
+          </tr>
+          <tr>
+            <td>　 発送費 <span class="badge badge-expense">[費]</span></td><td class="yen">4,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000</td>
+          </tr>
+          <tr>
+            <td>③ 売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">152,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">150,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①商品100,000円を掛けで仕入れ、当社負担の引取運賃3,000円を現金払い→仕入は103,000円！ ②商品150,000円を掛けで売り上げ、当社負担の発送費4,000円を現金払い。 ③得意先負担の運賃2,000円を立て替えて現金払いし、売掛金に含める指示がある場合（別建てなら「立替金 2,000」）。
+      </div>
+    </div>
+
+    <h2>5. 主要簿・補助簿と「商品有高帳」</h2>
+    <p>
+      すべての会社に必須の帳簿を<strong>主要簿（仕訳帳・総勘定元帳）</strong>、詳しい明細を管理するためのノートを<strong>補助簿</strong>といいます。試験の第2問・第3問で「どの取引でどの補助簿に記入するか」が問われることがあります。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表2-2：主な補助簿一覧</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">補助簿名</th>
+            <th style="width:34%;">管理する内容</th>
+            <th style="width:42%;">記入するきっかけ（例）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>現金出納帳</strong></td><td>現金の増減明細</td><td>現金で商品を売った、経費を現金払いした</td></tr>
+          <tr><td><strong>当座預金出納帳</strong></td><td>当座預金の入出金明細</td><td>小切手を振り出した、売掛金を当座に振込まれた</td></tr>
+          <tr><td><strong>小口現金出納帳</strong></td><td>用度係が管理する小口現金</td><td>切手・電車代を支払った、補給を受けた</td></tr>
+          <tr><td><strong>仕入帳 ／ 売上帳</strong></td><td>仕入先・得意先別の取引詳細</td><td>商品を仕入れた・売り上げた・返品した</td></tr>
+          <tr><td><strong>商品有高帳</strong></td><td>商品ごとの数量・単価・在庫金額</td><td>商品を仕入れた・売り上げた（払出原価の計算）</td></tr>
+          <tr><td><strong>買掛金元帳 ／ 売掛金元帳</strong></td><td>取引先ごとのツケ残高</td><td>掛けで仕入れた・売り上げた・回収/支払した</td></tr>
+          <tr><td><strong>受取手形記入帳 ／ 支払手形記入帳</strong></td><td>手形の番号・支払期日・金額</td><td>約束手形を受け取った・振り出した・決済した</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>商品有高帳の2大計算方法：先入先出法 vs 移動平均法</h3>
+    <p>
+      同じスニーカーでも、4月に1,000円で買った分と、5月に1,150円で買った分が倉庫に混ざっているとき、1足売れたら「いくらの原価が払い出されたか」を決めるルールが2つあります。
+    </p>
+    <ul>
+      <li><strong>先入先出法（さきいれさきだしほう）：</strong> 古く仕入れたものから順番に出ていくと仮定する方法。単価が混ざらず、残高欄に単価別に2段・3段と並べて書きます。</li>
+      <li><strong>移動平均法（いどうへいきんほう）：</strong> 単価が違う商品を仕入れるたびに、<strong>「（いまの在庫金額＋新しい仕入金額）÷（いまの在庫数量＋新しい仕入数量）」</strong>で平均単価を計算し直す方法。</li>
+    </ul>
+
+    <div class="ledger-table ledger-stock">
+      <div class="ledger-caption">図2-1A：商品有高帳（先入先出法）— 同じ取引例で比較！</div>
+      <table>
+        <colgroup>
+          <col class="col-st-date"><col class="col-st-desc">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">日付</th><th rowspan="2">摘要</th>
+            <th colspan="3">受入</th><th colspan="3">払出</th><th colspan="3">残高</th>
+          </tr>
+          <tr>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">5/1</td><td>前期繰越</td>
+            <td class="num">20</td><td class="yen">1,000</td><td class="yen">20,000</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">20</td><td class="yen">1,000</td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/10</td><td>仕入</td>
+            <td class="num">30</td><td class="yen">1,150</td><td class="yen">34,500</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">20<br>30</td><td class="yen">1,000<br>1,150</td><td class="yen">20,000<br>34,500</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/20</td><td>売上（35個）</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">20<br>15</td><td class="yen">1,000<br>1,150</td><td class="yen">20,000<br>17,250</td>
+            <td class="num">15</td><td class="yen">1,150</td><td class="yen">17,250</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/31</td><td>次月繰越</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">15</td><td class="yen">1,150</td><td class="yen">17,250</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+          </tr>
+          <tr class="ledger-total">
+            <td></td><td>合計</td>
+            <td class="num">50</td><td class="yen"></td><td class="yen">54,500</td>
+            <td class="num">50</td><td class="yen"></td><td class="yen">54,500</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ledger-table ledger-stock">
+      <div class="ledger-caption">図2-1B：商品有高帳（移動平均法）— 5/10の平均単価：(20,000+34,500)÷(20+30)＝1,090円</div>
+      <table>
+        <colgroup>
+          <col class="col-st-date"><col class="col-st-desc">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+          <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">日付</th><th rowspan="2">摘要</th>
+            <th colspan="3">受入</th><th colspan="3">払出</th><th colspan="3">残高</th>
+          </tr>
+          <tr>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+            <th>数量</th><th>単価</th><th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">5/1</td><td>前期繰越</td>
+            <td class="num">20</td><td class="yen">1,000</td><td class="yen">20,000</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">20</td><td class="yen">1,000</td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/10</td><td>仕入</td>
+            <td class="num">30</td><td class="yen">1,150</td><td class="yen">34,500</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">50</td><td class="yen">1,090</td><td class="yen">54,500</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/20</td><td>売上（35個）</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">35</td><td class="yen">1,090</td><td class="yen">38,150</td>
+            <td class="num">15</td><td class="yen">1,090</td><td class="yen">16,350</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">5/31</td><td>次月繰越</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+            <td class="num">15</td><td class="yen">1,090</td><td class="yen">16,350</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+          </tr>
+          <tr class="ledger-total">
+            <td></td><td>合計</td>
+            <td class="num">50</td><td class="yen"></td><td class="yen">54,500</td>
+            <td class="num">50</td><td class="yen"></td><td class="yen">54,500</td>
+            <td class="num"></td><td class="yen"></td><td class="yen"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>商品有高帳には「売価」を絶対に書かない！</strong> 5/20に売価1,800円で売ったとしても、商品有高帳の払出欄に書くのは「原価（仕入単価）」だけです！</li>
+        <li><strong>返品があったときの記入欄：</strong> 仕入戻しは<strong>「払出欄」</strong>（在庫が減るから）、売上戻りは<strong>「受入欄」</strong>（在庫が戻るから、売上時の払出単価で！）に記入します。</li>
+        <li><strong>合計行の「次月繰越」：</strong> 商品有高帳では、月末の残高を「払出欄の次月繰越行」に移して左右の受入計＝払出計を一致させます。売上原価は「払出欄の合計 − 次月繰越」で求まります（例：54,500 − 17,250 ＝ 37,250円）。</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第2章 1ページまとめカード</div>
+      <ul>
+        <li><strong>現金の範囲：</strong> 通貨＋通貨代用証券（他人振出小切手・郵便為替証書など）。切手・印紙は「通信費・租税公課」、自己振出小切手は「当座預金」。</li>
+        <li><strong>現金過不足：</strong> 帳簿を<strong>実際有高</strong>に合わせる。ズレた理由は判明するまで <code>現金過不足 [資]</code>。</li>
+        <li><strong>小口現金：</strong> 支出日ではなく<strong>「報告日」に費用計上＆小口現金減少</strong>、<strong>「補給日」に小口現金増加</strong>。</li>
+        <li><strong>三分法の諸掛：</strong> 当社負担の仕入諸掛 → <strong>仕入</strong>に含める ／ 当社負担の売上諸掛 → <strong>発送費</strong>。</li>
+        <li><strong>商品有高帳：</strong> すべて<strong>原価（仕入単価）</strong>で記入。先入先出法は古い順、移動平均法は仕入のたびに平均単価を計算。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第2章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：現金・預金・小切手の仕訳</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>得意先から売掛金80,000円の回収として、得意先振出の小切手50,000円と郵便為替証書30,000円を受け取った。</li>
+          <li>買掛金60,000円の支払いのため、小切手を振り出した（当座預金残高は45,000円であるが、当座借越限度額100,000円の契約がある）。</li>
+          <li>以前当社が振り出した小切手25,000円を、売掛金の回収として得意先から受け取った。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：小口現金と現金過不足</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>用度係から、旅費交通費4,200円、通信費（切手購入）1,800円を支払った旨の報告を受け、直ちに同額の小切手を振り出して補給した。</li>
+          <li>決算前のある日、現金の帳簿残高が32,000円、実際有高が35,500円であったため、実際有高に修正した。</li>
+          <li>後日、上記(2)の過剰額3,500円のうち2,500円は売掛金の回収の記帳漏れであることが判明した。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：三分法（諸掛・返品）</div>
+        <p>次の取引を仕訳しなさい。</p>
+        <ol>
+          <li>商品200,000円を仕入れ、代金は掛けとした。なお、当社負担の引取運賃5,000円を現金で支払った。</li>
+          <li>上記(1)の商品の一部に品違いがあったため、20,000円分を仕入先に返品した。</li>
+          <li>商品300,000円を掛けで売り上げ、得意先負担の発送費3,500円を現金で立て替え、売掛金に含めて処理した。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題4：商品有高帳の作成（移動平均法）と売上総利益</div>
+        <p>次の商品取引について<strong>移動平均法</strong>による商品有高帳を作成し、(1) 当月の売上原価、(2) 月末商品棚卸高（次月繰越）、(3) 当月の売上総利益 を求めなさい。</p>
+        <ul>
+          <li>6/1 前期繰越：100個 ＠400円（金額40,000円）</li>
+          <li>6/8 仕入：100個 ＠460円</li>
+          <li>6/15 売上：120個（売価 ＠700円）</li>
+          <li>6/22 仕入：70個 ＠520円</li>
+          <li>6/28 売上：90個（売価 ＠750円）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第2章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：現金・預金・小切手の仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">60,000</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">60,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)得意先振出小切手・郵便為替証書はいずれも通貨代用証券＝現金。(2)期中は全額「当座預金」で処理。(3)自己振出小切手を受け取ったときは「当座預金」の増加。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：小口現金と現金過不足</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 旅費交通費 <span class="badge badge-expense">[費]</span></td><td class="yen">4,200</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">6,000</td>
+                </tr>
+                <tr>
+                  <td>　　通信費 <span class="badge badge-expense">[費]</span></td><td class="yen">1,800</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(2) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,500</td>
+                  <td>現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">3,500</td>
+                </tr>
+                <tr>
+                  <td>(3) 現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">2,500</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,500</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)報告と同時に同額補給された場合、小口現金の減少と増加が相殺され貸方は「当座預金」になります（小口現金をいったん経由しても可）。(2)実際35,500＞帳簿32,000なので帳簿を3,500円増やします。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：三分法（諸掛・返品）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">205,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">5,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">20,000</td>
+                  <td>仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">303,500</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">300,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,500</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)当社負担の仕入諸掛は「仕入」に含めます。(3)相手負担の運賃を売掛金に含める指示なので、借方の売掛金は303,500円（売上自体は300,000円のまま）になります。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答4：商品有高帳の作成（移動平均法）と売上総利益</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="ledger-table ledger-stock">
+            <div class="ledger-caption">商品有高帳（移動平均法）</div>
+            <table>
+              <colgroup>
+                <col class="col-st-date"><col class="col-st-desc">
+                <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+                <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+                <col class="col-st-qty"><col class="col-st-unit"><col class="col-st-amt">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th rowspan="2">日付</th><th rowspan="2">摘要</th>
+                  <th colspan="3">受入</th><th colspan="3">払出</th><th colspan="3">残高</th>
+                </tr>
+                <tr>
+                  <th>数量</th><th>単価</th><th>金額</th>
+                  <th>数量</th><th>単価</th><th>金額</th>
+                  <th>数量</th><th>単価</th><th>金額</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align:center;">6/1</td><td>前期繰越</td>
+                  <td class="num">100</td><td class="yen">400</td><td class="yen">40,000</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">100</td><td class="yen">400</td><td class="yen">40,000</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center;">6/8</td><td>仕入</td>
+                  <td class="num">100</td><td class="yen">460</td><td class="yen">46,000</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">200</td><td class="yen">430</td><td class="yen">86,000</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center;">6/15</td><td>売上</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">120</td><td class="yen">430</td><td class="yen">51,600</td>
+                  <td class="num">80</td><td class="yen">430</td><td class="yen">34,400</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center;">6/22</td><td>仕入</td>
+                  <td class="num">70</td><td class="yen">520</td><td class="yen">36,400</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">150</td><td class="yen">472</td><td class="yen">70,800</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center;">6/28</td><td>売上</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">90</td><td class="yen">472</td><td class="yen">42,480</td>
+                  <td class="num">60</td><td class="yen">472</td><td class="yen">28,320</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center;">6/30</td><td>次月繰越</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                  <td class="num">60</td><td class="yen">472</td><td class="yen">28,320</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                </tr>
+                <tr class="ledger-total">
+                  <td></td><td>合計</td>
+                  <td class="num">270</td><td class="yen"></td><td class="yen">122,400</td>
+                  <td class="num">270</td><td class="yen"></td><td class="yen">122,400</td>
+                  <td class="num"></td><td class="yen"></td><td class="yen"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>6/8 平均単価 ＝ (40,000＋46,000) ÷ 200個 ＝ ＠430円 ／ 6/22 平均単価 ＝ (34,400＋36,400) ÷ 150個 ＝ ＠472円</li>
+            <li><strong>(1) 売上原価：</strong> 51,600 ＋ 42,480 ＝ <strong>94,080円</strong>（または 122,400 − 28,320 ＝ 94,080円）</li>
+            <li><strong>(2) 月末商品棚卸高（次月繰越）：</strong> <strong>28,320円</strong>（60個 × 472円）</li>
+            <li><strong>(3) 売上総利益：</strong> 売上高（120×700 ＋ 90×750 ＝ 84,000＋67,500 ＝ 151,500円） − 売上原価 94,080円 ＝ <strong>57,420円</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav screen-only" style="margin-top: 18px;">
+      <a href="01_boki_basics.html">← 第1章：簿記の基本</a>
+      <a href="../index.html">目次ポータル</a>
+      <a href="03_receivables_payables.html">第3章：債権・債務・手形 →</a>
+    </nav>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第5章 試算表と決算整理（経過勘定・売上原価） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="04_fixed_assets_other.html">← 第4章：固定資産・資本・税金</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="05_trial_balance_adjustments">この章を学習完了にする</button>
+      <a href="06_worksheet_fs_3kyu.html">第6章：精算表と財務諸表 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+        <span class="bridge-badge">3級→2級：第3問 決算整理の心臓部</span>
+        <span class="study-time">目安学習時間：65分</span>
+        <span class="cbt-tag">第3問 最重要</span>
+      </div>
+      <h1>第5章：試算表と決算整理（経過勘定・売上原価）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>合計試算表・残高試算表・合計残高試算表の3種類の違いとチェック機能を理解する</li>
+          <li>決算整理6大論点（現金過不足・売上原価・貸倒引当金・減価償却・経過勘定4種・貯蔵品/法人税等）を完全に理解する</li>
+          <li>売上原価の算定（「し・く・り・く・り・し」）の仕組みをT勘定でイメージできるようにする</li>
+          <li>タイムテーブル図を使って経過勘定4種（前払費用・未払費用・前受収益・未収収益）と翌期首の再振替仕訳をマスターする</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：1年分の成績表を作る前の「大掃除（決算整理）」</div>
+      <p>
+        いよいよ3月31日、1年間の締めくくり「決算日」がやってきました！
+        ユウキはまず、毎日の転記にミスがないかを確かめる「試算表」を作りました。合計額がピッタリ合ってひと安心！
+        ところが店長から「ちょっと待って、まだ『今年売れ残った在庫の原価』も引いてないし、『10月に払った1年分の火災保険料』のうち半年分は来年度の費用だよ！」とストップがかかりました。
+        この章では、今年度だけの正しい利益を計算するための<strong>6大決算整理</strong>を完全攻略します！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 試算表の3種類（合計・残高・合計残高）</h2>
+    <p>
+      総勘定元帳への転記が正しく行われているかをチェックするために作る一覧表が<strong>試算表（T/B：Trial Balance）</strong>です。仕訳の「借方＝貸方」が守られていれば、試算表の借方合計と貸方合計も必ず一致します。
+    </p>
+    <ul>
+      <li><strong>合計試算表：</strong> 各T勘定の借方合計・貸方合計をそのまま集めた表。</li>
+      <li><strong>残高試算表：</strong> 各T勘定の「残高（多い方−少ない方）」だけを集めた表。決算問題で最もよく出題されます！</li>
+      <li><strong>合計残高試算表：</strong> 上記2つを左右に並べた完全版。</li>
+    </ul>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表5-1：合計残高試算表のイメージ（現金と売掛金の例）</div>
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2">借方</th>
+            <th rowspan="2" style="width:24%;">勘定科目</th>
+            <th colspan="2">貸方</th>
+          </tr>
+          <tr>
+            <th style="width:19%;">残高</th><th style="width:19%;">合計</th>
+            <th style="width:19%;">合計</th><th style="width:19%;">残高</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="yen">350,000</td><td class="yen">850,000</td>
+            <td style="text-align:center;">現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">500,000</td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td class="yen">200,000</td><td class="yen">600,000</td>
+            <td style="text-align:center;">売掛金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">400,000</td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td class="yen"></td><td class="yen">150,000</td>
+            <td style="text-align:center;">買掛金 <span class="badge badge-liability">[負]</span></td>
+            <td class="yen">320,000</td><td class="yen">170,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. 決算整理6大論点（前半：①〜④）</h2>
+
+    <h3>① 現金過不足の決算整理</h3>
+    <p>
+      期中に計上した「現金過不足 <span class="badge badge-asset">[資]</span>」が決算日になっても原因不明なまま残っているときは、仮勘定をゼロにするために<strong>雑損 <span class="badge badge-expense">[費]</span></strong>（現金不足）または<strong>雑益 <span class="badge badge-revenue">[収]</span></strong>（現金過剰）へ振り替えます。
+      ※決算日に初めて過不足が発見されたときは、現金過不足を経由せず直接「現金」と「雑損／雑益」を仕訳します。
+    </p>
+
+    <h3>② 売上原価の算定（「し・く・り・く・り・し」）</h3>
+    <p>
+      三分法では、期中に仕入れた商品の金額がすべて「仕入」勘定に入っています。しかし<strong>売れた分の原価（売上原価）</strong>だけを今年度の費用にするため、決算では次の計算を行います：
+    </p>
+    <p style="text-align:center; font-weight:700; color:var(--brand-primary);">
+      売上原価 ＝ 期首商品棚卸高 ＋ 当期商品仕入高 − 期末商品棚卸高
+    </p>
+    <p>
+      これを仕訳で行う合言葉が<strong>「し・く・り・く・り・し」</strong>（仕入／繰越商品・繰越商品／仕入）です！
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題5-1：売上原価の算定（期首商品 80,000円、当期仕入 500,000円、期末商品 110,000円）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">80,000</td>
+            <td>繰越商品 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+          </tr>
+          <tr>
+            <td>② 繰越商品 <span class="badge badge-asset">[資]</span></td><td class="yen">110,000</td>
+            <td>仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">110,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> ①期首商品を仕入へ足す（し・くり）。 ②期末の売れ残り110,000円を仕入から引いて繰越商品（資産）へ移す（くり・し）。これにより「仕入」T勘定の残高が 80,000＋500,000−110,000＝470,000円（売上原価）になります！</div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">仕入（＝売上原価） <span class="badge badge-expense">[費]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="t-date">期中</td><td>買掛金等</td><td class="yen">500,000</td>
+              <td class="t-date">3/31</td><td>繰越商品</td><td class="yen">110,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">3/31</td><td>繰越商品</td><td class="yen">80,000</td>
+              <td class="t-date">3/31</td><td class="t-carryover">損益（売上原価）</td><td class="yen t-carryover">470,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">580,000</td><td></td><td>合計</td><td class="yen">580,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">繰越商品（＝B/Sの商品） <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="t-date">4/1</td><td class="t-carryover">前期繰越</td><td class="yen t-carryover">80,000</td>
+              <td class="t-date">3/31</td><td>仕入</td><td class="yen">80,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">3/31</td><td>仕入</td><td class="yen">110,000</td>
+              <td class="t-date">3/31</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">110,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">190,000</td><td></td><td>合計</td><td class="yen">190,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>③ 貸倒引当金の設定（差額補充法）＆ ④ 減価償却</h3>
+    <p>
+      第3章・第4章で学んだ通り、決算整理では<strong>売掛金＋受取手形の期末残高に対する貸倒引当金（差額補充法）</strong>と、<strong>建物・備品・車両の減価償却（定額法・間接法）</strong>を行います。
+    </p>
+
+    <h2>3. 決算整理⑤：経過勘定4種（見越し・繰延べ）とタイムテーブル</h2>
+    <p>
+      家賃・保険料・利息などのように「契約期間が来期にまたがるもの」を、<strong>当期分と次期分にきっちり切り分ける処理</strong>が<strong>経過勘定</strong>です。
+      ポイントは必ず<strong>タイムテーブル（時間軸）</strong>を描いて「当期は何ヶ月、次期は何ヶ月か」を目で見ること！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="経過勘定タイムテーブル（前払費用・未払費用）">
+        <defs>
+          <marker id="c5-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">経過勘定タイムテーブル：12/1に1年分の保険料 60,000円 を支払った（決算日 3/31）</text>
+
+        <!-- Axis -->
+        <line x1="40" y1="88" x2="680" y2="88" stroke="#1E293B" stroke-width="2" marker-end="url(#c5-arrow)"/>
+
+        <!-- Current period block: 12/1 - 3/31 (4 months) -->
+        <rect x="120" y="62" width="160" height="26" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="200" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">当期分（4か月：20,000円）</text>
+
+        <!-- Next period block: 4/1 - 11/30 (8 months) -->
+        <rect x="280" y="62" width="320" height="26" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+        <text x="440" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">次期分（8か月：40,000円 ＝ 払いすぎ → 前払費用 [資]）</text>
+
+        <circle cx="120" cy="88" r="4" fill="#1E293B"/>
+        <text x="120" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">12/1</text>
+        <text x="120" y="123" text-anchor="middle" font-size="9" fill="#475569">1年分60,000円支払</text>
+
+        <circle cx="280" cy="88" r="5" fill="#DC2626"/>
+        <text x="280" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">3/31 決算日</text>
+        <text x="280" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="#DC2626">（借）前払費用 40,000／（貸）保険料 40,000</text>
+
+        <circle cx="600" cy="88" r="4" fill="#1E293B"/>
+        <text x="600" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">11/30</text>
+        <text x="600" y="123" text-anchor="middle" font-size="9" fill="#475569">満了</text>
+
+        <text x="360" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">翌期首（4/1）の再振替仕訳：（借）保険料 [費] 40,000 ／（貸）前払費用 [資] 40,000</text>
+        <text x="360" y="172" text-anchor="middle" font-size="9" fill="#475569">※次期にずらした8か月分を、翌期首に再び「保険料」に戻してあげることで次期の費用になります！</text>
+      </svg>
+      <div class="svg-diagram-caption">図5-1：前払費用のタイムテーブルと翌期首の再振替仕訳</div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表5-2：経過勘定4パターン完全比較（決算仕訳 ＆ 翌期首の再振替仕訳）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">分類と勘定科目</th>
+            <th style="width:28%;">どんな状況？</th>
+            <th style="width:27%;">3/31 決算整理仕訳</th>
+            <th style="width:27%;">翌期首 4/1 再振替仕訳</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>費用の繰延べ</strong><br>前払費用 <span class="badge badge-asset">[資]</span></td>
+            <td>次期分まで<strong>先に払いすぎている</strong>（当期の費用から引く）</td>
+            <td>（借）前払費用<br>（貸）支払家賃・保険料等</td>
+            <td>（借）支払家賃・保険料等<br>（貸）前払費用</td>
+          </tr>
+          <tr>
+            <td><strong>収益の繰延べ</strong><br>前受収益 <span class="badge badge-liability">[負]</span></td>
+            <td>次期分まで<strong>先にもらいすぎている</strong>（当期の収益から引く）</td>
+            <td>（借）受取家賃・受取利息等<br>（貸）前受収益</td>
+            <td>（借）前受収益<br>（貸）受取家賃・受取利息等</td>
+          </tr>
+          <tr>
+            <td><strong>費用の見越し</strong><br>未払費用 <span class="badge badge-liability">[負]</span></td>
+            <td>当期分なのに<strong>まだ払っていない</strong>（当期の費用に足す）</td>
+            <td>（借）支払利息・給料等<br>（貸）未払費用</td>
+            <td>（借）未払費用<br>（貸）支払利息・給料等</td>
+          </tr>
+          <tr>
+            <td><strong>収益の見越し</strong><br>未収収益 <span class="badge badge-asset">[資]</span></td>
+            <td>当期分なのに<strong>まだもらっていない</strong>（当期の収益に足す）</td>
+            <td>（借）未収収益<br>（貸）受取利息・受取家賃等</td>
+            <td>（借）受取利息・受取家賃等<br>（貸）未収収益</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題5-1：見越し（未払費用）のタイムテーブル計算（3ステップ）</div>
+      <div class="example-card-body">
+        <p>20X4年11月1日に年利率3%で600,000円を借り入れ、利息は毎年10月31日に1年分を後払いする契約である（決算日 20X5年3月31日）。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 タイムテーブルで当期分の日数・月数を数える：</span> 11/1〜3/31は 11・12・1・2・3月の<strong>5か月</strong>。まだ一度も払っていないが、当期分は費用にする（＝見越し）。</li>
+          <li><span class="step-label">Step 2 金額の計算（年額×月割）：</span> 600,000 × 3% × 5 ÷ 12 ＝ <strong>7,500円</strong>。</li>
+          <li><span class="step-label">Step 3 決算仕訳＆翌期首再振替：</span> 3/31（借）支払利息 <span class="badge badge-expense">[費]</span> 7,500 ／（貸）未払費用 <span class="badge badge-liability">[負]</span> 7,500。（4/1に逆仕訳で再振替！）</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>4. 決算整理⑥：貯蔵品への振替・法人税等・消費税</h2>
+    <p>
+      切手や収入印紙を購入時に「通信費」「租税公課」として費用計上していても、<strong>決算日に使わずに残っている分は当期の費用ではないため、資産である「貯蔵品 <span class="badge badge-asset">[資]</span>」に振り替えます</strong>（翌期首には再振替仕訳で通信費等に戻します）。
+      また、第4章で学んだ<strong>消費税の確定（仮受消費税と仮払消費税の相殺→未払消費税）</strong>や、<strong>法人税等の確定（法人税、住民税及び事業税／未払法人税等）</strong>もこの決算整理で行います。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題5-2：未使用切手・印紙の貯蔵品振替と現金過不足の決算整理</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 貯蔵品 <span class="badge badge-asset">[資]</span></td><td class="yen">5,200</td>
+            <td>通信費 <span class="badge badge-expense">[費]</span></td><td class="yen">3,200</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>租税公課 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000</td>
+          </tr>
+          <tr>
+            <td>② 雑損 <span class="badge badge-expense">[費]</span></td><td class="yen">1,500</td>
+            <td>現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">1,500</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>解説：</strong> ①決算時に切手3,200円と収入印紙2,000円が未使用だった。②試算表に借方残高として残っていた現金過不足1,500円（現金不足）の原因が不明のまま決算を迎えた。</div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>「前払金」と「前払費用」、「未払金」と「未払費用」は別モノ！</strong>
+          商品代金の手付金は<strong>前払金</strong>、1年分先払いした家賃や保険料の次期分は<strong>前払費用</strong>です。また、単発の備品代の未払いは<strong>未払金</strong>、時間の経過とともに発生する家賃や利息の未払いは<strong>未払費用</strong>です。</li>
+        <li><strong>前払・前受の「すでに翌期首に再振替済み」パターン：</strong> 第3問の試算表に「前払保険料（または前払費用）」が載っていないのに「保険料 72,000円（毎年7月1日に向こう1年分を支払っている）」と書いてあるときは、期首からずーっと毎年同額（72,000円）が動いているため、3/31に残すべき次期分は4・5・6月の<strong>3か月分（72,000 × 3 ÷ 12 ＝ 18,000円）</strong>になります！</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第5章 1ページまとめカード</div>
+      <ul>
+        <li><strong>試算表3種：</strong> 合計試算表・残高試算表・合計残高試算表（借方合計＝貸方合計で転記ミスをチェック）。</li>
+        <li><strong>決算整理① 現金過不足：</strong> 原因不明の残高は <strong>雑損 <span class="badge badge-expense">[費]</span></strong> または <strong>雑益 <span class="badge badge-revenue">[収]</span></strong> へ振替。</li>
+        <li><strong>決算整理② 売上原価：</strong> 「し・く・り・く・り・し」で <strong>仕入＝期首＋当期−期末</strong> に調整。</li>
+        <li><strong>決算整理③④ 引当金・減価償却：</strong> 差額補充法と定額法月割計算。</li>
+        <li><strong>決算整理⑤ 経過勘定4種：</strong> 繰延べ（<strong>前払費用 <span class="badge badge-asset">[資]</span>・前受収益 <span class="badge badge-liability">[負]</span></strong>＝次期分を引く）、見越し（<strong>未払費用 <span class="badge badge-liability">[負]</span>・未収収益 <span class="badge badge-asset">[資]</span></strong>＝当期分を足す）。翌期首に全4種とも<strong>再振替仕訳（逆仕訳）</strong>をする！</li>
+        <li><strong>決算整理⑥ 貯蔵品・税金：</strong> 未使用切手/印紙は <strong>貯蔵品 <span class="badge badge-asset">[資]</span></strong>、消費税と法人税等は未払額を確定。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第5章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：売上原価の算定（「し・く・り・く・り・し」）</div>
+        <p>決算にあたり、決算整理前残高試算表に「繰越商品 140,000円」「仕入 920,000円」が計上されており、実地棚卸の結果、期末商品棚卸高は180,000円であった。必要な決算整理仕訳を示し、当期の売上原価を求めなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：経過勘定4種の決算整理仕訳と翌期首再振替仕訳</div>
+        <p>会計期間 4/1〜翌3/31 における次の(1)〜(4)について、①決算日（3/31）の決算整理仕訳、および ②翌期首（4/1）の再振替仕訳 をそれぞれ示しなさい。</p>
+        <ol>
+          <li>8月1日に向こう1年分の家賃240,000円を支払い、「支払家賃」として処理している。</li>
+          <li>10月1日に倉庫の一部を賃貸し、向こう1年分の家賃180,000円を受け取り、「受取家賃」として処理している。</li>
+          <li>12月1日に銀行から900,000円（年利率2%）を借り入れ、利息は毎年11月30日に1年分を後払いする契約である。</li>
+          <li>1月1日に取引先へ1,200,000円（年利率3%）を貸し付け、利息は毎年12月31日に1年分を受け取る契約である。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：現金過不足・貯蔵品・消費税の決算整理</div>
+        <p>決算日（3/31）における次の事項について、決算整理仕訳を示しなさい。</p>
+        <ol>
+          <li>決算整理前残高試算表の「現金過不足」の貸方残高2,400円について、最後まで原因が判明しなかった。</li>
+          <li>切手2,500円と収入印紙4,000円が未使用のまま残っていた（購入時はそれぞれ通信費・租税公課で処理済み）。</li>
+          <li>決算整理前残高試算表において、仮受消費税85,000円、仮払消費税62,000円が計上されている。納付すべき消費税額を確定させなさい。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第5章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：売上原価の算定</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">140,000</td>
+                  <td>繰越商品 <span class="badge badge-asset">[資]</span></td><td class="yen">140,000</td>
+                </tr>
+                <tr>
+                  <td>繰越商品 <span class="badge badge-asset">[資]</span></td><td class="yen">180,000</td>
+                  <td>仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">180,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>売上原価：</strong> 期首 140,000 ＋ 当期仕入 920,000 − 期末 180,000 ＝ <strong>880,000円</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：経過勘定4種の決算整理仕訳と翌期首再振替仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">① 3/31 決算整理仕訳</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 前払費用 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                  <td>支払家賃 <span class="badge badge-expense">[費]</span></td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 受取家賃 <span class="badge badge-revenue">[収]</span></td><td class="yen">90,000</td>
+                  <td>前受収益 <span class="badge badge-liability">[負]</span></td><td class="yen">90,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 支払利息 <span class="badge badge-expense">[費]</span></td><td class="yen">6,000</td>
+                  <td>未払費用 <span class="badge badge-liability">[負]</span></td><td class="yen">6,000</td>
+                </tr>
+                <tr>
+                  <td>(4) 未収収益 <span class="badge badge-asset">[資]</span></td><td class="yen">9,000</td>
+                  <td>受取利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">9,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>月割計算：</strong> (1)次期分(4〜7月＝4か月)：240,000×4÷12＝80,000円。(2)次期分(4〜9月＝6か月)：180,000×6÷12＝90,000円。(3)当期分(12〜3月＝4か月)：900,000×2%×4÷12＝6,000円。(4)当期分(1〜3月＝3か月)：1,200,000×3%×3÷12＝9,000円。
+            </div>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">② 翌期首（4/1）の再振替仕訳（すべて3/31の逆仕訳！）</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 支払家賃 <span class="badge badge-expense">[費]</span></td><td class="yen">80,000</td>
+                  <td>前払費用 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 前受収益 <span class="badge badge-liability">[負]</span></td><td class="yen">90,000</td>
+                  <td>受取家賃 <span class="badge badge-revenue">[収]</span></td><td class="yen">90,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 未払費用 <span class="badge badge-liability">[負]</span></td><td class="yen">6,000</td>
+                  <td>支払利息 <span class="badge badge-expense">[費]</span></td><td class="yen">6,000</td>
+                </tr>
+                <tr>
+                  <td>(4) 受取利息 <span class="badge badge-revenue">[収]</span></td><td class="yen">9,000</td>
+                  <td>未収収益 <span class="badge badge-asset">[資]</span></td><td class="yen">9,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：現金過不足・貯蔵品・消費税の決算整理</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>(1) 現金過不足 <span class="badge badge-asset">[資]</span></td><td class="yen">2,400</td>
+                  <td>雑益 <span class="badge badge-revenue">[収]</span></td><td class="yen">2,400</td>
+                </tr>
+                <tr>
+                  <td>(2) 貯蔵品 <span class="badge badge-asset">[資]</span></td><td class="yen">6,500</td>
+                  <td>通信費 <span class="badge badge-expense">[費]</span></td><td class="yen">2,500</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>租税公課 <span class="badge badge-expense">[費]</span></td><td class="yen">4,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 仮受消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">85,000</td>
+                  <td>仮払消費税 <span class="badge badge-asset">[資]</span></td><td class="yen">62,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>未払消費税 <span class="badge badge-liability">[負]</span></td><td class="yen">23,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (1)現金過不足の「貸方残高」＝現金が帳簿より多かった状態。これを消すために借方に現金過不足を書き、貸方に「雑益」を立てます。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav screen-only" style="margin-top: 18px;">
+      <a href="04_fixed_assets_other.html">← 第4章：固定資産・資本・税金</a>
+      <a href="../index.html">目次ポータル</a>
+      <a href="06_worksheet_fs_3kyu.html">第6章：精算表と財務諸表 →</a>
+    </nav>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

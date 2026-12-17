@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11章 固定資産（定率法・圧縮記帳・無形）とリース取引 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="10_com_securities.html">← 第10章：有価証券の4区分</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="11_com_fixed_assets_lease">この章を学習完了にする</button>
+      <a href="12_com_fx_equity_tax.html">第12章：外貨建・引当金・純資産・税金 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 2：2級商業簿記①</span>
+        <span class="bridge-badge">3級→2級 ブリッジ解説</span>
+        <span class="study-time">目安学習時間：75分</span>
+        <span class="cbt-tag">CBT第1問・第3問 超頻出</span>
+      </div>
+      <h1>第11章：固定資産（定率法・圧縮記帳・無形）とリース取引</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>「200%定率法」と「生産高比例法」で減価償却費（月割計算含む）を正確に計算できる</li>
+          <li>固定資産の買替・除却・廃棄・災害滅失（火災未決算・保険差益）、資本的支出と収益的支出、建設仮勘定、直接減額方式の圧縮記帳を仕訳できる</li>
+          <li>無形固定資産（のれん・特許権・自社利用ソフトウェア）と研究開発費、およびリース会計（ファイナンス・リース［利子抜き法・利子込み法］とオペレーティング・リース）を処理できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：スマホは初年度に価値が一気に下がる？ サブスク機材はどう記録する？</div>
+      <p>
+        新品で買った最新のパソコンや車って、最初の1〜2年で価値がガクンと落ちませんか？ 3級で習った定額法（毎年同じ金額）とは違い、最初に大きく価値を減らすのが<strong>「200%定率法」</strong>です。
+        さらに、国から補助金をもらって設備を安く買う<strong>「圧縮記帳」</strong>、アプリや商標などの形のない資産<strong>「無形固定資産」</strong>、そして買わずに月額払いで専用機材を借りる<strong>「リース取引」</strong>など、実社会に直結する固定資産のフルセットを第11章で一気にマスターしましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 2級の減価償却（200%定率法・生産高比例法）</h2>
+    <p>
+      3級の「定額法」に加えて、2級では次の2つの計算方法が頻出です。どちらも<strong>期中取得なら月割計算（× 保有月数 ÷ 12）</strong>を行う点は定額法と同じです！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表11-1：減価償却の計算方法まとめ</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">計算方法</th>
+            <th style="width:45%;">計算式</th>
+            <th style="width:35%;">ポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>定額法</strong>（3級復習）</td>
+            <td>(取得原価 − 残存価額) ÷ 耐用年数</td>
+            <td>毎年同じ金額ずつ償却</td>
+          </tr>
+          <tr>
+            <td><strong>200%定率法</strong></td>
+            <td><strong>(取得原価 − 期首減価償却累計額) × 償却率</strong><br>※ 200%定率法の償却率 ＝ (1 ÷ 耐用年数) × 2</td>
+            <td><strong>未償却残高（帳簿価額）</strong>に掛けるため、1年目が一番高く、年々減っていく！</td>
+          </tr>
+          <tr>
+            <td><strong>生産高比例法</strong></td>
+            <td>(取得原価 − 残存価額) × (当期実際利用量 ÷ 見積総利用量)</td>
+            <td>航空機・車両の走行距離など、使った分だけ償却（月割計算は不要！）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題11-1：200%定率法（耐用年数5年）と生産高比例法の計算</div>
+      <div class="example-card-body">
+        <p><strong>(A) 200%定率法：</strong> 取得原価 1,000,000円、耐用年数 5年、残存価額 0円の機械装置をX1年4月1日（期首）に取得した。1年目・2年目の減価償却費はいくらか。<br>
+           <strong>(B) 生産高比例法：</strong> 取得原価 2,000,000円、残存価額 10%、見積総走行距離 100,000kmのトラックを当期 15,000km走行した。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 200%定率法の償却率：</span> (1 ÷ 5年) × 200% ＝ 0.20 × 2 ＝ <strong>0.40（40%）</strong></li>
+          <li><span class="step-label">Step 2 1年目・2年目の計算：</span> 1年目＝(1,000,000 − 0) × 40% ＝ <strong>400,000円</strong>。2年目＝(1,000,000 − 400,000) × 40% ＝ <strong>240,000円</strong>（もし10/1取得なら1年目は 400,000 × 6/12 ＝ 200,000円、2年目は (1,000,000 − 200,000) × 40% ＝ 320,000円）。</li>
+          <li><span class="step-label">Step 3 生産高比例法：</span> (2,000,000 × 90%) × 15,000km ÷ 100,000km ＝ 1,800,000 × 0.15 ＝ <strong>270,000円</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>2. 固定資産の買替・除却・廃棄・災害滅失</h2>
+    <p>
+      固定資産を売るだけでなく、「新しいものに買い替える」「使うのをやめて捨てる」「火事で燃えてしまう」といった実務のイベントを仕訳で確認しましょう。
+    </p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題11-2：固定資産の買替・除却（貯蔵品）・災害滅失（火災未決算・保険差益）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【① 買替】車両運搬具（新） <span class="badge badge-asset">[資]</span></td><td class="yen">1,500,000</td>
+            <td>車両運搬具（旧） <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+          </tr>
+          <tr>
+            <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">650,000</td>
+            <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,220,000</td>
+          </tr>
+          <tr>
+            <td>固定資産売却損 <span class="badge badge-expense">[費]</span></td><td class="yen">70,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>【② 除却】減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">620,000</td>
+            <td>機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">800,000</td>
+          </tr>
+          <tr>
+            <td>貯蔵品 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>固定資産除却損 <span class="badge badge-expense">[費]</span></td><td class="yen">150,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>【③ 火災発生】減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000,000</td>
+            <td>建物 <span class="badge badge-asset">[資]</span></td><td class="yen">5,000,000</td>
+          </tr>
+          <tr>
+            <td>火災未決算 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>【③ 保険確定入金】普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">3,500,000</td>
+            <td>火災未決算 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>保険差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">500,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> ①買替＝旧車両（帳簿350,000円）を下取280,000円で売却した差額70,000円が売却損。②除却＝使わなくなった機械のスクラップ価値30,000円を <strong>貯蔵品[資]</strong> に残し、差額が除却損（なお廃棄処分費用を払えば <strong>固定資産廃棄損[費]</strong> 等）。③火災＝保険金額が決まるまで <strong>火災未決算[資]</strong>（仮勘定）で待ち、保険金が多ければ <strong>保険差益[収]</strong>、少なければ <strong>火災損失[費]</strong> とします。</div>
+    </div>
+
+    <h2>3. 資本的支出と収益的支出・建設仮勘定・圧縮記帳</h2>
+    <ul>
+      <li><strong>資本的支出 vs 収益的支出：</strong>
+        既存の建物に非常階段やエレベーターを新設する等、<strong>資産の価値を高めたり耐用年数を延長させる支出</strong>は<strong>資本的支出</strong>（<strong>建物[資]</strong> などの固定資産に加算）。一方、定期的なペンキ塗り替えや壊れたガラスの補修など<strong>原状回復・維持のための支出</strong>は<strong>収益的支出</strong>（<strong>修繕費[費]</strong>）です。</li>
+      <li><strong>建設仮勘定 <span class="badge badge-asset">[資]</span>：</strong>
+        まだ完成していない建物等の工事前払金を一時的に記録する資産科目です。完成して引き渡しを受けたら全額を <strong>建物[資]</strong> へ振り替えます。</li>
+      <li><strong>圧縮記帳（直接減額方式）：</strong>
+        国から補助金（例：4,000,000円）をもらって機械（10,000,000円）を買うと、そのままでは「補助金400万円が丸ごと利益になって初年度の法人税がドカンと増える」問題が起きます。そこで<strong>固定資産圧縮損 <span class="badge badge-expense">[費]</span></strong> を計上して固定資産の帳簿価額を直接減らし、<strong>補助金の利益と相殺して課税を将来へ繰り延べる</strong>のが<strong>直接減額方式の圧縮記帳</strong>です！</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題11-3：建設仮勘定の振替 ＆ 直接減額方式による圧縮記帳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>【建設完成】建物 <span class="badge badge-asset">[資]</span></td><td class="yen">3,000,000</td>
+            <td>建設仮勘定 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000,000</td>
+          </tr>
+          <tr>
+            <td>【圧縮① 補助受領】普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000,000</td>
+            <td>国庫補助金受贈益 <span class="badge badge-revenue">[収]</span></td><td class="yen">4,000,000</td>
+          </tr>
+          <tr>
+            <td>【圧縮② 機械購入】機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000,000</td>
+            <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">10,000,000</td>
+          </tr>
+          <tr>
+            <td>【圧縮③ 直接減額】固定資産圧縮損 <span class="badge badge-expense">[費]</span></td><td class="yen">4,000,000</td>
+            <td>機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">4,000,000</td>
+          </tr>
+          <tr>
+            <td>【圧縮④ 期末償却（5年定額）】減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">1,200,000</td>
+            <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">1,200,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> ③で機械装置の帳簿価額は 10,000,000 − 4,000,000 ＝ 6,000,000円 に圧縮されるため、④の減価償却費は 6,000,000 ÷ 5年 ＝ <strong>1,200,000円</strong> になります！（積立金方式では固定資産を減額せず、剰余金処分で <strong>圧縮積立金[純]</strong> を積み立てます）。</div>
+    </div>
+
+    <h2>4. 無形固定資産（のれん・特許権・ソフトウェア）と研究開発費</h2>
+    <p>
+      形はないけれど会社に利益をもたらす権利などが<strong>無形固定資産</strong>です。有形固定資産と違い、<strong>減価償却累計額を使わず「直接減額（直接法）」で償却し、残存価額はゼロ</strong>です。
+    </p>
+    <ul>
+      <li><strong>のれん <span class="badge badge-asset">[資]</span>：</strong> 他社の事業を買収した際、純資産の時価より高く払った超過収益力（ブランド力等）。<strong>20年以内</strong>の定額法で <strong>のれん償却[費] / のれん[資]</strong> と償却します。</li>
+      <li><strong>特許権 <span class="badge badge-asset">[資]</span>：</strong> 特許の取得価額を、法的な保護期間（または経済的耐用年数）で定額法償却（<strong>特許権償却[費] / 特許権[資]</strong>）。</li>
+      <li><strong>自社利用ソフトウェア <span class="badge badge-asset">[資]</span>：</strong> 業務効率化システムなどの制作費。将来の収益獲得・費用削減が確実な場合は資産計上し、原則<strong>5年以内</strong>の定額法で償却（<strong>ソフトウェア償却[費] / ソフトウェア[資]</strong>）。</li>
+      <li><strong>研究開発費 <span class="badge badge-expense">[費]</span>：</strong> 新技術・新製品の研究開発にかかった材料費・人件費等は、成功するかわからないため<strong>資産にせず支出時に全額費用処理</strong>します！</li>
+    </ul>
+
+    <h2>5. リース会計（ファイナンス・リースとオペレーティング・リース）</h2>
+    <p>
+      コピー機や車両などを長期間借りる契約を<strong>リース取引</strong>といいます。実質的に「分割払いで買ったのと同じ」とみなされるものを<strong>ファイナンス・リース取引</strong>（解約不能かつフルペイアウト）、単なるレンタルを<strong>オペレーティング・リース取引</strong>と呼びます。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表11-2：リース取引の分類と会計処理の比較（例：年額300,000円×4年＝総額1,200,000円、見積現金購入価額1,080,000円）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">種類・方法</th>
+            <th style="width:28%;">リース開始時の仕訳</th>
+            <th style="width:26%;">毎年のリース料支払時</th>
+            <th style="width:24%;">決算時の減価償却</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ファイナンス・リース<br>（利子抜き法・原則）</strong></td>
+            <td>（借）リース資産 1,080,000<br>（貸）リース債務 1,080,000</td>
+            <td>（借）リース債務 270,000<br>（借）支払利息 30,000<br>（貸）普通預金 300,000</td>
+            <td>1,080,000 ÷ 4年 ＝ <strong>270,000円</strong><br>（借）減価償却費<br>（貸）減価償却累計額</td>
+          </tr>
+          <tr>
+            <td><strong>ファイナンス・リース<br>（利子込み法・簡便）</strong></td>
+            <td>（借）リース資産 1,200,000<br>（貸）リース債務 1,200,000</td>
+            <td>（借）リース債務 300,000<br>（貸）普通預金 300,000</td>
+            <td>1,200,000 ÷ 4年 ＝ <strong>300,000円</strong><br>（借）減価償却費<br>（貸）減価償却累計額</td>
+          </tr>
+          <tr>
+            <td><strong>オペレーティング・リース</strong></td>
+            <td><strong>仕訳なし</strong></td>
+            <td>（借）支払リース料 300,000<br>（貸）普通預金 300,000</td>
+            <td><strong>減価償却なし</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">最新「新リース会計基準」動向コラム（実務と試験の今後）</div>
+      <p>
+        2024年9月に日本の会計基準（ASBJ）が改正され、<strong>「新リース会計基準」</strong>（2027年4月以降開始する事業年度から原則適用予定）が公表されました。
+        この新基準では、これまで賃貸借処理（オフバランス）できていた<strong>オペレーティング・リースも含め、原則としてすべてのリース取引について「使用権資産／リース負債」を貸借対照表に計上（オンバランス）する</strong>ことになりました！
+        ※ただし現在の<strong>日商簿記2級試験は従来の現行区分（表11-2）</strong>で出題されるため、試験本番では「ファイナンス・リースかオペレーティング・リースか」「所有権移転外か移転か」の判定と利子抜き/利子込み法の計算を確実に押さえましょう。
+      </p>
+    </div>
+
+    <!-- 4. ひっかけ注意 / CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>所有権移転外 vs 所有権移転ファイナンス・リース：</strong> 所有権が自分のものにならない「所有権移転<strong>外</strong>」は<strong>リース期間</strong>で償却（残存0）、所有権が移る「所有権移転」は自己所有と同じ<strong>経済的耐用年数</strong>で償却します！</li>
+        <li><strong>圧縮記帳後の減価償却：</strong> 直接減額方式で圧縮記帳をしたら、<strong>必ず圧縮後の金額</strong>で減価償却費を計算してください（元の購入価額のまま計算するとアウト）。</li>
+        <li><strong>定率法の期中売却・除却：</strong> 期首から売った日までの「当期分の減価償却費」を月割りで計上するのを忘れないように！</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第11章 1ページまとめカード</div>
+      <ul>
+        <li><strong>200%定率法：</strong> 償却率＝(1÷耐用年数)×2。毎年「(取得原価−期首累計額)×償却率」で計算。</li>
+        <li><strong>除却・火災・圧縮記帳：</strong> 除却のスクラップ＝<strong>貯蔵品[資]</strong>、火災保険確定待ち＝<strong>火災未決算[資]</strong>、直接減額圧縮＝<strong>固定資産圧縮損[費] / 固定資産[資]</strong>。</li>
+        <li><strong>無形固定資産と研究開発費：</strong> のれん・特許権・ソフトウェアは直接法で定額償却。研究開発費は支出時に全額費用（<strong>研究開発費[費]</strong>）。</li>
+        <li><strong>リース取引：</strong> ファイナンス（利子抜き＝現金価額＆支払利息／利子込み＝リース料総額）、オペレーティング＝<strong>支払リース料[費]</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第11章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：200%定率法と固定資産の除却・圧縮記帳</div>
+        <p>(1) X1年10月1日に取得原価 1,200,000円、耐用年数 5年、200%定率法（決算日3月31日）で機械装置を取得した。X2年3月31日決算（1年目）とX3年3月31日決算（2年目）の減価償却費を求めなさい。<br>
+           (2) 取得原価 600,000円、減価償却累計額 450,000円の備品を除却した。処分価値は 20,000円と見積もられた。仕訳を示しなさい。<br>
+           (3) 国庫補助金 2,000,000円を普通預金で受領し、機械装置 5,000,000円を普通預金で購入して直接減額方式で圧縮記帳した。圧縮記帳の仕訳を示しなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：資本的支出・無形固定資産・研究開発費</div>
+        <p>次の各取引を仕訳しなさい。<br>
+           (1) 建物の増築および外壁塗装工事を行い、代金 900,000円を小切手を振り出して支払った。このうち 650,000円は耐用年数を延長する支出（資本的支出）、250,000円は通常の維持修繕（収益的支出）である。<br>
+           (2) 決算において、期首に取得した自社利用ソフトウェア 500,000円（利用可能期間 5年・定額法）の償却を行う。<br>
+           (3) 新製品開発のための材料・外注研究費 320,000円を普通預金から支払った。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：ファイナンス・リース取引（利子抜き法・所有権移転外）</div>
+        <p>X1年4月1日、機械についてファイナンス・リース契約（所有権移転外、リース期間 5年、リース料年額 220,000円を毎年3月31日払い、リース料総額 1,100,000円、見積現金購入価額 1,000,000円）を締結し、利子抜き法（利息は定額法）で処理する。契約時、第1回支払時、第1期末の減価償却の仕訳を示しなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第11章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：200%定率法・除却・圧縮記帳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>(1) 200%定率法：</strong> 償却率 ＝ (1 ÷ 5) × 2 ＝ 0.40。<br>
+             1年目（10/1〜3/31＝6か月）：1,200,000 × 0.40 × 6/12 ＝ <strong>240,000円</strong><br>
+             2年目（12か月）：(1,200,000 − 240,000) × 0.40 ＝ 960,000 × 0.40 ＝ <strong>384,000円</strong></p>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(2) 除却】減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">450,000</td>
+                  <td>備品 <span class="badge badge-asset">[資]</span></td><td class="yen">600,000</td>
+                </tr>
+                <tr>
+                  <td>貯蔵品 <span class="badge badge-asset">[資]</span></td><td class="yen">20,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>固定資産除却損 <span class="badge badge-expense">[費]</span></td><td class="yen">130,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>【(3) 圧縮】固定資産圧縮損 <span class="badge badge-expense">[費]</span></td><td class="yen">2,000,000</td>
+                  <td>機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：(2)帳簿価額150,000円から貯蔵品20,000円を引いた130,000円が固定資産除却損。(3)機械装置5,000,000円から2,000,000円を直接減額します。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：資本的支出・無形固定資産・研究開発費</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1)】建物 <span class="badge badge-asset">[資]</span></td><td class="yen">650,000</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">900,000</td>
+                </tr>
+                <tr>
+                  <td>修繕費 <span class="badge badge-expense">[費]</span></td><td class="yen">250,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>【(2)】ソフトウェア償却 <span class="badge badge-expense">[費]</span></td><td class="yen">100,000</td>
+                  <td>ソフトウェア <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+                </tr>
+                <tr>
+                  <td>【(3)】研究開発費 <span class="badge badge-expense">[費]</span></td><td class="yen">320,000</td>
+                  <td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">320,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：(2)無形固定資産は累計額を使わず直接減額（500,000÷5年＝100,000円）。(3)研究開発費は支出時に費用処理。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：ファイナンス・リース取引（利子抜き法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>支払利息総額 ＝ 1,100,000 − 1,000,000 ＝ 100,000円 → 毎年 100,000 ÷ 5年 ＝ <strong>20,000円</strong>（リース債務返済 200,000円）</li>
+            <li>減価償却費 ＝ 1,000,000 ÷ 5年 ＝ <strong>200,000円</strong></li>
+          </ul>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【契約時】リース資産 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td>
+                  <td>リース債務 <span class="badge badge-liability">[負]</span></td><td class="yen">1,000,000</td>
+                </tr>
+                <tr>
+                  <td>【支払時】リース債務 <span class="badge badge-liability">[負]</span></td><td class="yen">200,000</td>
+                  <td>普通預金（または当座預金） <span class="badge badge-asset">[資]</span></td><td class="yen">220,000</td>
+                </tr>
+                <tr>
+                  <td>支払利息 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>【決算償却】減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">200,000</td>
+                  <td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：減価償却の貸方は「リース資産減価償却累計額」または「減価償却累計額」を使用します。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第24章 本社工場会計と工業簿記の財務諸表総合 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="23_ind_direct_cvp.html">← 第23章 前の章</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="24_ind_hq_factory_fs">この章を学習完了にする</button>
+      <a href="../workbook/drill_journal_100.html">問題集：重要仕訳100本ノック →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 5：2級工業簿記②（完結）</span>
+        <span class="bridge-badge">第13章 本支店会計 → 第24章 本社工場会計</span>
+        <span class="study-time">目安学習時間：65分</span>
+        <span class="cbt-tag">CBT第4問(1) 仕訳対策</span>
+      </div>
+      <h1>第24章：本社工場会計と工業簿記の財務諸表総合</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>工場独立会計（本社工場会計）における「工場」勘定と「本社」勘定の役割を理解できる</li>
+          <li>材料購入・賃金支払・減価償却・製品完成・製品販売における本社側と工場側の仕訳を正確に切れる</li>
+          <li>工業簿記の決算手続から、製造原価報告書（C/R）・損益計算書（P/L）・貸借対照表（B/S）を1本につなげて作成できる</li>
+          <li>Part 4・Part 5（第17章〜第24章）の工業簿記ひっかけポイントを総点検し、試験本番レベルを仕上げる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：東京の本社と静岡の工場をつなぐ「秘密のパイプ」</div>
+      <p>
+        これまでの章では「本社も工場も1つの建物の中」という前提でしたが、大きな会社では「お金や販売を担当する<strong>本社（東京）</strong>」と「モノづくり専門の<strong>工場（静岡）</strong>」が遠く離れています。<br>
+        そんなときは、工場に専用の帳簿を持たせて（<strong>工場独立会計</strong>）、第13章の本支店会計で習った「本店勘定・支店勘定」と同じように、本社と工場を<strong>「工場勘定」「本社勘定」</strong>というパイプでつなぎます！<br>
+        さらに後半では、ついに工業簿記の総仕上げとして、C/R→P/L→B/Sの3表を完全連動で完成させましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 本社工場会計の仕組み（本社勘定と工場勘定）</h2>
+    <p>
+      本社工場会計では、帳簿を「本社側」と「工場側」に分けます。一般に、<strong>お金・売掛金・買掛金・固定資産・売上・販管費は本社</strong>が管理し、<strong>材料・賃金（製造分）・製造間接費・仕掛品・製品は工場</strong>が管理します。
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本社工場会計の勘定対照図">
+        <defs>
+          <marker id="arr-24-lr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E3A8A"/>
+          </marker>
+          <marker id="arr-24-rl" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#D97706"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">本社と工場の役割分担と「照合勘定」のつながり</text>
+
+        <!-- HQ box -->
+        <rect x="24" y="42" width="245" height="125" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="146" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">本社の帳簿</text>
+        <text x="146" y="85" text-anchor="middle" font-size="10" fill="#1E293B">管理する主な勘定：</text>
+        <text x="146" y="102" text-anchor="middle" font-size="9.5" fill="#475569">現金預金・売掛金・買掛金・固定資産</text>
+        <text x="146" y="118" text-anchor="middle" font-size="9.5" fill="#475569">売上・売上原価・販売費及び一般管理費</text>
+        <rect x="66" y="130" width="160" height="26" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+        <text x="146" y="147" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">工場勘定 [資]（借方残）</text>
+
+        <!-- Bridge arrows -->
+        <line x1="272" y1="84" x2="444" y2="84" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arr-24-lr)"/>
+        <text x="358" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">本社が代金支払・資産提供</text>
+
+        <line x1="444" y1="126" x2="272" y2="126" stroke="#D97706" stroke-width="2" marker-end="url(#arr-24-rl)"/>
+        <text x="358" y="117" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">工場が製品を出荷（売上原価）</text>
+
+        <!-- Factory box -->
+        <rect x="448" y="42" width="248" height="125" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="572" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">工場の帳簿</text>
+        <text x="572" y="85" text-anchor="middle" font-size="10" fill="#1E293B">管理する主な勘定：</text>
+        <text x="572" y="102" text-anchor="middle" font-size="9.5" fill="#475569">材料・賃金・経費・製造間接費</text>
+        <text x="572" y="118" text-anchor="middle" font-size="9.5" fill="#475569">仕掛品・製品・原価差異</text>
+        <rect x="492" y="130" width="160" height="26" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+        <text x="572" y="147" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">本社勘定 [純]（貸方残）</text>
+
+        <text x="360" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">※期末に合併財務諸表を作るとき、本社の「工場勘定」と工場の「本社勘定」は必ず同額になり相殺消去されます！</text>
+      </svg>
+      <div class="svg-diagram-caption">図24-1：本社工場会計の役割分担と「工場」・「本社」照合勘定</div>
+    </div>
+
+    <h2>2. 本社側仕訳 vs 工場側仕訳の左右対比表</h2>
+    <p>
+      本社と工場で「自分の帳簿にない勘定科目が登場したときだけ、相手側（<code>工場</code> または <code>本社</code>）を使う」と覚えれば完璧です！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表24-1：本社工場会計の5大取引（本社側仕訳 vs 工場側仕訳）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">取引内容</th>
+            <th style="width:39%;">本社側の仕訳</th>
+            <th style="width:39%;">工場側の仕訳</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 材料購入</strong><br>材料500,000円を掛けで購入</td>
+            <td>（借）工場 <span class="badge badge-asset">[資]</span> 500,000<br>（貸）買掛金 <span class="badge badge-liability">[負]</span> 500,000</td>
+            <td>（借）材料 <span class="badge badge-asset">[資]</span> 500,000<br>（貸）本社 <span class="badge badge-equity">[純]</span> 500,000</td>
+          </tr>
+          <tr>
+            <td><strong>2. 賃金支払</strong><br>工場従業員の賃金350,000円を本社が現金で支払</td>
+            <td>（借）工場 <span class="badge badge-asset">[資]</span> 350,000<br>（貸）現金 <span class="badge badge-asset">[資]</span> 350,000</td>
+            <td>（借）賃金・給料 <span class="badge badge-expense">[費]</span> 350,000<br>（貸）本社 <span class="badge badge-equity">[純]</span> 350,000</td>
+          </tr>
+          <tr>
+            <td><strong>3. 減価償却</strong><br>工場機械の減価償却費80,000円を計上（累計額は本社管理）</td>
+            <td>（借）工場 <span class="badge badge-asset">[資]</span> 80,000<br>（貸）減価償却累計額 <span class="badge badge-asset">[資]</span> 80,000</td>
+            <td>（借）製造間接費 <span class="badge badge-expense">[費]</span> 80,000<br>（貸）本社 <span class="badge badge-equity">[純]</span> 80,000</td>
+          </tr>
+          <tr>
+            <td><strong>4. 製品完成</strong><br>工場で製品480,000円が完成（工場内部の振替のみ）</td>
+            <td><strong>仕訳なし</strong><br>（工場内部の動きのため本社は無関係）</td>
+            <td>（借）製品 <span class="badge badge-asset">[資]</span> 480,000<br>（貸）仕掛品 <span class="badge badge-asset">[資]</span> 480,000</td>
+          </tr>
+          <tr>
+            <td><strong>5. 製品販売</strong><br>製品（原価420,000円）を650,000円で掛け販売</td>
+            <td>（借）売掛金 <span class="badge badge-asset">[資]</span> 650,000<br>（貸）売上 <span class="badge badge-revenue">[収]</span> 650,000<br>（借）売上原価 <span class="badge badge-expense">[費]</span> 420,000<br>（貸）工場 <span class="badge badge-asset">[資]</span> 420,000</td>
+            <td>（借）本社 <span class="badge badge-equity">[純]</span> 420,000<br>（貸）製品 <span class="badge badge-asset">[資]</span> 420,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！「工場内部の取引」は本社は仕訳なし！</div>
+      <p style="margin:0;">
+        材料を倉庫から工場ラインへ投入する（<code>仕掛品／材料</code>）、製造間接費を予定配賦する（<code>仕掛品／製造間接費</code>）、製品が完成する（<code>製品／仕掛品</code>）といった<strong>工場帳簿の中だけで完結する取引では、本社側は「仕訳なし」</strong>になります。CBT第4問(1)で定番のひっかけです！
+      </p>
+    </div>
+
+    <h2>3. 工業簿記の決算と C/R・P/L・B/S 総仕上げ</h2>
+    <p>
+      第17章〜第24章の総仕上げとして、1つの製造会社の年間データから <strong>①製造原価報告書（C/R）→ ②損益計算書（P/L）→ ③貸借対照表（B/S）</strong> がどのように1本の数字でつながるかを確認しましょう！
+    </p>
+    <div class="callout-box callout-rule">
+      <div class="callout-title">C/R・P/L・B/Sの連動データ（予定配賦＋原価差異は売上原価賦課）</div>
+      <ul style="margin:0;">
+        <li><strong>工場実績</strong>：直接材料費 600,000円、直接労務費 400,000円、製造間接費予定配賦額 380,000円（実際発生 400,000円 → <strong>原価差異 20,000円・不利差異</strong>）</li>
+        <li><strong>在庫データ</strong>：材料（期末120,000円）、仕掛品（期首150,000円・期末200,000円）、製品（期首170,000円・期末220,000円）</li>
+        <li><strong>本社・販売データ</strong>：売上高 2,200,000円、販管費 450,000円、営業外収益 30,000円、営業外費用 10,000円、法人税等 140,000円</li>
+      </ul>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="fs-card fs-cr">
+        <div class="fs-header">
+          <div class="fs-title">製 造 原 価 報 告 書（C/R）</div>
+          <div class="fs-subtitle"><span>自 20X4年4月1日 至 20X5年3月31日</span><span>（単位：円）</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>科目</th><th class="num" style="width:28%;">金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ⅰ 直接材料費</td><td class="yen">600,000</td></tr>
+            <tr><td>Ⅱ 直接労務費</td><td class="yen">400,000</td></tr>
+            <tr><td>Ⅲ 製造間接費（予定配賦額）</td><td class="yen">380,000</td></tr>
+            <tr class="fs-profit-row"><td>当期総製造費用</td><td class="yen">1,380,000</td></tr>
+            <tr><td>期首仕掛品棚卸高</td><td class="yen">150,000</td></tr>
+            <tr><td class="fs-indent-1">合計</td><td class="yen">1,530,000</td></tr>
+            <tr><td>期末仕掛品棚卸高</td><td class="yen contra-amount">△200,000</td></tr>
+            <tr class="fs-total-row"><td>当期製品製造原価</td><td class="yen">1,330,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fs-card fs-pl">
+        <div class="fs-header">
+          <div class="fs-title">損 益 計 算 書（P/L）</div>
+          <div class="fs-subtitle"><span>自 20X4年4月1日 至 20X5年3月31日</span><span>（単位：円）</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>科目</th><th class="num" style="width:28%;">金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ⅰ 売上高</td><td class="yen">2,200,000</td></tr>
+            <tr><td>Ⅱ 売上原価</td><td class="yen"></td></tr>
+            <tr><td class="fs-indent-1">期首製品棚卸高</td><td class="yen">170,000</td></tr>
+            <tr><td class="fs-indent-1">当期製品製造原価（C/Rより）</td><td class="yen">1,330,000</td></tr>
+            <tr><td class="fs-indent-1">期末製品棚卸高</td><td class="yen contra-amount">△220,000</td></tr>
+            <tr><td class="fs-indent-1">原価差異（不利差異を加算）</td><td class="yen">20,000</td></tr>
+            <tr><td class="fs-indent-1"><strong>売上原価合計</strong></td><td class="yen"><strong>1,300,000</strong></td></tr>
+            <tr class="fs-profit-row"><td>売上総利益</td><td class="yen">900,000</td></tr>
+            <tr><td>Ⅲ 販売費及び一般管理費</td><td class="yen">450,000</td></tr>
+            <tr class="fs-profit-row"><td>営業利益</td><td class="yen">450,000</td></tr>
+            <tr><td>Ⅳ 営業外損益（収益3万−費用1万）</td><td class="yen">20,000</td></tr>
+            <tr class="fs-profit-row"><td>経常利益</td><td class="yen">470,000</td></tr>
+            <tr><td>法人税、住民税及び事業税</td><td class="yen">140,000</td></tr>
+            <tr class="fs-total-row"><td>当期純利益</td><td class="yen">330,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="fs-card fs-bs fs-bs-account">
+      <div class="fs-header">
+        <div class="fs-title">貸 借 対 照 表（製造業 B/S 勘定式）</div>
+        <div class="fs-subtitle"><span>20X5年3月31日現在</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <colgroup>
+          <col class="col-bs-acct"><col class="col-bs-amt"><col class="col-bs-acct"><col class="col-bs-amt">
+        </colgroup>
+        <thead>
+          <tr><th>資産の部</th><th>金額</th><th>負債及び純資産の部</th><th>金額</th></tr>
+        </thead>
+        <tbody>
+          <tr class="fs-section-row">
+            <td>Ⅰ 流動資産</td><td class="yen"></td><td>Ⅰ 流動負債</td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">現金及び預金</td><td class="yen">660,000</td>
+            <td class="fs-indent-1">買掛金</td><td class="yen">320,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">売掛金</td><td class="yen">500,000</td>
+            <td class="fs-indent-1">未払法人税等</td><td class="yen">140,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">製品（P/L期末製品と一致）</td><td class="yen">220,000</td>
+            <td><strong>Ⅱ 固定負債</strong></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">仕掛品（C/R期末仕掛品と一致）</td><td class="yen">200,000</td>
+            <td class="fs-indent-1">長期借入金</td><td class="yen">300,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">材料</td><td class="yen">120,000</td>
+            <td><strong>Ⅲ 純資産の部（株主資本）</strong></td><td class="yen"></td>
+          </tr>
+          <tr class="fs-section-row">
+            <td>Ⅱ 固定資産（有形固定資産）</td><td class="yen"></td>
+            <td class="fs-indent-1">資本金</td><td class="yen">1,000,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">建物・機械装置</td><td class="yen">1,200,000</td>
+            <td class="fs-indent-1">利益準備金</td><td class="yen">150,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-2">減価償却累計額</td><td class="yen contra-amount">△400,000</td>
+            <td class="fs-indent-1">繰越利益剰余金（うち当期純利益33万）</td><td class="yen">590,000</td>
+          </tr>
+          <tr class="fs-total-row">
+            <td>資産合計</td><td class="yen">2,500,000</td>
+            <td>負債・純資産合計</td><td class="yen">2,500,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. 工業簿記 ひっかけ総点検チェックリスト（第17章〜第24章）</h2>
+    <div class="callout-box callout-trap">
+      <div class="callout-title">試験本番前に必ず指差し確認！工業簿記ワースト8のワナ</div>
+      <ol style="margin:0;">
+        <li><strong>直接材料費・直接労務費・直接経費の区別</strong>：同じ材料でも「塗料・接着剤」や「工場長給料」は<strong>製造間接費</strong>！</li>
+        <li><strong>予定消費・予定配賦の差異符号</strong>：すべて <strong>「予定（標準）− 実際」</strong> で統一（マイナス＝不利差異＝借方）。</li>
+        <li><strong>労務費の要支払額ボックス</strong>：当月賃金消費額 ＝ <strong>当月支給額 ＋ 当月未払 − 前月未払</strong>（前月・当月の向きを逆にしない！）。</li>
+        <li><strong>製造間接費のシュラッター図</strong>：操業度差異の傾きは「固定費率」だけ！標準配賦率（変動＋固定）を掛けない。</li>
+        <li><strong>総合原価計算の材料投入点</strong>：「始点投入」なら進捗度不要（100%）、「平均的投入」や「加工費」は必ず進捗度を掛ける！</li>
+        <li><strong>正常仕損の負担先</strong>：発生点 ＞ 月末進捗度なら<strong>完成品のみ負担</strong>（度外視＝消去してはいけない！）。</li>
+        <li><strong>直接原価計算の固定費調整</strong>：全部営業利益 ＝ 直接営業利益 ＋ 期末固定 − 期首固定（期末がプラス！）。</li>
+        <li><strong>本社工場会計の工場内取引</strong>：完成・投入・予定配賦で本社は<strong>仕訳なし</strong>！減価償却累計額は本社管理！</li>
+      </ol>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第24章 1ページまとめカード（Part 5 完結！）</div>
+      <ul>
+        <li><strong>本社工場会計</strong>：本社は「工場 [資]」、工場は「本社 [純]」を使い、自分の帳簿にない科目が登場したときだけ相手勘定を使う。</li>
+        <li><strong>工場内取引</strong>：材料出庫・製造間接費配賦・製品完成は工場だけの処理（本社は仕訳なし）。</li>
+        <li><strong>3表のつながり</strong>：C/Rの「当期製品製造原価」→ P/Lの売上原価へ、P/Lの「当期純利益」→ B/Sの繰越利益剰余金へ、C/RとP/Lの期末在庫（材料・仕掛品・製品）→ B/Sの流動資産へ完全一致！</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第24章 工業簿記修了総合演習</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：本社工場会計の仕訳</div>
+        <p>工場会計を独立させている会社の本社側と工場側の仕訳をそれぞれ答えなさい（本社側で現金預金・買掛金・売掛金・減価償却累計額・売上・売上原価を記帳している）。</p>
+        <ol>
+          <li>本社が材料 <strong>400,000円</strong> を掛けで購入し、ただちに工場へ送付した。</li>
+          <li>工場で仕掛品 <strong>520,000円</strong> が製品として完成した。</li>
+          <li>工場の製品（原価 <strong>360,000円</strong>）を、本社が取引先へ <strong>600,000円</strong> で掛け販売した。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：工場勘定と本社勘定の照合（未達取引）</div>
+        <p>決算整理前において、本社帳簿の「工場」勘定残高は <strong>850,000円（借方）</strong>、工場帳簿の「本社」勘定残高は <strong>730,000円（貸方）</strong> であった。調査したところ、本社が掛け購入した材料 <strong>120,000円</strong> が工場へ輸送中（工場側未記帳）であることが判明した。工場側の未達修正仕訳と、修正後の照合勘定残高を答えなさい。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：C/R・P/L連動計算（工業簿記総仕上げ）</div>
+        <p>次のデータから、(1) 当期総製造費用、(2) 当期製品製造原価、(3) 売上原価（原価差異は売上原価に賦課）、(4) 営業利益を求めなさい。</p>
+        <ul>
+          <li>直接材料費：800,000円 ／ 直接労務費：500,000円 ／ 製造間接費予定配賦額：450,000円（実際発生額：430,000円）</li>
+          <li>期首仕掛品：120,000円 ／ 期末仕掛品：170,000円</li>
+          <li>期首製品：200,000円 ／ 期末製品：250,000円</li>
+          <li>売上高：2,600,000円 ／ 販売費及び一般管理費：550,000円</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第24章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：本社工場会計の仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">(1) 本社側の仕訳：材料購入・工場送付</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>工場 <span class="badge badge-asset">[資]</span></td><td class="yen">400,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">400,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">(1) 工場側の仕訳：材料受入</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">400,000</td>
+                  <td>本社 <span class="badge badge-equity">[純]</span></td><td class="yen">400,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>(2) 製品完成：</strong> 本社側＝<strong>仕訳なし</strong></p>
+          <div class="journal-entry">
+            <div class="je-header">(2) 工場側の仕訳：製品完成</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>製品 <span class="badge badge-asset">[資]</span></td><td class="yen">520,000</td>
+                  <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">520,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">(3) 本社側の仕訳：製品販売</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">600,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">600,000</td>
+                </tr>
+                <tr>
+                  <td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">360,000</td>
+                  <td>工場 <span class="badge badge-asset">[資]</span></td><td class="yen">360,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">960,000</td>
+                  <td>貸方合計</td><td class="yen">960,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journal-entry">
+            <div class="je-header">(3) 工場側の仕訳：製品出荷</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>本社 <span class="badge badge-equity">[純]</span></td><td class="yen">360,000</td>
+                  <td>製品 <span class="badge badge-asset">[資]</span></td><td class="yen">360,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：未達取引の修正</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：修正後の工場勘定・本社勘定ともに 850,000円</strong></p>
+          <div class="journal-entry">
+            <div class="je-header">工場側の未達修正仕訳（輸送中の材料を未着材料／材料として計上）</div>
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+                  <td>本社 <span class="badge badge-equity">[純]</span></td><td class="yen">120,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：工場の本社勘定が 730,000 ＋ 120,000 ＝ 850,000円（貸方）となり、本社の工場勘定850,000円（借方）と一致する。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：C/R・P/L連動計算</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>答え：(1) 1,750,000円 ／ (2) 1,700,000円 ／ (3) 1,630,000円 ／ (4) 420,000円</strong></p>
+          <p>
+            <strong>(1) 当期総製造費用</strong> ＝ 800,000 ＋ 500,000 ＋ 450,000 ＝ <strong>1,750,000円</strong><br>
+            <strong>(2) 当期製品製造原価</strong> ＝ 120,000 ＋ 1,750,000 − 170,000 ＝ <strong>1,700,000円</strong><br>
+            <strong>(3) 売上原価</strong>：まず予定売上原価 ＝ 200,000 ＋ 1,700,000 − 250,000 ＝ 1,650,000円。製造間接費差異 ＝ 予定450,000 − 実際430,000 ＝ <strong>＋20,000円（有利差異）</strong> なので売上原価からマイナスする！ → 1,650,000 − 20,000 ＝ <strong>1,630,000円</strong><br>
+            <strong>(4) 営業利益</strong> ＝ 売上高 2,600,000 − 売上原価 1,630,000 − 販管費 550,000 ＝ <strong>420,000円</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

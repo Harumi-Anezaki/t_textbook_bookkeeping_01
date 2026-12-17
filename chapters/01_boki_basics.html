@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第1章 簿記の基本と5要素・仕訳と転記 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション（印刷時非表示） -->
+    <nav class="chapter-nav screen-only">
+      <a href="00_guide.html">← 第0章：合格ガイド</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="01_boki_basics">この章を学習完了にする</button>
+      <a href="02_cash_merchandise.html">第2章：現金・預金と商品売買 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+        <span class="bridge-badge">3級基礎：簿記のすべての土台</span>
+        <span class="study-time">目安学習時間：50分</span>
+        <span class="cbt-tag">全大問の共通ルール</span>
+      </div>
+      <h1>第1章：簿記の基本と5要素・仕訳と転記</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>貸借対照表（B/S）と損益計算書（P/L）の役割と、両表の「当期純利益」によるつながりを理解する</li>
+          <li>簿記の5要素（資産・負債・純資産・収益・費用）の「ホームポジション」を使って仕訳を自力で書けるようになる</li>
+          <li>「簿記上の取引」に該当するかどうかを正しく判定し、単純仕訳・複合仕訳を作成する</li>
+          <li>仕訳帳から総勘定元帳（T勘定）への転記と、決算時の締切り手順（前期繰越・次期繰越）を理解する</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭タピオカ屋「タピ☆ラボ」で学ぶ複式簿記</div>
+      <p>
+        文化祭の季節！ユウキのクラスは模擬店「タピ☆ラボ」を出すことになりました。
+        クラス費から出資してもらった元手<strong>50,000円</strong>だけではタピオカ業務用ミキサーが買えないので、生徒会から<strong>30,000円</strong>を借りました（あとで返す約束）。
+        さらに材料を<strong>40,000円</strong>買い、ミキサーを<strong>25,000円</strong>で買い、文化祭当日に<strong>95,000円</strong>売り上げ、チラシ代<strong>5,000円</strong>を払いました。
+        お小遣い帳のように「現金の出入り」だけ書いても、「生徒会に30,000円返す義務」や「結局いくらの純粋な儲けが出たのか」が混ざってわかりません。
+        そこで登場するのが、<strong>原因と結果を左右2つに分けて記録する「複式簿記」</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 2つの成績表：貸借対照表（B/S）と損益計算書（P/L）</h2>
+    <p>
+      企業（会社）が1年間の活動をまとめた最終レポートを<strong>財務諸表（ざいむしょひょう）</strong>といい、その主役が次の2つです。
+    </p>
+    <ul>
+      <li><strong>貸借対照表（B/S：Balance Sheet）：</strong> ある<strong>一時点</strong>（例：文化祭終了時点）に、「プラスの財産（資産）がいくらあり、それをどうやって集めたか（返す義務＝負債、自分の元手＝純資産）」を表す<strong>会社の健康診断書</strong>。</li>
+      <li><strong>損益計算書（P/L：Profit and Loss Statement）：</strong> ある<strong>一定期間</strong>（例：文化祭の準備〜片付けまで）に、「どれだけ儲けて（収益）、そのためにいくら使ったか（費用）、差引いくらの利益が出たか」を表す<strong>会社の通知表</strong>。</li>
+    </ul>
+
+    <p>文化祭タピオカ屋「タピ☆ラボ」の例で、準備スタート時と文化祭終了時の結果を見てみましょう。</p>
+
+    <div class="fs-card fs-bs fs-bs-account">
+      <div class="fs-header">
+        <div class="fs-title">タピ☆ラボ 貸借対照表（B/S：文化祭終了時点）</div>
+        <div class="fs-subtitle"><span>20X5年10月31日現在</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <colgroup>
+          <col class="col-bs-acct"><col class="col-bs-amt"><col class="col-bs-acct"><col class="col-bs-amt">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>資産の部（プラスの財産）</th><th>金額</th><th>負債・純資産の部（調達源泉）</th><th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fs-indent-1">現金 <span class="badge badge-asset">[資]</span></td><td class="yen">105,000</td>
+            <td class="fs-indent-1">短期借入金（生徒会へ返済） <span class="badge badge-liability">[負]</span></td><td class="yen">30,000</td>
+          </tr>
+          <tr>
+            <td class="fs-indent-1">備品（ミキサー） <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+            <td class="fs-indent-1">資本金（最初の元手） <span class="badge badge-equity">[純]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td class="fs-indent-1">繰越利益剰余金（儲けの蓄積） <span class="badge badge-equity">[純]</span></td><td class="yen">50,000</td>
+          </tr>
+          <tr class="fs-total-row">
+            <td>資産合計</td><td class="yen">130,000</td>
+            <td>負債・純資産合計</td><td class="yen">130,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fs-card fs-pl">
+      <div class="fs-header">
+        <div class="fs-title">タピ☆ラボ 損益計算書（P/L：文化祭期間）</div>
+        <div class="fs-subtitle"><span>自 20X5年10月1日 至 20X5年10月31日</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ⅰ 売上高（売上 <span class="badge badge-revenue">[収]</span>）</td><td class="yen"></td><td class="yen">95,000</td></tr>
+          <tr><td>Ⅱ 売上原価（材料仕入 <span class="badge badge-expense">[費]</span>）</td><td class="yen"></td><td class="yen">40,000</td></tr>
+          <tr class="fs-profit-row"><td>売上総利益</td><td class="yen"></td><td class="yen">55,000</td></tr>
+          <tr><td>Ⅲ 販売費及び一般管理費（広告宣伝費 <span class="badge badge-expense">[費]</span>）</td><td class="yen"></td><td class="yen">5,000</td></tr>
+          <tr class="fs-total-row"><td>当期純利益</td><td class="yen"></td><td class="yen">50,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">最重要の法則：B/S等式とP/Lとのつながり</div>
+      <ul>
+        <li><strong>貸借対照表等式：</strong> <code>資産 ＝ 負債 ＋ 純資産</code>（左側合計 130,000円 ＝ 右側合計 30,000＋100,000＝130,000円）</li>
+        <li><strong>利益のつながり：</strong> 損益計算書で計算した<strong>当期純利益 50,000円</strong>（収益 95,000 − 費用 45,000）は、そのまま貸借対照表の<strong>純資産（繰越利益剰余金）</strong>を増やします！</li>
+      </ul>
+    </div>
+
+    <h2>2. 5要素と「ホームポジション」の絶対ルール</h2>
+    <p>
+      簿記では、記録の左側を<strong>借方（かりかた）</strong>、右側を<strong>貸方（かしかた）</strong>と呼びます。
+      「借りる」「貸す」という日本語の意味は気にせず、<strong>「借方＝左側」「貸方＝右側」という単なる位置の名前</strong>だと割り切ってください！
+      そして、5要素が「増えたとき」に書く場所（<strong>ホームポジション</strong>）は、さきほどのB/SとP/Lの配置そのものです。
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="簿記の5要素ホームポジション図">
+        <!-- Left column header -->
+        <rect x="30" y="20" width="320" height="32" rx="5" fill="#1E3A8A"/>
+        <text x="190" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">左側：借方（かりかた）がホーム</text>
+
+        <!-- Right column header -->
+        <rect x="370" y="20" width="320" height="32" rx="5" fill="#1E3A8A"/>
+        <text x="530" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">右側：貸方（かしかた）がホーム</text>
+
+        <!-- Center divider -->
+        <line x1="360" y1="20" x2="360" y2="245" stroke="#1E293B" stroke-width="2.5"/>
+
+        <!-- Asset -->
+        <rect x="30" y="64" width="320" height="82" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="190" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">資産 [資]（B/S）</text>
+        <text x="190" y="112" text-anchor="middle" font-size="10.5" fill="#1E293B">増えたら ← 借方（左） ／ 減ったら → 貸方（右）</text>
+        <text x="190" y="132" text-anchor="middle" font-size="9.5" fill="#475569">例：現金、普通預金、売掛金、商品、備品、建物</text>
+
+        <!-- Expense -->
+        <rect x="30" y="158" width="320" height="82" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="190" y="184" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">費用 [費]（P/L）</text>
+        <text x="190" y="206" text-anchor="middle" font-size="10.5" fill="#1E293B">発生したら ← 借方（左） ／ 取消・減 → 貸方（右）</text>
+        <text x="190" y="226" text-anchor="middle" font-size="9.5" fill="#475569">例：仕入、給料、支払家賃、広告宣伝費、支払利息</text>
+
+        <!-- Liability -->
+        <rect x="370" y="64" width="320" height="54" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+        <text x="530" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">負債 [負]（B/S）</text>
+        <text x="530" y="105" text-anchor="middle" font-size="10" fill="#1E293B">増 → 貸方（右） ／ 減 → 借方（左）　例：買掛金、借入金</text>
+
+        <!-- Equity -->
+        <rect x="370" y="126" width="320" height="54" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+        <text x="530" y="147" text-anchor="middle" font-size="13" font-weight="800" fill="#7C3AED">純資産 [純]（B/S）</text>
+        <text x="530" y="167" text-anchor="middle" font-size="10" fill="#1E293B">増 → 貸方（右） ／ 減 → 借方（左）　例：資本金、繰越利益剰余金</text>
+
+        <!-- Revenue -->
+        <rect x="370" y="188" width="320" height="52" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="530" y="209" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">収益 [収]（P/L）</text>
+        <text x="530" y="229" text-anchor="middle" font-size="10" fill="#1E293B">発生 → 貸方（右） ／ 取消 → 借方（左）　例：売上、受取利息</text>
+      </svg>
+      <div class="svg-diagram-caption">図1-1：5要素のホームポジション（増えるときはホーム側、減るときは逆側！）</div>
+    </div>
+
+    <h2>3. 「簿記上の取引」と仕訳の3ステップ</h2>
+    <p>
+      日常でいう「取引」と、簿記で記録する「簿記上の取引」には少し違いがあります。
+      <strong>簿記上の取引とは、「資産・負債・純資産・収益・費用のいずれかが増減する出来事」</strong>を指します。
+    </p>
+    <ul>
+      <li><strong>簿記上の取引になる例：</strong> 商品を売った、現金を借りた、火災で備品が燃えた（資産が減る！）、給料を払った</li>
+      <li><strong>簿記上の取引にならない例：</strong> 商品100,000円を注文しただけ（まだ納品も支払いもない）、店員を時給1,100円で採用しただけ、家賃の値上げを契約しただけ</li>
+    </ul>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題1-1：3ステップで仕訳を作る（タピ☆ラボの準備）</div>
+      <div class="example-card-body">
+        <p><strong>取引：</strong> クラスから元手50,000円を集めて出資とし、さらに生徒会から30,000円を借りて、合計80,000円を現金で受け取った。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 出てきた要素を見抜く：</span> 「現金（資産 <span class="badge badge-asset">[資]</span>）」「資本金（純資産 <span class="badge badge-equity">[純]</span>）」「短期借入金（負債 <span class="badge badge-liability">[負]</span>）」の3つ。</li>
+          <li><span class="step-label">Step 2 増えたか減ったか判定する：</span> 現金が80,000円増えた。資本金が50,000円増えた。短期借入金が30,000円増えた。</li>
+          <li><span class="step-label">Step 3 ホームポジションに配置する：</span> 資産の増加は<strong>借方（左）</strong>、純資産と負債の増加は<strong>貸方（右）</strong>！</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">仕訳1-1：出資と借入（複合仕訳）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">80,000</td>
+            <td>資本金 <span class="badge badge-equity">[純]</span></td>
+            <td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="yen"></td>
+            <td>短期借入金 <span class="badge badge-liability">[負]</span></td>
+            <td class="yen">30,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td>
+            <td class="yen">80,000</td>
+            <td>貸方合計</td>
+            <td class="yen">80,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>チェック：</strong> 借方合計 80,000円 ＝ 貸方合計（50,000＋30,000＝80,000円）。1行に2つ以上の科目が入る仕訳を「複合仕訳」と呼びます。</div>
+    </div>
+
+    <p>続けて、タピ☆ラボの残りの取引も仕訳で確認しましょう。</p>
+
+    <div class="journal-entry">
+      <div class="je-header">仕訳1-2：材料の仕入・ミキサー購入・売上・チラシ代</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>仕入 <span class="badge badge-expense">[費]</span></td>
+            <td class="yen">40,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">40,000</td>
+          </tr>
+          <tr>
+            <td>備品 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">25,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">25,000</td>
+          </tr>
+          <tr>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">95,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td>
+            <td class="yen">95,000</td>
+          </tr>
+          <tr>
+            <td>広告宣伝費 <span class="badge badge-expense">[費]</span></td>
+            <td class="yen">5,000</td>
+            <td>現金 <span class="badge badge-asset">[資]</span></td>
+            <td class="yen">5,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>ポイント：</strong> ミキサーのように長く使う道具は費用ではなく<strong>備品 <span class="badge badge-asset">[資]</span></strong>（資産）に、現金を払ったときはホームポジションの逆側（貸方）に書きます。</div>
+    </div>
+
+    <h2>4. 総勘定元帳（T勘定）への転記と締切り</h2>
+    <p>
+      毎日の取引を日付順に書いたノートを<strong>仕訳帳</strong>、そしてそれを「現金ページ」「売上ページ」のように科目ごとに集計し直したノートを<strong>総勘定元帳（そうかんじょうもとちょう）</strong>といいます。
+      総勘定元帳を簡略化したものが、試験でも毎日使う<strong>T勘定（ティーかんじょう）</strong>です。
+    </p>
+    <ul>
+      <li><strong>転記のルール：</strong> 仕訳の<strong>借方</strong>にある科目はT勘定の<strong>借方（左側）</strong>に、仕訳の<strong>貸方</strong>にある科目はT勘定の<strong>貸方（右側）</strong>に金額を移し、相手科目名を書きます（相手科目が2つ以上のときは「<strong>諸口</strong>（しょくち）」と書きます）。</li>
+      <li><strong>締切りのルール：</strong> 決算日（または月末）には、資産・負債・純資産のT勘定の少ない方に差額を<strong>次期繰越</strong>と書いて左右を一致させ、二重線（<code>tr.t-total</code>）で締め切ります。翌期の初日には逆側に<strong>前期繰越</strong>を書きます。</li>
+    </ul>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">現金 <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>日付</th><th>相手科目</th><th>金額</th>
+              <th>日付</th><th>相手科目</th><th>金額</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">10/1</td><td>諸口</td><td class="yen">80,000</td>
+              <td class="t-date">10/5</td><td>仕入</td><td class="yen">40,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">10/25</td><td>売上</td><td class="yen">95,000</td>
+              <td class="t-date">10/6</td><td>備品</td><td class="yen">25,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">10/15</td><td>広告宣伝費</td><td class="yen">5,000</td>
+            </tr>
+            <tr>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+              <td class="t-date">10/31</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">105,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">175,000</td>
+              <td></td><td>合計</td><td class="yen">175,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">短期借入金 <span class="badge badge-liability">[負]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>日付</th><th>相手科目</th><th>金額</th>
+              <th>日付</th><th>相手科目</th><th>金額</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">10/31</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">30,000</td>
+              <td class="t-date">10/1</td><td>現金</td><td class="yen">30,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">30,000</td>
+              <td></td><td>合計</td><td class="yen">30,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>5. 簿記一巡（いちじゅん）の全体フロー</h2>
+    <p>
+      1年間の簿記の作業は、毎年同じサイクルをぐるっと1周します。これを<strong>簿記一巡の手続</strong>といいます。Part 1（第1章〜第6章）は、このサイクルを最初から最後まで1人で回せるようになることがゴールです！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="簿記一巡の手続フロー図">
+        <defs>
+          <marker id="b1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">簿記一巡の5ステップ（第1章〜第6章の全体マップ）</text>
+
+        <!-- Step 1 -->
+        <rect x="20" y="55" width="118" height="72" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="79" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">① 取引の発生</text>
+        <text x="79" y="96" text-anchor="middle" font-size="9.5" fill="#1E293B">期中取引を</text>
+        <text x="79" y="111" text-anchor="middle" font-size="9.5" fill="#1E293B">仕訳帳へ記入</text>
+
+        <!-- Step 2 -->
+        <rect x="160" y="55" width="118" height="72" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="219" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">② 元帳への転記</text>
+        <text x="219" y="96" text-anchor="middle" font-size="9.5" fill="#1E293B">総勘定元帳</text>
+        <text x="219" y="111" text-anchor="middle" font-size="9.5" fill="#1E293B">（T勘定）に集計</text>
+
+        <!-- Step 3 -->
+        <rect x="300" y="55" width="118" height="72" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="359" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">③ 試算表の作成</text>
+        <text x="359" y="96" text-anchor="middle" font-size="9.5" fill="#1E293B">転記ミスがないか</text>
+        <text x="359" y="111" text-anchor="middle" font-size="9.5" fill="#1E293B">借方＝貸方を検証</text>
+
+        <!-- Step 4 -->
+        <rect x="440" y="55" width="118" height="72" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="499" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">④ 決算整理</text>
+        <text x="499" y="96" text-anchor="middle" font-size="9.5" fill="#1E293B">精算表を使い</text>
+        <text x="499" y="111" text-anchor="middle" font-size="9.5" fill="#1E293B">正しい利益へ修正</text>
+
+        <!-- Step 5 -->
+        <rect x="580" y="55" width="120" height="72" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+        <text x="640" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">⑤ 財務諸表・締切</text>
+        <text x="640" y="96" text-anchor="middle" font-size="9.5" fill="#1E293B">P/L・B/Sを作成し</text>
+        <text x="640" y="111" text-anchor="middle" font-size="9.5" fill="#1E293B">帳簿を締め切る</text>
+
+        <!-- Arrows -->
+        <line x1="138" y1="91" x2="156" y2="91" stroke="#1E293B" stroke-width="1.8" marker-end="url(#b1-arrow)"/>
+        <line x1="278" y1="91" x2="296" y2="91" stroke="#1E293B" stroke-width="1.8" marker-end="url(#b1-arrow)"/>
+        <line x1="418" y1="91" x2="436" y2="91" stroke="#1E293B" stroke-width="1.8" marker-end="url(#b1-arrow)"/>
+        <line x1="558" y1="91" x2="576" y2="91" stroke="#1E293B" stroke-width="1.8" marker-end="url(#b1-arrow)"/>
+
+        <text x="150" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">第1〜4章：毎日の記録（期中手続）</text>
+        <text x="515" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">第5〜6章：年1回のまとめ（決算手続）</text>
+      </svg>
+      <div class="svg-diagram-caption">図1-2：簿記一巡の全体フロー（第1章〜第6章のつながり）</div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>「借方＝借りた」「貸方＝貸した」ではない！</strong> 「現金を借りた」のに、現金（資産の増加）は借方、借入金（負債の増加）は貸方に書きます。漢字の意味で覚えると必ず混乱するので、図1-1のホームポジションだけで判断してください。</li>
+        <li><strong>「注文した」「採用した」「契約した」だけの日は仕訳なし！</strong> 取引額が書いてあっても、実際に商品を受け取ったりお金をやり取りしたりしていなければ、仕訳は「なし（記録しない）」になります。</li>
+      </ul>
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第1章 1ページまとめカード</div>
+      <ul>
+        <li><strong>2つの財務諸表：</strong> <strong>B/S</strong>（資産＝負債＋純資産／一時点の財政状態）と <strong>P/L</strong>（収益−費用＝当期純利益／一定期間の経営成績）。</li>
+        <li><strong>ホームポジション：</strong> 左（借方）＝<code>[資]</code>資産・<code>[費]</code>費用 ／ 右（貸方）＝<code>[負]</code>負債・<code>[純]</code>純資産・<code>[収]</code>収益。増えたらホーム、減ったら逆！</li>
+        <li><strong>仕訳の絶対ルール：</strong> どんな取引でも必ず <strong>借方金額合計 ＝ 貸方金額合計</strong> になる。</li>
+        <li><strong>T勘定の転記と締切り：</strong> 仕訳の左はTの左へ、右はTの右へ相手科目とともに転記。相手が2つ以上なら「諸口」。月末・決算では「次期繰越」でバランスさせ二重線で締め切る。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第1章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：簿記上の取引の判定</div>
+        <p>次の(1)〜(4)のうち、簿記上の取引に<strong>該当するもの</strong>には「○」、<strong>該当しないもの</strong>には「×」を答え、該当するものはその理由（どの5要素が増減するか）を答えなさい。</p>
+        <ol>
+          <li>取引先から商品150,000円を注文する契約書を交わした。</li>
+          <li>台風により、保管していた商品80,000円が水没して販売不能になった。</li>
+          <li>高校の先輩を時給1,200円でアルバイトとして採用することを決めた。</li>
+          <li>銀行から現金200,000円を借り入れた。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：5要素のホームポジション仕訳（連続5問）</div>
+        <p>次の(1)〜(5)の取引について仕訳を示しなさい（勘定科目には `[資]` `[負]` `[純]` `[収]` `[費]` の区別を意識すること）。</p>
+        <ol>
+          <li>株式会社を設立し、出資者から現金500,000円の払込みを受け、全額を資本金とした。</li>
+          <li>商品120,000円を仕入れ、代金は掛けとした（買掛金）。</li>
+          <li>商品180,000円を売り上げ、代金のうち80,000円は現金で受け取り、残額は掛けとした（売掛金）。</li>
+          <li>店舗の家賃35,000円と水道光熱費12,000円を現金で支払った。</li>
+          <li>銀行から長期借入金300,000円を借り入れ、現金で受け取った。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：T勘定への転記と締切り</div>
+        <p>
+          問題2の(1)〜(5)の取引をすべて行ったあとの<strong>「現金」のT勘定</strong>を作成し、4月30日（月末）の「次期繰越」を記入して二重線で締め切りなさい（日付は順に4/1, 4/5, 4/10, 4/20, 4/25とする）。
+        </p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題4：B/S等式とP/Lのつながり計算</div>
+        <p>次の資料から、(1) 期末純資産、(2) 当期純利益（または当期純損失）、(3) 当期の費用合計 を求めなさい。</p>
+        <ul>
+          <li>期首の純資産（資本金）：400,000円</li>
+          <li>期末の資産合計：850,000円 ／ 期末の負債合計：320,000円</li>
+          <li>当期の収益合計：650,000円（当期の増資・配当はなし）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第1章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：簿記上の取引の判定</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>(1) ×（該当しない）：</strong> 注文・契約をしただけでは資産も負債も増減していません。</li>
+            <li><strong>(2) ○（該当する）：</strong> 台風という自然現象でも、商品（資産）が減少し損失（費用）が発生しているため簿記上の取引になります。</li>
+            <li><strong>(3) ×（該当しない）：</strong> 採用を決めただけではまだ労働の対価（給料）が発生していません。</li>
+            <li><strong>(4) ○（該当する）：</strong> 現金（資産）が増え、借入金（負債）が増えています。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：5要素のホームポジション仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">解答2：(1)〜(5)の仕訳</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>(1) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+                  <td>資本金 <span class="badge badge-equity">[純]</span></td><td class="yen">500,000</td>
+                </tr>
+                <tr>
+                  <td>(2) 仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">120,000</td>
+                </tr>
+                <tr>
+                  <td>(3) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">80,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">180,000</td>
+                </tr>
+                <tr>
+                  <td>　　売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(4) 支払家賃 <span class="badge badge-expense">[費]</span></td><td class="yen">35,000</td>
+                  <td>現金 <span class="badge badge-asset">[資]</span></td><td class="yen">47,000</td>
+                </tr>
+                <tr>
+                  <td>　　水道光熱費 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(5) 現金 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td>
+                  <td>長期借入金 <span class="badge badge-liability">[負]</span></td><td class="yen">300,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer"><strong>解説：</strong> (3)の売掛金＝180,000−80,000＝100,000円。(4)の現金減少＝35,000＋12,000＝47,000円。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：T勘定への転記と締切り</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="t-account">
+            <div class="t-account-title">現金 <span class="badge badge-asset">[資]</span></div>
+            <table>
+              <colgroup>
+                <col class="col-date"><col class="col-item"><col class="col-amt">
+                <col class="col-date"><col class="col-item"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>日付</th><th>相手科目</th><th>金額</th>
+                  <th>日付</th><th>相手科目</th><th>金額</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="t-date">4/1</td><td>資本金</td><td class="yen">500,000</td>
+                  <td class="t-date">4/20</td><td>諸口</td><td class="yen">47,000</td>
+                </tr>
+                <tr>
+                  <td class="t-date">4/10</td><td>売上</td><td class="yen">80,000</td>
+                  <td class="t-date">4/30</td><td class="t-carryover">次期繰越</td><td class="yen t-carryover">833,000</td>
+                </tr>
+                <tr>
+                  <td class="t-date">4/25</td><td>長期借入金</td><td class="yen">300,000</td>
+                  <td class="t-date"></td><td></td><td class="yen"></td>
+                </tr>
+                <tr class="t-total">
+                  <td></td><td>合計</td><td class="yen">880,000</td>
+                  <td></td><td>合計</td><td class="yen">880,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>解説：</strong> 4/20の相手科目は支払家賃と水道光熱費の2つなので「諸口」と記入します。借方合計880,000 − 貸方47,000 ＝ <strong>833,000円</strong> が次期繰越となります。</p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答4：B/S等式とP/Lのつながり計算</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>(1) 期末純資産：</strong> 資産 850,000 − 負債 320,000 ＝ <strong>530,000円</strong></li>
+            <li><strong>(2) 当期純利益：</strong> 期末純資産 530,000 − 期首純資産 400,000 ＝ <strong>130,000円</strong>（純資産が増えた分＝当期の儲け！）</li>
+            <li><strong>(3) 当期の費用合計：</strong> 収益 650,000 − 当期純利益 130,000 ＝ <strong>520,000円</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="chapter-nav screen-only" style="margin-top: 18px;">
+      <a href="00_guide.html">← 第0章：合格ガイド</a>
+      <a href="../index.html">目次ポータル</a>
+      <a href="02_cash_merchandise.html">第2章：現金・預金と商品売買 →</a>
+    </nav>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

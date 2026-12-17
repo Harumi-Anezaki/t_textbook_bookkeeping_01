@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第20章 個別原価計算と単純総合原価計算 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="19_ind_overhead_dept.html">← 前の章（第19章）</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="20_ind_job_simple_process">この章を学習完了にする</button>
+      <a href="21_ind_process_advanced.html">次の章（第21章） →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 4：2級工業簿記①</span>
+        <span class="bridge-badge">工簿ステップ3：オーダーメイド vs 大量生産</span>
+        <span class="study-time">目安学習時間：75分</span>
+        <span class="cbt-tag">CBT第4問(2) 最頻出</span>
+      </div>
+      <h1>第20章：個別原価計算と単純総合原価計算</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>個別原価計算の仕組み（製造指図書別原価計算表）と仕損費（補修指図書・全部仕損）・作業くずの処理ができる</li>
+          <li>単純総合原価計算の仕組み（直接材料費と加工費の2ボックス図）と完成品換算量を理解できる</li>
+          <li>平均法と先入先出法の違いを2×2ボックス図（`.cost-box`）を使って正確に計算できる</li>
+          <li>追加材料の投入タイミング（始点投入・工程途中投入・平均的投入）の違いを判定できる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：特注ケース（個別）と定番クリアケース（総合）</div>
+      <p>
+        ミユのスマホケース工房では、2つの注文スタイルでケースを作っています。
+        1つは、お客さんのペット写真や名前を入れる<strong>「完全オーダーメイドの特注ケース（個別原価計算）」</strong>。こちらは注文書（製造指図書 #101, #102…）ごとにコストを集計します。
+      </p>
+      <p>
+        もう1つは、ネットショップの看板商品である<strong>「定番クリアケース（単純総合原価計算）」</strong>。毎月1,000個近くをラインで一斉に大量生産するため、1個ずつタグをつけるのではなく、「1か月の総コスト ÷ 作った個数」で平均単価を出します。ただし、月末に「半分だけ作りかけのケース」が残っていたらどう分けるかが勝負です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 個別原価計算と製造指図書別原価計算表</h2>
+    <p>
+      特注品（注文住宅、造船、大型機械、特注デザイン品など）のように、製品ごとに仕様やコストがまったく異なる場合に使うのが<strong>個別原価計算</strong>です。
+      注文ごとに発行する作業命令書を<strong>製造指図書</strong>と呼び、<strong>製造指図書別原価計算表</strong>に「直接材料費・直接労務費・直接経費・製造間接費」を集計します。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表20-1：製造指図書別原価計算表（スマホケース工房 特注部門）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>指図書No.</th><th>状態（月末時点）</th><th>前月繰越</th><th>直接材料費</th><th>直接労務費</th><th>製造間接費</th><th>合計原価</th><th>月末の行き先</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">#101</td><td style="text-align:center;">完成・引渡済</td>
+            <td class="yen">40,000</td><td class="yen">120,000</td><td class="yen">90,000</td><td class="yen">60,000</td><td class="yen"><strong>310,000</strong></td><td><code>売上原価</code> <span class="badge badge-expense">[費]</span></td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">#102</td><td style="text-align:center;">完成・在庫</td>
+            <td class="yen">0</td><td class="yen">150,000</td><td class="yen">100,000</td><td class="yen">80,000</td><td class="yen"><strong>330,000</strong></td><td><code>製品</code> <span class="badge badge-asset">[資]</span>（月末残）</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">#103</td><td style="text-align:center;">仕掛中（未完成）</td>
+            <td class="yen">0</td><td class="yen">80,000</td><td class="yen">50,000</td><td class="yen">40,000</td><td class="yen"><strong>170,000</strong></td><td><code>仕掛品</code> <span class="badge badge-asset">[資]</span>（月末残）</td>
+          </tr>
+          <tr class="ledger-total">
+            <td colspan="2" style="text-align:center;">合計</td>
+            <td class="yen">40,000</td><td class="yen">350,000</td><td class="yen">240,000</td><td class="yen">180,000</td><td class="yen">810,000</td><td>完成計 640,000／仕掛 170,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>個別原価計算の「仕損費」と「作業くず」の処理</h3>
+    <p>オーダーメイドの製造途中でミス（仕損）が出たり、切り抜きクズ（作業くず）が出たりしたときは、次のように処理します。</p>
+    <ul>
+      <li><strong>一部仕損（補修指図書の発行）：</strong> 一部の手直しで直る場合、手直し用の<strong>補修指図書</strong>を発行します。補修にかかった原価は一度 <code>仕損費</code> <span class="badge badge-expense">[費]</span> に集計し、原因が特定の指図書にある場合は<strong>元の指図書の直接経費</strong>（<code>仕掛品</code>）として賦課します。（※全体的な不可抗力などなら <code>製造間接費</code> へ）。</li>
+      <li><strong>全部仕損（やり直し）：</strong> 製品全体が使い物にならなくなり新指図書で作り直す場合、旧指図書にかかった原価から仕損品評価額（<code>貯蔵品</code>）を引いた残りを <code>仕損費</code> とし、新指図書の直接経費として賦課します。</li>
+      <li><strong>作業くず：</strong> 加工時に出た端材や金属くず等に売却価値（評価額）がある場合、<code>貯蔵品</code> <span class="badge badge-asset">[資]</span> に計上し、発生元の指図書（<code>仕掛品</code>）の<strong>直接材料費から控除</strong>します（どの指図書から出たか不明なら <code>製造間接費</code> から控除）。</li>
+    </ul>
+
+    <div class="journal-entry">
+      <div class="je-header">例題：補修指図書による仕損費（20,000円）と作業くず（5,000円）の仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>① 仕掛品（#101に直接賦課） <span class="badge badge-asset">[資]</span></td><td class="yen">20,000</td>
+            <td>仕損費 <span class="badge badge-expense">[費]</span></td><td class="yen">20,000</td>
+          </tr>
+          <tr>
+            <td>② 貯蔵品（作業くず評価額） <span class="badge badge-asset">[資]</span></td><td class="yen">5,000</td>
+            <td>仕掛品（#102材料費控除） <span class="badge badge-asset">[資]</span></td><td class="yen">5,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">25,000</td>
+            <td>貸方合計</td><td class="yen">25,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>ポイント：</strong> 仕損費は「追加コストなので足す（仕掛品の借方）」、作業くずは「材料の回収なので引く（仕掛品の貸方）」とイメージすると迷いません！
+      </div>
+    </div>
+
+    <h2>2. 単純総合原価計算と「完成品換算量」の考え方</h2>
+    <p>
+      定番クリアケースのように同じ規格の製品を連続で大量生産する場合に使うのが<strong>総合原価計算</strong>です。
+      最大のルールは、製造原価を<strong>① 直接材料費</strong>と<strong>② 加工費（直接労務費＋直接経費＋製造間接費）</strong>の<strong>2つのグループ</strong>に分けて別々にボックス図を作ることです！
+    </p>
+    <ul>
+      <li><strong>なぜ2つに分けるの？</strong><br>
+        材料は作業スタート時に1個分まるごと投入（<strong>始点投入</strong>）されますが、加工費（組み立て時間・電気代など）は作業が進むにつれて徐々にかかります。
+        そのため、月末に「半分（進捗度50%）しかできていないケースが200個」あるとき、材料費は200個分かかっていますが、加工費は <code>200個 × 50% ＝ 100個分</code> しかかかっていません！この「完成品何個分に相当するか」を<strong>完成品換算量</strong>といいます。</li>
+    </ul>
+
+    <h2>3. 平均法 vs 先入先出法の完全比較（2×2ボックス図）</h2>
+    <p>
+      月末仕掛品にいくら原価を残し、完成品にいくら原価を振り替えるかの計算方法には<strong>平均法</strong>と<strong>先入先出法</strong>の2つがあります。同じデータで両方のボックス図（<code>.cost-box</code>）を見比べてみましょう！
+    </p>
+    <p><strong>【共通データ（定番クリアケース）】</strong><br>
+      ・月初仕掛品：200個（加工進捗度 50% → 加工換算 100個）／ 直接材料費 56,000円、加工費 49,000円<br>
+      ・当月投入：800個 ／ 直接材料費（始点投入）244,000円、加工費 240,000円<br>
+      ・完成品：750個（100%） ／ 月末仕掛品：250個（加工進捗度 40% → 加工換算 100個）
+    </p>
+
+    <h3>パターンA：平均法（月初と当月を全部混ぜて平均単価を出す）</h3>
+    <div class="cost-box-grid">
+      <div class="cost-box">
+        <div class="cost-box-title">直接材料費ボックス（始点投入・平均法）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(200)</span></span><span>56,000円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入</div>
+              <div class="cost-cell-metrics"><span>800個 <span class="cost-cell-eq">(800)</span></span><span>244,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（@300円）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>225,000円</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（@300円）</div>
+              <div class="cost-cell-metrics"><span>250個 <span class="cost-cell-eq">(250)</span></span><span>75,000円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>借方計 1,000個</span><span>300,000円</span></div>
+          <div><span>貸方計 1,000個</span><span>300,000円</span></div>
+        </div>
+      </div>
+
+      <div class="cost-box">
+        <div class="cost-box-title">加工費ボックス（進捗度考慮・平均法）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品（50%）</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(100)</span></span><span>49,000円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入（差引750）</div>
+              <div class="cost-cell-metrics"><span>800個 <span class="cost-cell-eq">(750)</span></span><span>240,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（@340円）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>255,000円</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（40%,@340）</div>
+              <div class="cost-cell-metrics"><span>250個 <span class="cost-cell-eq">(100)</span></span><span>34,000円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>換算計 (850)</span><span>289,000円</span></div>
+          <div><span>換算計 (850)</span><span>289,000円</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:9.3pt;">
+      <strong>平均法の計算式：</strong>
+      直接材料費平均単価 ＝ 300,000円 ÷ 1,000個 ＝ @300円 ／ 加工費平均単価 ＝ 289,000円 ÷ (850) ＝ @340円。<br>
+      → <strong>月末仕掛品原価</strong> ＝ 75,000 ＋ 34,000 ＝ <strong>109,000円</strong>、<strong>完成品原価</strong> ＝ 225,000 ＋ 255,000 ＝ <strong>480,000円</strong>（完成品単位原価 640円/個）。
+    </p>
+
+    <h3>パターンB：先入先出法（月初は全部完成品へ！月末は当月投入分だけで単価計算）</h3>
+    <div class="cost-box-grid">
+      <div class="cost-box">
+        <div class="cost-box-title">直接材料費ボックス（始点投入・先入先出法）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品（→完成へ）</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(200)</span></span><span>56,000円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入（@305円）</div>
+              <div class="cost-cell-metrics"><span>800個 <span class="cost-cell-eq">(800)</span></span><span>244,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（月初＋550×305）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>223,750円</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（@305円）</div>
+              <div class="cost-cell-metrics"><span>250個 <span class="cost-cell-eq">(250)</span></span><span>76,250円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>借方計 1,000個</span><span>300,000円</span></div>
+          <div><span>貸方計 1,000個</span><span>300,000円</span></div>
+        </div>
+      </div>
+
+      <div class="cost-box">
+        <div class="cost-box-title">加工費ボックス（進捗度考慮・先入先出法）</div>
+        <div class="cost-box-body">
+          <div class="cost-box-side cost-box-side-in">
+            <div class="cost-box-cell is-begin">
+              <div class="cost-cell-label">月初仕掛品（50%→完成）</div>
+              <div class="cost-cell-metrics"><span>200個 <span class="cost-cell-eq">(100)</span></span><span>49,000円</span></div>
+            </div>
+            <div class="cost-box-cell">
+              <div class="cost-cell-label">当月投入（@320円）</div>
+              <div class="cost-cell-metrics"><span>800個 <span class="cost-cell-eq">(750)</span></span><span>240,000円</span></div>
+            </div>
+          </div>
+          <div class="cost-box-side">
+            <div class="cost-box-cell is-complete">
+              <div class="cost-cell-label">完成品（月初＋650×320）</div>
+              <div class="cost-cell-metrics"><span>750個 <span class="cost-cell-eq">(750)</span></span><span>257,000円</span></div>
+            </div>
+            <div class="cost-box-cell is-end">
+              <div class="cost-cell-label">月末仕掛品（40%,@320）</div>
+              <div class="cost-cell-metrics"><span>250個 <span class="cost-cell-eq">(100)</span></span><span>32,000円</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cost-box-footer">
+          <div><span>換算計 (850)</span><span>289,000円</span></div>
+          <div><span>換算計 (850)</span><span>289,000円</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:9.3pt;">
+      <strong>先入先出法の速算ワザ：</strong>
+      まず<strong>当月投入単価</strong>を出す！
+      直接材料費 ＝ 244,000円 ÷ 800個 ＝ @305円 → 月末 250 × 305 ＝ <strong>76,250円</strong> → 完成品 ＝ 300,000 − 76,250 ＝ <strong>223,750円</strong>。<br>
+      加工費 ＝ 240,000円 ÷ (750) ＝ @320円 → 月末 (100) × 320 ＝ <strong>32,000円</strong> → 完成品 ＝ 289,000 − 32,000 ＝ <strong>257,000円</strong>。<br>
+      → <strong>月末仕掛品原価</strong> ＝ 76,250 ＋ 32,000 ＝ <strong>108,250円</strong>、<strong>完成品原価</strong> ＝ 223,750 ＋ 257,000 ＝ <strong>480,750円</strong>！
+    </p>
+
+    <h2>4. 材料の追加投入（始点投入 vs 工程途中投入 vs 平均的投入）</h2>
+    <p>
+      これまでは材料が「始点投入」のケースを見ましたが、2級では「工程の途中で部品を追加する」問題も頻出です。追加材料の投入タイミングで、月末仕掛品が材料費を負担するかどうかが劇的に変わります！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表20-2：追加材料の投入パターン別・計算ルール比較</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">投入タイミング</th>
+            <th style="width:38%;">月末仕掛品の取り扱い</th>
+            <th style="width:40%;">例（完成400個・月末100個［進捗度50%］）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 始点投入</strong></td>
+            <td>スタート時に全量投入済み → <strong>数量（100%）</strong>で按分</td>
+            <td>完成 400個 ： 月末 100個 で按分</td>
+          </tr>
+          <tr>
+            <td><strong>② 工程の途中で投入</strong><br>（例：進捗度60%地点）</td>
+            <td>・月末進捗度 ＜ 投入点 → まだ未投入なので <strong>0個（完成品のみ負担）</strong><br>
+                ・月末進捗度 ≧ 投入点 → 通過済みなので <strong>数量（100%）</strong>で按分</td>
+            <td>月末50% ＜ 60% なので月末は <strong>0個</strong>！<br>追加材料費は<strong>全額が完成品（400個）の負担</strong>！<br>（※もし月末が70%なら400個：100個）</td>
+          </tr>
+          <tr>
+            <td><strong>③ 工程を通じて平均的（徐々）に投入</strong></td>
+            <td>加工の進み具合に比例して投入 → <strong>完成品換算量（数量×進捗度）</strong>で按分</td>
+            <td>完成 400個 ： 月末換算 (100×50%＝50個) で按分</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">基本例題20-1：工程途中投入を含む単純総合原価計算</div>
+      <div class="example-card-body">
+        <p>月初仕掛品はゼロ。当月投入400個、完成品300個、月末仕掛品100個（加工進捗度40%）。当月製造費用は、始点投入の材料Aが 80,000円、工程60%地点で投入する材料Bが 45,000円、加工費が 136,000円である。完成品原価と月末仕掛品原価を求めなさい。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 材料A（始点投入）：</span> 完成300個：月末100個（計400個）。<br>
+            単価 ＝ 80,000÷400 ＝ @200円 → 完成 <strong>60,000円</strong>、月末 <strong>20,000円</strong>。</li>
+          <li><span class="step-label">Step 2 材料B（60%地点投入）：</span> 月末進捗度40% ＜ 60% なので、月末仕掛品にはまだ投入されていない！<br>
+            → 月末 <strong>0円</strong>、完成品が全額負担 <strong>45,000円</strong>。</li>
+          <li><span class="step-label">Step 3 加工費（平均的投入）：</span> 換算量は完成300個：月末換算40個（100×40%）＝ 計340個。<br>
+            単価 ＝ 136,000÷340 ＝ @400円 → 完成 <strong>120,000円</strong>、月末 <strong>16,000円</strong>。<br>
+            よって、<strong>完成品原価</strong> ＝ 60k＋45k＋120k ＝ <strong>225,000円</strong>、<strong>月末仕掛品原価</strong> ＝ 20k＋0＋16k ＝ <strong>36,000円</strong>。</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ひっかけ注意・CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>ワナ① 先入先出法の加工費換算で「月初換算量」を引き忘れる：</strong> 当月投入の加工換算量は「完成品＋月末換算−月初換算」です。ボックスの左右（借方計＝貸方計）を必ず揃えてから引き算しましょう！</li>
+        <li><strong>ワナ② 途中投入材料で「投入点ちょうど（例：進捗度50%地点で月末50%）」：</strong> 「月末進捗度 ≧ 投入点」であれば<strong>投入済み</strong>と判定して100%分を負担させます（問題文に別途指示がある場合はそれに従う）。</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      総合原価計算で単価に端数が出たら、<strong>「月末仕掛品原価を先に計算（1円未満四捨五入等の指示に従う）し、合計額から月末仕掛品原価を引いて完成品原価を出す」</strong>のが鉄則です。こうすれば貸借の合計が1円もズレません！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第20章 1ページまとめカード</div>
+      <ul>
+        <li><strong>個別原価計算：</strong> 製造指図書ごとに集計。完成引渡→<code>売上原価</code>、完成在庫→<code>製品</code>、未完成→<code>仕掛品</code>。一部仕損（補修）は <code>仕損費</code> を経て直接賦課、作業くずは <code>貯蔵品</code> として <code>仕掛品</code> から控除。</li>
+        <li><strong>単純総合原価計算：</strong> 「直接材料費」と「加工費（換算量＝数量×進捗度）」の2ボックスで計算。</li>
+        <li><strong>平均法 vs 先入先出法：</strong> 平均法は「(月初金額＋当月金額)÷(月初＋当月数量)」、先入先出法は「当月金額÷当月数量」で単価を出して月末を計算し、総原価から月末を引いて完成品原価を求める。</li>
+        <li><strong>材料の投入タイミング：</strong> 始点＝数量100% ／ 途中＝投入点未満なら月末0円・以上なら100% ／ 平均的＝換算量。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第20章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：個別原価計算（製造指図書別集計・補修指図書・作業くず）</div>
+        <p>次の資料に基づき、製造指図書 #501、#502、#503 の原価を集計し、当月の(1) 売上原価、(2) 月末製品原価、(3) 月末仕掛品原価を求めなさい。</p>
+        <ul>
+          <li>前月繰越（月初仕掛品）：#502 のみ 50,000円（#501と#503は月初なし）。</li>
+          <li>当月製造費用：
+            <ul>
+              <li>#501（完成・引渡済）：直接材料費 180,000円、直接労務費 120,000円、製造間接費 80,000円</li>
+              <li>#502（完成・在庫）：直接材料費 140,000円、直接労務費 100,000円、製造間接費 70,000円</li>
+              <li>#503（月末未完成）：直接材料費 90,000円、直接労務費 60,000円、製造間接費 40,000円</li>
+            </ul>
+          </li>
+          <li>その他：#501の一部仕損のため補修指図書（#501-R）を発行し、直接材料費 12,000円・直接労務費 8,000円・製造間接費 5,000円（計 25,000円）が発生し、#501に賦課した。また、#502から発生した作業くず 6,000円（<code>貯蔵品</code>）を#502の直接材料費から控除する。</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：単純総合原価計算（平均法 vs 先入先出法）</div>
+        <p>次の生産データ・原価データに基づき、<strong>(1) 平均法</strong> および <strong>(2) 先入先出法</strong> によって、月末仕掛品原価と完成品原価を求めなさい（直接材料は始点投入）。</p>
+        <ul>
+          <li>月初仕掛品：100個（加工進捗度 50%）／ 直接材料費 27,000円、加工費 20,400円</li>
+          <li>当月投入：500個 ／ 直接材料費 105,000円、加工費 147,000円</li>
+          <li>完成品：480個 ／ 月末仕掛品：120個（加工進捗度 50%）</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：追加材料の投入タイミング（途中投入と平均的投入）</div>
+        <p>月初仕掛品はなし。当月投入 500個、完成品 350個、月末仕掛品 150個（加工進捗度 40%）。次の2つの追加材料について、それぞれ<strong>平均法（実質同じ）</strong>で完成品負担額と月末仕掛品負担額を求めなさい。</p>
+        <ol>
+          <li>材料X（150,000円）：工程の進捗度 <strong>70%地点</strong> で一斉に投入する。</li>
+          <li>材料Y（164,000円）：工程を通じて<strong>平均的（徐々）</strong>に投入する。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第20章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：個別原価計算</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>#501（完成・引渡済）：</strong> (180,000＋120,000＋80,000) ＋ 補修指図書仕損費 25,000 ＝ <strong>405,000円</strong> → (1) <strong>売上原価：405,000円</strong></li>
+            <li><strong>#502（完成・在庫）：</strong> 前月繰越 50,000 ＋ (140,000＋100,000＋70,000) − 作業くず 6,000 ＝ <strong>354,000円</strong> → (2) <strong>月末製品原価：354,000円</strong></li>
+            <li><strong>#503（月末未完成）：</strong> 90,000＋60,000＋40,000 ＝ <strong>190,000円</strong> → (3) <strong>月末仕掛品原価：190,000円</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：単純総合原価計算（平均法 vs 先入先出法）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>数量整理：</strong> 月初100（換算50）＋ 当月投入500（換算490）＝ 完成480 ＋ 月末120（換算60）。</p>
+          <p><strong>(1) 平均法：</strong></p>
+          <ul>
+            <li>直接材料費：132,000円 ÷ 600個 ＝ @220円 → 月末 120×220 ＝ <strong>26,400円</strong>、完成 480×220 ＝ <strong>105,600円</strong>。</li>
+            <li>加工費：167,400円 ÷ (540) ＝ @310円 → 月末 (60)×310 ＝ <strong>18,600円</strong>、完成 (480)×310 ＝ <strong>148,800円</strong>。</li>
+            <li><strong>合計：月末仕掛品原価 45,000円 ／ 完成品原価 254,400円</strong></li>
+          </ul>
+          <p><strong>(2) 先入先出法：</strong></p>
+          <ul>
+            <li>直接材料費：当月 105,000円 ÷ 500個 ＝ @210円 → 月末 120×210 ＝ <strong>25,200円</strong>、完成 132,000 − 25,200 ＝ <strong>106,800円</strong>。</li>
+            <li>加工費：当月 147,000円 ÷ (490) ＝ @300円 → 月末 (60)×300 ＝ <strong>18,000円</strong>、完成 167,400 − 18,000 ＝ <strong>149,400円</strong>。</li>
+            <li><strong>合計：月末仕掛品原価 43,200円 ／ 完成品原価 256,200円</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：追加材料の投入タイミング</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>(1) 材料X（70%地点投入）：</strong> 月末仕掛品の進捗度40% ＜ 70% なので、月末仕掛品にはまだ材料Xが投入されていません。<br>
+              → <strong>月末仕掛品負担額：0円 ／ 完成品負担額：150,000円</strong></li>
+            <li><strong>(2) 材料Y（平均的投入）：</strong> 完成品換算量で按分します。月末換算 ＝ 150個 × 40% ＝ 60個、合計換算 ＝ 350 ＋ 60 ＝ 410個。<br>
+              単価 ＝ 164,000円 ÷ 410個 ＝ @400円。<br>
+              → <strong>月末仕掛品負担額：24,000円</strong>（60×400） ／ <strong>完成品負担額：140,000円</strong>（350×400）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

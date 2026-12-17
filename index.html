@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゼロから合格！高校生のための日商簿記2級 独学テキスト＆問題集</title>
+  <link rel="stylesheet" href="assets/css/textbook.css">
+  <link rel="stylesheet" href="assets/css/print-landscape.css">
+  <style>
+    .master-pdf-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border: 1.5px solid #15803D;
+      border-left: 6px solid #15803D;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      background-color: #F0FDF4;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .master-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background-color: #15803D;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      font-size: 9pt;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .master-pdf-btn:hover {
+      background-color: #166534;
+    }
+    .chapter-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pdf-link {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #B91C1C !important;
+      background-color: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      padding: 1px 6px;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pdf-link:hover {
+      background-color: #FEE2E2;
+      text-decoration: underline;
+    }
+    .study-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .study-tips-grid .callout-box {
+      margin: 0;
+    }
+    @media (max-width: 640px) {
+      .study-tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="chapter-container">
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">完全独学シリーズ（全25章＋別冊4冊）</span>
+        <span class="bridge-badge">簿記知識ゼロ（3級未取得）→ 2級合格</span>
+        <span class="cbt-tag">CBT試験・統一筆記試験 両対応</span>
+      </div>
+      <h1>ゼロから合格！高校生のための日商簿記2級 完全独学テキスト</h1>
+      <p style="margin-bottom:0; color:#475569; font-size:9.5pt;">
+        高校生の身近なストーリー（文化祭・部活・アルバイト）からスタートし、3級基礎（Part 1）→ 2級商業簿記（Part 2〜3）→ 2級工業簿記（Part 4〜5）→ 直前ドリル＆模試（Workbook）までを体系的に学べる公式学習ポータルです。
+      </p>
+    </header>
+
+    <!-- 合本PDFダウンロードバナー -->
+    <section class="master-pdf-banner">
+      <div>
+        <div style="font-weight:800; font-size:10pt; color:#166534;">全29冊を1つにまとめた完全合本PDF</div>
+        <div style="font-size:8.6pt; color:#1E293B;">タブレット学習や一括印刷にはこちらが便利です（A4縦＋ワイド帳表はA4横自動切替）。</div>
+      </div>
+      <a class="master-pdf-btn" href="pdf/日商簿記2級_完全独学テキスト_合本版.pdf">合本版PDFを開く（全章収録）</a>
+    </section>
+
+    <!-- 学習進捗トラッカー -->
+    <section class="portal-progress-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>あなたの合格ロードマップ進捗：<span id="progress-count">0 / 29</span> 完了（<span id="progress-percent">0%</span>）</strong>
+        <div class="progress-controls screen-only" style="display:flex; gap:8px; align-items:center;">
+          <a href="specs/component-showcase.html" style="font-size:8.5pt; color:#1D4ED8; font-weight:700;">図解・帳表コンポーネント一覧</a>
+          <button type="button" id="reset-progress" class="answer-toggle" style="margin-top:0;">進捗をリセット</button>
+        </div>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div style="font-size:8.5pt; color:#475569;">
+        ※ チェック状態はこのブラウザに自動保存されます（<code>localStorage</code>）。各章ページの「この章を学習完了にする」ボタンとも連動します。
+      </div>
+    </section>
+
+    <!-- 使い方・印刷のコツ -->
+    <div class="study-tips-grid">
+      <div class="callout-box callout-tip">
+        <div class="callout-title">ブラウザ学習のコツ（HTML版）</div>
+        各章の演習問題のあとには「解答・解説を表示」ボタンがあります。まずは自力で電卓を叩いて考え、ボタンを押して答え合わせをしましょう（上の「すべての解答を表示」で一括開閉もできます）。
+      </div>
+      <div class="callout-box callout-cbt">
+        <div class="callout-title">自宅プリンタ・PDF印刷のコツ</div>
+        各行の <strong>PDF</strong> ボタンから単元別PDFを開けます。HTMLから直接印刷（<code>Ctrl+P</code>）する場合は、印刷設定で「背景のグラフィック」をONにすると、5要素カラーや図解がくっきり出力され、解答も自動で全展開されます。
+      </div>
+    </div>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">5要素カラー＆モノクロ対応バッジの見方</div>
+      本書ではすべての勘定科目に
+      <span class="badge badge-asset">[資] 資産</span>
+      <span class="badge badge-liability">[負] 負債</span>
+      <span class="badge badge-equity">[純] 純資産</span>
+      <span class="badge badge-revenue">[収] 収益</span>
+      <span class="badge badge-expense">[費] 費用</span>
+      のバッジを表示しています。A4で白黒印刷しても迷わず学習できます。
+    </div>
+
+    <div class="portal-part-grid">
+      <!-- Part 0 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 0：学習ガイド・合格ロードマップ</span>
+          <span data-part-counter="part0" style="font-size:8.5pt; color:#64748B;">0 / 1 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="00_guide" data-part="part0">
+              <a href="chapters/00_guide.html">第0章：高校生のための簿記2級 合格完全ガイド</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/00_guide.pdf">PDF</a>
+              <span class="study-time">30分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 1 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 1：簿記3級基礎（ゼロからの土台固め）</span>
+          <span data-part-counter="part1" style="font-size:8.5pt; color:#64748B;">0 / 6 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="01_boki_basics" data-part="part1">
+              <a href="chapters/01_boki_basics.html">第1章：簿記の基本と5要素・仕訳と転記</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/01_boki_basics.pdf">PDF</a>
+              <span class="study-time">50分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="02_cash_merchandise" data-part="part1">
+              <a href="chapters/02_cash_merchandise.html">第2章：現金・預金と商品売買（三分法・商品有高帳）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/02_cash_merchandise.pdf">PDF</a>
+              <span class="study-time">60分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="03_receivables_payables" data-part="part1">
+              <a href="chapters/03_receivables_payables.html">第3章：債権・債務・手形・貸倒引当金</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/03_receivables_payables.pdf">PDF</a>
+              <span class="study-time">60分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="04_fixed_assets_other" data-part="part1">
+              <a href="chapters/04_fixed_assets_other.html">第4章：有形固定資産・株式会社の資本・税金</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/04_fixed_assets_other.pdf">PDF</a>
+              <span class="study-time">60分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="05_trial_balance_adjustments" data-part="part1">
+              <a href="chapters/05_trial_balance_adjustments.html">第5章：試算表と決算整理（経過勘定・売上原価）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/05_trial_balance_adjustments.pdf">PDF</a>
+              <span class="study-time">65分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="06_worksheet_fs_3kyu" data-part="part1">
+              <a href="chapters/06_worksheet_fs_3kyu.html">第6章：精算表と3級財務諸表・帳簿の締切り</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/06_worksheet_fs_3kyu.pdf">PDF</a>
+              <span class="study-time">65分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 2 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 2：2級商業簿記①（期中取引・資産負債・純資産）</span>
+          <span data-part-counter="part2" style="font-size:8.5pt; color:#64748B;">0 / 6 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="07_com_cash_bank" data-part="part2">
+              <a href="chapters/07_com_cash_bank.html">第7章：現金預金（銀行勘定調整表・当座借越）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/07_com_cash_bank.pdf">PDF</a>
+              <span class="study-time">50分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="08_com_merchandise_revenue" data-part="part2">
+              <a href="chapters/08_com_merchandise_revenue.html">第8章：商品売買・収益認識会計基準</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/08_com_merchandise_revenue.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="09_com_notes_credit" data-part="part2">
+              <a href="chapters/09_com_notes_credit.html">第9章：手形取引・電子記録債権・クレジット・保証債務</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/09_com_notes_credit.pdf">PDF</a>
+              <span class="study-time">60分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="10_com_securities" data-part="part2">
+              <a href="chapters/10_com_securities.html">第10章：有価証券の4区分と償却原価法</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/10_com_securities.pdf">PDF</a>
+              <span class="study-time">70分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="11_com_fixed_assets_lease" data-part="part2">
+              <a href="chapters/11_com_fixed_assets_lease.html">第11章：固定資産（定率法・圧縮記帳・無形）とリース取引</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/11_com_fixed_assets_lease.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="12_com_fx_equity_tax" data-part="part2">
+              <a href="chapters/12_com_fx_equity_tax.html">第12章：外貨建取引・引当金・純資産・税金</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/12_com_fx_equity_tax.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 3 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 3：2級商業簿記②（決算・本支店・税効果・連結）</span>
+          <span data-part-counter="part3" style="font-size:8.5pt; color:#64748B;">0 / 4 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="13_com_branch_mfg" data-part="part3">
+              <a href="chapters/13_com_branch_mfg.html">第13章：本支店会計と製造業会計（商簿視点）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/13_com_branch_mfg.pdf">PDF</a>
+              <span class="study-time">70分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="14_com_tax_effect" data-part="part3">
+              <a href="chapters/14_com_tax_effect.html">第14章：税効果会計（一時差異・繰延税金資産/負債）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/14_com_tax_effect.pdf">PDF</a>
+              <span class="study-time">65分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="15_com_fs_ss" data-part="part3">
+              <a href="chapters/15_com_fs_ss.html">第15章：2級の決算手続・財務諸表（P/L・B/S・S/S）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/15_com_fs_ss.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="16_com_consolidation" data-part="part3">
+              <a href="chapters/16_com_consolidation.html">第16章：連結会計 完全攻略（資本連結・成果連結・連結精算表）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/16_com_consolidation.pdf">PDF</a>
+              <span class="study-time">95分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 4 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 4：2級工業簿記①（原価の流れ・費目別・個別/単純総合）</span>
+          <span data-part-counter="part4" style="font-size:8.5pt; color:#64748B;">0 / 4 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="17_ind_overview_flow" data-part="part4">
+              <a href="chapters/17_ind_overview_flow.html">第17章：工業簿記の全体像・原価の分類と勘定連絡</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/17_ind_overview_flow.pdf">PDF</a>
+              <span class="study-time">55分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="18_ind_elements" data-part="part4">
+              <a href="chapters/18_ind_elements.html">第18章：費目別計算（材料費・労務費・経費）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/18_ind_elements.pdf">PDF</a>
+              <span class="study-time">65分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="19_ind_overhead_dept" data-part="part4">
+              <a href="chapters/19_ind_overhead_dept.html">第19章：製造間接費の予定配賦と部門別計算</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/19_ind_overhead_dept.pdf">PDF</a>
+              <span class="study-time">70分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="20_ind_job_simple_process" data-part="part4">
+              <a href="chapters/20_ind_job_simple_process.html">第20章：個別原価計算と単純総合原価計算</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/20_ind_job_simple_process.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 5 -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Part 5：2級工業簿記②（応用総合・標準・直接/CVP・本社工場）</span>
+          <span data-part-counter="part5" style="font-size:8.5pt; color:#64748B;">0 / 4 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="21_ind_process_advanced" data-part="part5">
+              <a href="chapters/21_ind_process_advanced.html">第21章：総合原価計算の応用（仕損減損・工程別・組別・等級別）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/21_ind_process_advanced.pdf">PDF</a>
+              <span class="study-time">80分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="22_ind_standard_costing" data-part="part5">
+              <a href="chapters/22_ind_standard_costing.html">第22章：標準原価計算と原価差異分析</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/22_ind_standard_costing.pdf">PDF</a>
+              <span class="study-time">80分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="23_ind_direct_cvp" data-part="part5">
+              <a href="chapters/23_ind_direct_cvp.html">第23章：直接原価計算とCVP分析（損益分岐点）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/23_ind_direct_cvp.pdf">PDF</a>
+              <span class="study-time">75分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="24_ind_hq_factory_fs" data-part="part5">
+              <a href="chapters/24_ind_hq_factory_fs.html">第24章：本社工場会計と工業簿記の財務諸表総合</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/24_ind_hq_factory_fs.pdf">PDF</a>
+              <span class="study-time">65分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Workbook -->
+      <section class="portal-part-card">
+        <div class="portal-part-title" style="display:flex; justify-content:space-between;">
+          <span>Workbook：直前ドリル・チートシート・模擬試験</span>
+          <span data-part-counter="workbook" style="font-size:8.5pt; color:#64748B;">0 / 4 完了</span>
+        </div>
+        <ul class="chapter-checklist">
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="drill_journal_100" data-part="workbook">
+              <a href="workbook/drill_journal_100.html">別冊①：合格直結！頻出仕訳100本ノック</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/drill_journal_100.pdf">PDF</a>
+              <span class="study-time">120分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="cheatsheet_accounts_formulas" data-part="workbook">
+              <a href="workbook/cheatsheet_accounts_formulas.html">別冊②：勘定科目完全辞書＆公式・図解チートシート</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/cheatsheet_accounts_formulas.pdf">PDF</a>
+              <span class="study-time">40分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="mock_exam_01" data-part="workbook">
+              <a href="workbook/mock_exam_01.html">第1回 本番形式 模擬試験（問題冊子・解答用紙・詳細解説）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/mock_exam_01.pdf">PDF</a>
+              <span class="study-time">90分</span>
+            </span>
+          </li>
+          <li>
+            <label class="chapter-check-label">
+              <input type="checkbox" data-chapter-id="mock_exam_02" data-part="workbook">
+              <a href="workbook/mock_exam_02.html">第2回 本番形式 模擬試験（S/S・本支店合併・工程別・CVP）</a>
+            </label>
+            <span class="chapter-actions">
+              <a class="pdf-link" href="pdf/individual/mock_exam_02.pdf">PDF</a>
+              <span class="study-time">90分</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/study-helper.js"></script>
+</body>
+</html>

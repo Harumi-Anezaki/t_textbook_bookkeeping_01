@@ -1,0 +1,82 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   日商簿記2級 ワイド帳表用 A4横レイアウト (print-landscape.css)
+   Target: A4 Landscape (297mm x 210mm, printable width 269mm)
+   Usage: Wrap .worksheet-8col, .fs-ss, .consolidation-ws inside .landscape-section
+   ========================================================================== */
+
+@page landscape-page {
+  size: A4 landscape;
+  margin: 14mm 14mm 16mm 14mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 8.5pt;
+    color: #64748B;
+  }
+}
+
+.landscape-section {
+  page: landscape-page;
+  margin: 12px 0;
+}
+
+@media screen {
+  .landscape-section {
+    overflow-x: auto;
+    padding: 8px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+  }
+
+  .landscape-section > .worksheet-8col,
+  .landscape-section > .fs-ss,
+  .landscape-section > .consolidation-ws {
+    min-width: 920px;
+  }
+
+  .landscape-badge {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #0369A1;
+    background-color: #E0F2FE;
+    border: 1px solid #38BDF8;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+}
+
+@media print {
+  .landscape-section {
+    page: landscape-page;
+    break-before: page;
+    page-break-before: page;
+    break-after: page;
+    page-break-after: page;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    width: 100% !important;
+  }
+
+  .landscape-badge {
+    display: none !important;
+  }
+
+  .landscape-section > h2:first-child,
+  .landscape-section > h3:first-child {
+    margin-top: 0 !important;
+  }
+
+  .landscape-section > .worksheet-8col,
+  .landscape-section > .fs-ss,
+  .landscape-section > .consolidation-ws {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}

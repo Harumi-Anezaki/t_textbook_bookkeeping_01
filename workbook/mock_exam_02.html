@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2回 本番形式 模擬試験（90分・100点） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+  <style>
+    .exam-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1E3A8A;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9.5pt;
+      margin-bottom: 10px;
+    }
+    .exam-q-box {
+      border: 1px solid var(--line-normal);
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .exam-q-header {
+      font-weight: 800;
+      font-size: 10.5pt;
+      color: var(--brand-primary);
+      border-bottom: 1.5px solid var(--brand-primary);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .answer-blank-box {
+      border: 1.5px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .answer-blank-box table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+    }
+    .answer-blank-box th, .answer-blank-box td {
+      border: 1px solid var(--line-normal);
+      padding: 5px 6px;
+      height: 24px;
+    }
+    .answer-blank-box th {
+      background: var(--surface-header);
+      text-align: center;
+      font-weight: 700;
+    }
+    .pts-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      border-radius: 3px;
+      font-size: 8pt;
+      padding: 0 6px;
+      font-weight: 700;
+    }
+    .landscape-section .worksheet-8col table {
+      font-size: 7.4pt;
+    }
+    .landscape-section .worksheet-8col th,
+    .landscape-section .worksheet-8col td {
+      padding: 2px 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="mock_exam_01.html">← 模擬試験 第1回</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="mock_exam_02">第2回模試を完了にする</button>
+      <a href="../index.html">学習完了・目次へ →</a>
+    </nav>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 6：実践・直前対策編（模擬試験 第2回）</span>
+        <span class="bridge-badge">試験時間 90分・100点満点（70点合格）</span>
+        <span class="cbt-tag">商業60点＋工業40点 本番完全準拠</span>
+      </div>
+      <h1>第2回 本番形式 模擬試験（S/S・本支店合併・工程別・CVP）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">第2回 模擬試験の出題構成（配点合計 100点）</div>
+        <ul>
+          <li><strong>第1問（20点）：</strong>商業簿記 仕訳5問（各4点×5）</li>
+          <li><strong>第2問（20点）：</strong>株主資本等変動計算書（S/S）＋有価証券・税効果会計</li>
+          <li><strong>第3問（20点）：</strong>本支店合併 決算8桁精算表の作成</li>
+          <li><strong>第4問（28点）：</strong>工業簿記 仕訳3問（12点）＋工程別総合原価計算（累加法・16点）</li>
+          <li><strong>第5問（12点）：</strong>直接原価計算・固定費調整・CVP分析（損益分岐点・安全余裕率）</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         第1部：問題冊子
+         ============================================================ -->
+    <div class="exam-meta-bar">
+      <span>第1部：問題冊子（制限時間 90分）</span>
+      <span>合格基準：70点以上 / 100点満点</span>
+    </div>
+
+    <div class="exam-q-box" data-question="1" data-points="20">
+      <div class="exam-q-header"><span>第1問 商業簿記・仕訳問題</span><span class="pts-badge">20点（4点×5問）</span></div>
+      <p>次の(1)〜(5)の取引について仕訳しなさい。</p>
+      <ol>
+        <li>決算にあたり銀行残高と照合したところ、仕入先への買掛金支払小切手 60,000円が未渡し、売掛金 90,000円の当座振込が会社未記帳、および未取付小切手 40,000円があることが判明した。会社側の修正仕訳を示せ。</li>
+        <li>10月1日に 2,000ドルを直物レート 1ドル＝140円で輸出していた売掛金について、12月1日に決済日（翌期5月31日）の先物レート 1ドル＝146円で為替予約を付した（12月1日の直物レートは 1ドル＝143円）。予約日における直々差額の振当処理を示せ。</li>
+        <li>現金購入価額 1,000,000円の機械を5年間の所有権移転外ファイナンス・リース（利子抜き法・定額法・残存価額ゼロ）で借り入れている。第1年度末にリース料 220,000円（うち利息 40,000円）を当座預金から支払い、あわせて減価償却を行った。</li>
+        <li>期首において、旧機械（取得原価 1,500,000円、減価償却累計額 1,050,000円）を下取価格 500,000円で引き取ってもらい、新機械（購入価格 2,000,000円）を購入して差額を普通預金から支払った。</li>
+        <li>原価 180,000円の商品（売上原価対立法）をクレジットカード払いの条件で 300,000円で販売した。信販会社への手数料は販売代金の 4%である。</li>
+      </ol>
+    </div>
+
+    <div class="exam-q-box" data-question="2" data-points="20">
+      <div class="exam-q-header"><span>第2問 株主資本等変動計算書（S/S）＋有価証券・税効果</span><span class="pts-badge">20点</span></div>
+      <p>当社の当期首（X1年4月1日）純資産残高および期中・決算取引にもとづき、株主資本等変動計算書（S/S）を完成させなさい（単位：円、法定実効税率 30%）。</p>
+      <ul>
+        <li><strong>当期首残高：</strong> 資本金 1,200,000 ／ 資本準備金 200,000 ／ その他資本剰余金 0 ／ 利益準備金 80,000 ／ 別途積立金 200,000 ／ 繰越利益剰余金 420,000 ／ その他有価証券評価差額金 35,000（取得原価 500,000円・前期末時価 550,000円・税効果適用後）。</li>
+        <li><strong>期中・決算取引：</strong><br>
+          (1) 4月1日：前期末のその他有価証券評価差額金を洗替法により再振替した。<br>
+          (2) 6月20日：定時株主総会にて、繰越利益剰余金を財源とする配当 200,000円（利益準備金は会社法規定額を積立）および別途積立金 100,000円の積立が決議された。<br>
+          (3) 10月1日：新株 600株を1株 1,000円で発行し、会社法最低限度額を資本金、残額を資本準備金とした。<br>
+          (4) 3月31日：当期純利益 450,000円を計上した。また保有するその他有価証券（取得原価 500,000円）の期末時価が 590,000円となったため全部純資産直入法・税効果適用（実効税率30%）で処理した。</li>
+      </ul>
+    </div>
+
+    <div class="exam-q-box" data-question="3" data-points="20">
+      <div class="exam-q-header"><span>第3問 本支店合併 8桁精算表の作成</span><span class="pts-badge">20点</span></div>
+      <p>本店および支店の決算整理前残高を合算した試算表（下記解答解説の試算表列と同額：合計 9,000,000円）に対し、次の未達・決算整理事項を反映して本支店合併8桁精算表を完成させなさい。</p>
+      <ul>
+        <li><strong>(1) 未達事項：</strong> 本店から支店へ送付した商品 100,000円（本店は「支店／支店へ売上」記帳済）が支店に未達であった。</li>
+        <li><strong>(2) 内部取引の相殺：</strong> 本店・支店勘定および「支店へ売上」「本店より仕入」を相殺消去する。</li>
+        <li><strong>(3) 期末商品棚卸高：</strong> 本店 185,000円、支店 165,000円（支店の期末商品はすべて本店から原価に10%の利益を付加して送付されたもの）。売上原価は「仕入」行で算定する。</li>
+        <li><strong>(4) 内部利益の整理：</strong> 期首繰延内部利益 10,000円を戻し入れ、期末繰延内部利益を控除する。</li>
+        <li><strong>(5) 貸倒引当金：</strong> 売掛金期末残高（1,400,000円）に対して 2%を差額補充法で設定する。</li>
+        <li><strong>(6) 減価償却：</strong> 備品（取得原価 1,000,000円）について、定額法（耐用年数10年・残存ゼロ）で償却する。</li>
+      </ul>
+    </div>
+
+    <div class="exam-q-box" data-question="4" data-points="28">
+      <div class="exam-q-header"><span>第4問 工業簿記（仕訳＋工程別総合原価計算）</span><span class="pts-badge">28点</span></div>
+      <p><strong>(1) 次の工業簿記取引を仕訳しなさい（各4点×3＝12点）。</strong></p>
+      <ol>
+        <li>月末実地棚卸の結果、材料の帳簿残高 250,000円に対し実際有高が 236,000円であった（正常な棚卸減耗）。</li>
+        <li>本社工場独立会計を採用している工場で、製品 720,000円が完成し本社へ引き渡した（製品勘定は本社側に設定。工場側の仕訳を示せ）。</li>
+        <li>決算にあたり、材料消費価格差異（借方残高 18,000円）と賃率差異（貸方残高 6,000円）を売上原価に賦課した。</li>
+      </ol>
+      <p><strong>(2) 工程別総合原価計算（累加法・16点）：</strong> 第1工程（平均法）で加工した半製品をただちに第2工程（先入先出法）へ振り替えて製品を生産している。材料はすべて第1工程の始点で投入され、第1工程の正常仕損は工程終点（100%）で発生する（度外視法を採用）。各工程の完成品原価と月末仕掛品原価を求めなさい。</p>
+      <ul>
+        <li><strong>第1工程（平均法）：</strong> 月初仕掛品 200個（進捗50%：直接材料費 55,000円・加工費 20,000円）、当月投入 1,000個（直接材料費 275,000円・加工費 180,000円）、当月完成品 900個、正常仕損 100個、月末仕掛品 200個（進捗50%）。</li>
+        <li><strong>第2工程（先入先出法）：</strong> 月初仕掛品 100個（進捗60%：前工程費 52,000円・加工費 18,000円）、当月投入 900個（加工費 252,000円）、当月完成品 800個、月末仕掛品 200個（進捗50%）。</li>
+      </ul>
+    </div>
+
+    <div class="exam-q-box" data-question="5" data-points="12">
+      <div class="exam-q-header"><span>第5問 直接原価計算・固定費調整・CVP分析</span><span class="pts-badge">12点（2点×6）</span></div>
+      <p>製品Zの当月データにもとづき、(1)〜(6)に答えなさい（先入先出法、正常生産量 1,000個/月）。</p>
+      <ul>
+        <li>販売単価 @2,000円 ／ 変動製造原価 @800円/個 ／ 固定製造間接費 400,000円/月（@400円/個） ／ 変動販売費 @200円/個 ／ 固定販管費 200,000円/月。</li>
+        <li>期首製品 100個、当月生産量 1,000個、当月販売量 750個、期末製品 350個。</li>
+      </ul>
+      <p><strong>【問】</strong> (1)直接原価計算の貢献利益、(2)直接原価計算の営業利益、(3)全部原価計算の営業利益、(4)損益分岐点（BEP）売上高、(5)目標営業利益 500,000円達成に必要な販売量、(6)当月販売量（750個）における安全余裕率。</p>
+    </div>
+
+    <!-- ============================================================
+         第2部：切り離し用解答用紙（break-before: page）
+         ============================================================ -->
+    <section class="exercises-section">
+      <div class="exam-meta-bar">
+        <span>第2部：切り離し用 解答用紙</span>
+        <span>氏名：＿＿＿＿＿＿＿＿＿＿　得点：＿＿＿ / 100点</span>
+      </div>
+
+      <div class="answer-blank-box">
+        <div class="exam-q-header"><span>第1問 解答欄（商業仕訳）</span><span class="pts-badge">20点（4点×5）</span></div>
+        <table>
+          <thead><tr><th style="width:8%;">番号</th><th style="width:28%;">借方科目</th><th style="width:18%;">金額（円）</th><th style="width:28%;">貸方科目</th><th style="width:18%;">金額（円）</th></tr></thead>
+          <tbody>
+            <tr><td style="text-align:center;">(1)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">(2)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">(3)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">(4)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">(5)</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="answer-blank-box">
+        <div class="exam-q-header"><span>第2問 解答欄（株主資本等変動計算書 主要数値）</span><span class="pts-badge">20点</span></div>
+        <table>
+          <thead><tr><th>項目</th><th>資本金</th><th>資本準備金</th><th>利益準備金</th><th>別途積立金</th><th>繰越利益剰余金</th><th>評価差額金</th><th>純資産合計</th></tr></thead>
+          <tbody>
+            <tr><td>当期首残高</td><td class="yen">1,200,000</td><td class="yen">200,000</td><td class="yen">80,000</td><td class="yen">200,000</td><td class="yen">420,000</td><td class="yen">35,000</td><td class="yen">2,135,000</td></tr>
+            <tr><td>当期変動額合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>当期末残高</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="answer-blank-box">
+        <div class="exam-q-header"><span>第3問 解答欄（本支店合併精算表 主要項目）</span><span class="pts-badge">20点</span></div>
+        <table>
+          <thead><tr><th>合併売上高</th><th>合併売上原価（仕入行）</th><th>期末商品（B/S）</th><th>繰延内部利益控除</th><th>合併当期純利益</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="answer-blank-box">
+        <div class="exam-q-header"><span>第4問 解答欄（工業仕訳・工程別総合原価計算）</span><span class="pts-badge">28点</span></div>
+        <table>
+          <thead><tr><th style="width:12%;">(1)仕訳</th><th>借方科目・金額</th><th>貸方科目・金額</th></tr></thead>
+          <tbody>
+            <tr><td style="text-align:center;">①</td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">②</td><td></td><td></td></tr>
+            <tr><td style="text-align:center;">③</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <table style="margin-top:6px;">
+          <thead><tr><th>第1工程 月末仕掛品</th><th>第1工程 完成品（前工程費）</th><th>第2工程 月末仕掛品</th><th>第2工程 完成品原価</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="answer-blank-box">
+        <div class="exam-q-header"><span>第5問 解答欄（直接原価計算・CVP）</span><span class="pts-badge">12点（2点×6）</span></div>
+        <table>
+          <thead><tr><th>(1) 貢献利益</th><th>(2) 直接営業利益</th><th>(3) 全部営業利益</th><th>(4) BEP売上高</th><th>(5) 目標販売量</th><th>(6) 安全余裕率</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         第3部：配点＆途中式付き詳細解答解説（break-before: page）
+         ============================================================ -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第3部：配点＆途中式付き 詳細解答・解説（第2回）</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">第1問 解答・解説（計20点：各4点）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+        <div class="journal-entry">
+          <div class="je-header">第1問(1) 銀行勘定調整表の修正仕訳［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td><td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">60,000</td></tr>
+              <tr><td></td><td class="yen"></td><td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">150,000</td><td>貸方合計</td><td class="yen">150,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 未渡小切手60,000円と連絡未通知の振込90,000円を修正。銀行側の未取付小切手は仕訳不要。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第1問(2) 為替予約（取引発生後の振当処理）［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">6,000</td><td>為替差益 <span class="badge badge-revenue">[収]</span></td><td class="yen">6,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 予約時の直々差額＝(143−140)×2,000ドル＝6,000円をただちに為替差益[収]として処理する。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第1問(3) ファイナンス・リース（利子抜き法・支払＆償却）［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>リース債務 <span class="badge badge-liability">[負]</span></td><td class="yen">180,000</td><td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">220,000</td></tr>
+              <tr><td>支払利息 <span class="badge badge-expense">[費]</span></td><td class="yen">40,000</td><td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td></tr>
+              <tr><td>減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen">200,000</td><td></td><td class="yen"></td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">420,000</td><td>貸方合計</td><td class="yen">420,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 元本返済220,000−利息40,000＝180,000円。償却費＝1,000,000÷5年＝200,000円。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第1問(4) 固定資産の買換え（下取り）［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">2,000,000</td><td>機械装置 <span class="badge badge-asset">[資]</span></td><td class="yen">1,500,000</td></tr>
+              <tr><td>減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen">1,050,000</td><td>普通預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,500,000</td></tr>
+              <tr><td></td><td class="yen"></td><td>固定資産売却益 <span class="badge badge-revenue">[収]</span></td><td class="yen">50,000</td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">3,050,000</td><td>貸方合計</td><td class="yen">3,050,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 旧機械帳簿価額450,000＜下取価額500,000のため固定資産売却益[収]50,000円が発生。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第1問(5) 売上原価対立法＋クレジット売掛金［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>クレジット売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">288,000</td><td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">300,000</td></tr>
+              <tr><td>支払手数料 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td><td>商品 <span class="badge badge-asset">[資]</span></td><td class="yen">180,000</td></tr>
+              <tr><td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">180,000</td><td></td><td class="yen"></td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">480,000</td><td>貸方合計</td><td class="yen">480,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 手数料300,000×4%＝12,000円を差し引いた288,000円がクレジット売掛金[資]。同時に売上原価[費]を振り替える。</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">第2問 解答・解説（S/S＋有価証券・税効果：計20点）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>【計算ポイント】</strong><br>
+          ・6/20配当時点の資本金は 1,200,000円（1/4上限＝300,000円）。既存準備金合計＝200,000＋80,000＝280,000円。上限までの余裕 20,000円＝配当200,000×1/10（20,000円）なので <strong>利益準備金 20,000円</strong>を積立。<br>
+          ・10/1新株発行：600,000円のうち 1/2の 300,000円を資本金、300,000円を資本準備金へ。<br>
+          ・3/31その他有価証券評価：時価590,000−原価500,000＝＋90,000円。繰延税金負債 27,000円（30%）、評価差額金期末残高 <strong>63,000円</strong>（期首35,000からの純変動 <strong>＋28,000円</strong>）。</p>
+                  <div class="journal-entry">
+          <div class="je-header">第2問 期末その他有価証券の税効果仕訳（参考）</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">90,000</td><td>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">63,000</td></tr>
+              <tr><td></td><td class="yen"></td><td>繰延税金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">27,000</td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">90,000</td><td>貸方合計</td><td class="yen">90,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 4/1の再振替で期首分35,000円を取り消したあと、3/31に当期末時価で全額洗い替える。</div>
+        </div>
+        </div>
+      </div>
+
+      <section class="landscape-section">
+        <div class="landscape-badge">A4横レイアウト（第2問 株主資本等変動計算書 解答）</div>
+        <div class="fs-ss">
+          <table>
+            <colgroup>
+              <col class="col-ss-item">
+              <col class="col-ss-num"><col class="col-ss-num"><col class="col-ss-num"><col class="col-ss-num">
+              <col class="col-ss-num"><col class="col-ss-num"><col class="col-ss-num"><col class="col-ss-num">
+              <col class="col-ss-num"><col class="col-ss-num"><col class="col-ss-num">
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="4">区分</th>
+                <th colspan="9">株主資本</th>
+                <th rowspan="2">評価・換算差額等</th>
+                <th rowspan="4">純資産合計</th>
+              </tr>
+              <tr>
+                <th rowspan="3">資本金</th>
+                <th colspan="3">資本剰余金</th>
+                <th colspan="4">利益剰余金</th>
+                <th rowspan="3">株主資本合計</th>
+              </tr>
+              <tr>
+                <th rowspan="2">資本準備金</th><th rowspan="2">その他資本剰余金</th><th rowspan="2">資本剰余金合計</th>
+                <th rowspan="2">利益準備金</th><th colspan="2">その他利益剰余金</th><th rowspan="2">利益剰余金合計</th>
+                <th rowspan="2">その他有価証券評価差額金</th>
+              </tr>
+              <tr><th>別途積立金</th><th>繰越利益剰余金</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ss-balance">
+                <td>当期首残高</td>
+                <td class="yen">1,200,000</td><td class="yen">200,000</td><td class="yen">0</td><td class="yen">200,000</td>
+                <td class="yen">80,000</td><td class="yen">200,000</td><td class="yen">420,000</td><td class="yen">700,000</td>
+                <td class="yen">2,100,000</td><td class="yen">35,000</td><td class="yen">2,135,000</td>
+              </tr>
+              <tr>
+                <td class="fs-indent-1">剰余金の配当</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">20,000</td><td class="yen">0</td><td class="yen contra-amount">△220,000</td><td class="yen contra-amount">△200,000</td>
+                <td class="yen contra-amount">△200,000</td><td class="yen">0</td><td class="yen contra-amount">△200,000</td>
+              </tr>
+              <tr>
+                <td class="fs-indent-1">別途積立金の積立</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">0</td><td class="yen">100,000</td><td class="yen contra-amount">△100,000</td><td class="yen">0</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+              </tr>
+              <tr>
+                <td class="fs-indent-1">新株の発行</td>
+                <td class="yen">300,000</td><td class="yen">300,000</td><td class="yen">0</td><td class="yen">300,000</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">600,000</td><td class="yen">0</td><td class="yen">600,000</td>
+              </tr>
+              <tr>
+                <td class="fs-indent-1">当期純利益</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">450,000</td><td class="yen">450,000</td>
+                <td class="yen">450,000</td><td class="yen">0</td><td class="yen">450,000</td>
+              </tr>
+              <tr>
+                <td class="fs-indent-1">株主資本以外の変動</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">0</td><td class="yen">0</td><td class="yen">0</td><td class="yen">0</td>
+                <td class="yen">0</td><td class="yen">28,000</td><td class="yen">28,000</td>
+              </tr>
+              <tr class="ss-balance">
+                <td>当期変動額合計</td>
+                <td class="yen">300,000</td><td class="yen">300,000</td><td class="yen">0</td><td class="yen">300,000</td>
+                <td class="yen">20,000</td><td class="yen">100,000</td><td class="yen">130,000</td><td class="yen">250,000</td>
+                <td class="yen">850,000</td><td class="yen">28,000</td><td class="yen">878,000</td>
+              </tr>
+              <tr class="ss-end">
+                <td>当期末残高</td>
+                <td class="yen">1,500,000</td><td class="yen">500,000</td><td class="yen">0</td><td class="yen">500,000</td>
+                <td class="yen">100,000</td><td class="yen">300,000</td><td class="yen">550,000</td><td class="yen">950,000</td>
+                <td class="yen">2,950,000</td><td class="yen">63,000</td><td class="yen">3,013,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="answer-item">
+        <div class="answer-title">第3問 解答・解説（本支店合併8桁精算表：計20点）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>【計算ポイント】</strong><br>
+          ・(1)未達事項：（借）本店より仕入 100,000 ／（貸）本店 100,000 → これにより本店400,000＝支店400,000で一致し(2)で全額相殺。<br>
+          ・(3)期末商品：本店 185,000＋支店 165,000＝<strong>350,000円</strong>。合併売上原価（仕入行）＝300,000＋2,800,000−350,000＝<strong>2,750,000円</strong>。<br>
+          ・(4)内部利益：支店期末商品 165,000÷1.1＝原価150,000 → 期末繰延内部利益控除＝<strong>15,000円</strong>。期首分 10,000円は戻入。<br>
+          ・(5)貸倒引当金：1,400,000×2%＝28,000−15,000＝繰入 13,000円 ／ (6)減価償却費：1,000,000÷10年＝100,000円。<br>
+          ・合併当期純利益＝<strong>732,000円</strong>（下記A4横精算表で全列の貸借一致を確認！）。</p>
+        </div>
+      </div>
+
+      <section class="landscape-section">
+        <div class="landscape-badge">A4横レイアウト（第3問 本支店合併8桁精算表 解答）</div>
+        <div class="worksheet-8col">
+          <table>
+            <colgroup>
+              <col class="col-acct">
+              <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+              <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="2" class="col-group-sep">勘定科目</th>
+                <th colspan="2" class="col-group-sep">合併試算表</th>
+                <th colspan="2" class="col-group-sep">修正記入</th>
+                <th colspan="2" class="col-group-sep">合併損益計算書</th>
+                <th colspan="2">合併貸借対照表</th>
+              </tr>
+              <tr>
+                <th>借方</th><th class="col-group-sep">貸方</th>
+                <th>借方</th><th class="col-group-sep">貸方</th>
+                <th>借方</th><th class="col-group-sep">貸方</th>
+                <th>借方</th><th>貸方</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-group-sep">現金及び預金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,100,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">1,100,000</td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">1,400,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">1,400,000</td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">繰越商品 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(3)</span>350,000</td><td class="yen col-group-sep"><span class="adj-ref">(3)</span>300,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">350,000</td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">備品 <span class="badge badge-asset">[資]</span></td><td class="yen">1,000,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">1,000,000</td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">支店 <span class="badge badge-asset">[資]</span></td><td class="yen">400,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"><span class="adj-ref">(2)</span>400,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen"></td><td class="yen col-group-sep">700,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">700,000</td></tr>
+              <tr><td class="col-group-sep">本店 <span class="badge badge-equity">[純]</span></td><td class="yen"></td><td class="yen col-group-sep">300,000</td><td class="yen"><span class="adj-ref">(2)</span>400,000</td><td class="yen col-group-sep"><span class="adj-ref">(1)</span>100,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">貸倒引当金 <span class="badge badge-asset">[資]</span></td><td class="yen"></td><td class="yen col-group-sep">15,000</td><td class="yen"></td><td class="yen col-group-sep"><span class="adj-ref">(5)</span>13,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">28,000</td></tr>
+              <tr><td class="col-group-sep">減価償却累計額 <span class="badge badge-asset">[資]</span></td><td class="yen"></td><td class="yen col-group-sep">300,000</td><td class="yen"></td><td class="yen col-group-sep"><span class="adj-ref">(6)</span>100,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">400,000</td></tr>
+              <tr><td class="col-group-sep">繰延内部利益 <span class="badge badge-asset">[資]</span></td><td class="yen"></td><td class="yen col-group-sep">10,000</td><td class="yen"><span class="adj-ref">(4)</span>10,000</td><td class="yen col-group-sep"><span class="adj-ref">(4)</span>15,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">15,000</td></tr>
+              <tr><td class="col-group-sep">資本金 <span class="badge badge-equity">[純]</span></td><td class="yen"></td><td class="yen col-group-sep">1,500,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">1,500,000</td></tr>
+              <tr><td class="col-group-sep">繰越利益剰余金 <span class="badge badge-equity">[純]</span></td><td class="yen"></td><td class="yen col-group-sep">475,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">475,000</td></tr>
+              <tr><td class="col-group-sep">売上 <span class="badge badge-revenue">[収]</span></td><td class="yen"></td><td class="yen col-group-sep">4,800,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep">4,800,000</td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">2,800,000</td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(3)</span>300,000</td><td class="yen col-group-sep"><span class="adj-ref">(3)</span>350,000</td><td class="yen">2,750,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">支店へ売上 <span class="badge badge-revenue">[収]</span></td><td class="yen"></td><td class="yen col-group-sep">900,000</td><td class="yen"><span class="adj-ref">(2)</span>900,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">本店より仕入 <span class="badge badge-expense">[費]</span></td><td class="yen">800,000</td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(1)</span>100,000</td><td class="yen col-group-sep"><span class="adj-ref">(2)</span>900,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">給料・諸経費 <span class="badge badge-expense">[費]</span></td><td class="yen">1,200,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">1,200,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr class="ws-subtotal"><td class="col-group-sep">試算表合計</td><td class="yen">9,000,000</td><td class="yen col-group-sep">9,000,000</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">繰延内部利益戻入 <span class="badge badge-revenue">[収]</span></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"><span class="adj-ref">(4)</span>10,000</td><td class="yen"></td><td class="yen col-group-sep">10,000</td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">繰延内部利益控除 <span class="badge badge-expense">[費]</span></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(4)</span>15,000</td><td class="yen col-group-sep"></td><td class="yen">15,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">貸倒引当金繰入 <span class="badge badge-expense">[費]</span></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(5)</span>13,000</td><td class="yen col-group-sep"></td><td class="yen">13,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr><td class="col-group-sep">減価償却費 <span class="badge badge-expense">[費]</span></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"><span class="adj-ref">(6)</span>100,000</td><td class="yen col-group-sep"></td><td class="yen">100,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen"></td></tr>
+              <tr class="ws-subtotal"><td class="col-group-sep">小計</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">2,188,000</td><td class="yen col-group-sep">2,188,000</td><td class="yen">4,078,000</td><td class="yen col-group-sep">4,810,000</td><td class="yen">3,850,000</td><td class="yen">3,118,000</td></tr>
+              <tr class="ws-income"><td class="col-group-sep">当期純利益</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">732,000</td><td class="yen col-group-sep"></td><td class="yen"></td><td class="yen">732,000</td></tr>
+              <tr class="ws-total"><td class="col-group-sep">合計</td><td class="yen"></td><td class="yen col-group-sep"></td><td class="yen">2,188,000</td><td class="yen col-group-sep">2,188,000</td><td class="yen">4,810,000</td><td class="yen col-group-sep">4,810,000</td><td class="yen">3,850,000</td><td class="yen">3,850,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="answer-item">
+        <div class="answer-title">第4問 解答・解説（工業仕訳12点＋工程別総合原価計算16点＝計28点）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+        <div class="journal-entry">
+          <div class="je-header">第4問(1)① 材料の正常な棚卸減耗［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">14,000</td><td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">14,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 帳簿残高250,000−実地236,000＝14,000円の正常減耗は製造間接費[費]へ振り替える。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第4問(1)② 本社工場会計（製品完成・工場側の仕訳）［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>本社 <span class="badge badge-equity">[純]</span></td><td class="yen">720,000</td><td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">720,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 製品勘定が本社側にあるため、工場側は完成原価を「本社[純]／仕掛品[資]」で処理する。</div>
+        </div>
+        <div class="journal-entry">
+          <div class="je-header">第4問(1)③ 原価差異の売上原価賦課［4点］</div>
+          <table>
+            <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+            <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+            <tbody>
+              <tr><td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td><td>材料消費価格差異 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td></tr>
+              <tr><td>賃率差異 <span class="badge badge-expense">[費]</span></td><td class="yen">6,000</td><td></td><td class="yen"></td></tr>
+              <tr class="je-total"><td>借方合計</td><td class="yen">18,000</td><td>貸方合計</td><td class="yen">18,000</td></tr>
+            </tbody>
+          </table>
+          <div class="je-footer"><strong>解説：</strong> 不利差異（借方18,000）を足し、有利差異（貸方6,000）を引くため、売上原価は純額12,000円増加する。</div>
+        </div>
+          <div class="cost-box-grid">
+            <div class="cost-box">
+              <div class="cost-box-title">第1工程（平均法・終点仕損＝完成負担）</div>
+              <div class="cost-box-body">
+                <div class="cost-box-side cost-box-side-in">
+                  <div class="cost-box-cell is-begin">
+                    <div class="cost-cell-label">月初 200個 (50%)</div>
+                    <div class="cost-cell-metrics"><span>材 55,000円</span><span>加 20,000円</span></div>
+                  </div>
+                  <div class="cost-box-cell">
+                    <div class="cost-cell-label">当月投入 1,000個</div>
+                    <div class="cost-cell-metrics"><span>材 275,000円</span><span>加 180,000円</span></div>
+                  </div>
+                </div>
+                <div class="cost-box-side">
+                  <div class="cost-box-cell is-complete">
+                    <div class="cost-cell-label">完成 900個 (仕損100無視)</div>
+                    <div class="cost-cell-metrics"><span>材 270,000円</span><span>加 180,000円</span></div>
+                  </div>
+                  <div class="cost-box-cell is-end">
+                    <div class="cost-cell-label">月末 200個 <span class="cost-cell-eq">(100)</span></div>
+                    <div class="cost-cell-metrics"><span>材 60,000円</span><span>加 20,000円</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cost-box-footer">
+                <div><span>計 材330k/加200k</span><span>530,000円</span></div>
+                <div><span>完成450k＋月末80k</span><span>530,000円</span></div>
+              </div>
+            </div>
+
+            <div class="cost-box">
+              <div class="cost-box-title">第2工程（先入先出法・前工程費＋加工費）</div>
+              <div class="cost-box-body">
+                <div class="cost-box-side cost-box-side-in">
+                  <div class="cost-box-cell is-begin">
+                    <div class="cost-cell-label">月初 100個 <span class="cost-cell-eq">(60)</span></div>
+                    <div class="cost-cell-metrics"><span>前 52,000円</span><span>加 18,000円</span></div>
+                  </div>
+                  <div class="cost-box-cell">
+                    <div class="cost-cell-label">当月投入 900個 <span class="cost-cell-eq">(840)</span></div>
+                    <div class="cost-cell-metrics"><span>前 450,000円</span><span>加 252,000円</span></div>
+                  </div>
+                </div>
+                <div class="cost-box-side">
+                  <div class="cost-box-cell is-complete">
+                    <div class="cost-cell-label">完成 800個</div>
+                    <div class="cost-cell-metrics"><span>前 402,000円</span><span>加 240,000円</span></div>
+                  </div>
+                  <div class="cost-box-cell is-end">
+                    <div class="cost-cell-label">月末 200個 <span class="cost-cell-eq">(100)</span></div>
+                    <div class="cost-cell-metrics"><span>前 100,000円</span><span>加 30,000円</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cost-box-footer">
+                <div><span>計 前502k/加270k</span><span>772,000円</span></div>
+                <div><span>完成642k＋月末130k</span><span>772,000円</span></div>
+              </div>
+            </div>
+          </div>
+          <p><strong>【答え（各4点×4＝16点）】</strong> 第1工程 月末仕掛品 <strong>80,000円</strong> ／ 第1工程 完成品（前工程費） <strong>450,000円</strong> ／ 第2工程 月末仕掛品 <strong>130,000円</strong> ／ 第2工程 完成品原価 <strong>642,000円</strong>。</p>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">第5問 解答・解説（直接原価計算・固定費調整・CVP：計12点）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li><strong>(1) 直接原価計算 貢献利益：</strong> (売価2,000 − 変動製造800 − 変動販管200) × 750個 ＝ <strong>750,000円</strong>（貢献利益率 50%）</li>
+            <li><strong>(2) 直接原価計算 営業利益：</strong> 貢献利益 750,000 − 固定費計(400,000＋200,000) ＝ <strong>150,000円</strong></li>
+            <li><strong>(3) 全部原価計算 営業利益：</strong> 直接営業利益 150,000 ＋ 期末固定加工費(350×400＝140,000) − 期首固定加工費(100×400＝40,000) ＝ <strong>250,000円</strong></li>
+            <li><strong>(4) 損益分岐点（BEP）売上高：</strong> 固定費 600,000 ÷ 貢献利益率 0.5 ＝ <strong>1,200,000円</strong>（600個）</li>
+            <li><strong>(5) 目標営業利益 500,000円達成販売量：</strong> (600,000＋500,000) ÷ 単位貢献利益 1,000 ＝ <strong>1,100個</strong></li>
+            <li><strong>(6) 当月販売量（750個）の安全余裕率：</strong> (750 − 600) ÷ 750 ＝ <strong>20.0%</strong></li>
+          </ul>
+          <div class="svg-diagram">
+            <svg class="cvp-svg" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第5問 CVPグラフ解答">
+              <text x="340" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">第5問 CVP図表（BEP=600個 / 120万円、実際=750個 / 150万円）</text>
+              <line x1="80" y1="205" x2="585" y2="205" stroke="#1E293B" stroke-width="2"/>
+              <line x1="80" y1="215" x2="80" y2="32" stroke="#1E293B" stroke-width="2"/>
+              <line x1="80" y1="145" x2="530" y2="145" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
+              <text x="74" y="149" text-anchor="end" font-size="9.5" font-weight="700" fill="#D97706">60万円</text>
+              <line x1="80" y1="145" x2="530" y2="73" stroke="#DC2626" stroke-width="2"/>
+              <text x="536" y="77" font-size="9.8" font-weight="700" fill="#DC2626">総原価線</text>
+              <line x1="80" y1="205" x2="530" y2="25" stroke="#15803D" stroke-width="2.2"/>
+              <text x="536" y="32" font-size="9.8" font-weight="800" fill="#15803D">売上高線</text>
+              <line x1="330" y1="105" x2="330" y2="205" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <circle cx="330" cy="105" r="4.5" fill="#1E3A8A"/>
+              <text x="330" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">BEP 600個</text>
+              <line x1="405" y1="75" x2="405" y2="205" stroke="#15803D" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="405" cy="75" r="4.5" fill="#15803D"/>
+              <text x="405" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">実際 750個</text>
+              <text x="368" y="240" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">安全余裕 150個（20.0%）</text>
+            </svg>
+            <div class="svg-diagram-caption">図：第5問 CVP分析 損益分岐点と安全余裕率（20.0%）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

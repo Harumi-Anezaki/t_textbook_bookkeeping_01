@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14章 税効果会計（一時差異・繰延税金資産/負債） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション（印刷時非表示） -->
+    <nav class="chapter-nav screen-only">
+      <a href="13_com_branch_mfg.html">← 第13章へ</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="14_com_tax_effect">この章を学習完了にする</button>
+      <a href="15_com_fs_ss.html">第15章へ →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 3：2級商業簿記②</span>
+        <span class="bridge-badge">2級山場：税効果会計</span>
+        <span class="study-time">目安学習時間：65分</span>
+        <span class="cbt-tag">CBT第1問・第3問 頻出</span>
+      </div>
+      <h1>第14章：税効果会計（一時差異・繰延税金資産/負債）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>会計上の「税引前当期純利益」と税法上の「課税所得」がズレる理由を直感的に理解する</li>
+          <li>「将来減算一時差異」「将来加算一時差異」「永久差異」を正しく見分けられる</li>
+          <li>繰延税金資産・繰延税金負債・法人税等調整額の仕訳（発生と解消・差額調整）ができる</li>
+          <li>その他有価証券評価差額金に対する税効果と、P/L・B/S上の正しい表示（固定区分・相殺）をマスターする</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭の「見込み経費」は税務署に認められない？</div>
+      <p>
+        高校2年生のユウナは、生徒会イベント会社の模擬ビジネス体験で経理を担当しています。
+        会計ルールでは「来月払う予定のアルバイト賞与」や「回収できなくなりそうな売掛金（貸倒引当金）」も、きちんと今年の費用として計上します。
+        ところが税務署のルール（税法）は厳しく、<strong>「実際に払ったり、本当に倒産したりするまでは税金計算の経費に認めないよ！」</strong>と言います。
+        その結果、今年は実際の儲けより税金を高く払うことになり、逆に翌年になってその分だけ税金が安くなります。この「税金の先払い・後払いのズレ」を調整し、今年の利益と税金をキレイに対応させる仕組みが<strong>税効果会計</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. なぜ税効果会計が必要？（会計の利益 vs 税法の課税所得）</h2>
+    <p>
+      株式会社が計算する「利益」と、国が税金をかけるために計算する「課税所得」は、目的が違うためズレが生じます。
+    </p>
+    <ul>
+      <li><strong>企業会計（税引前当期純利益）</strong>：投資家に正しい経営成績を見せるため、将来のリスク（引当金など）も早めに費用にする。</li>
+      <li><strong>税法（課税所得）</strong>：みんなから公平に税金を集めるため、見積りの費用（損金不算入）は原則認めない。</li>
+    </ul>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表14-1：税効果会計のあり・なし比較（税引前利益 1,000,000円、貸倒引当金繰入超過 200,000円、実効税率 30%）</div>
+      <table>
+        <thead>
+          <tr><th>項目</th><th>税効果なし（ズレたまま）</th><th>税効果あり（調整後）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>税引前当期純利益（会計）</td><td class="yen">1,000,000</td><td class="yen">1,000,000</td></tr>
+          <tr><td>課税所得（＝1,000,000 ＋ 200,000）</td><td class="yen">1,200,000</td><td class="yen">1,200,000</td></tr>
+          <tr><td>法人税、住民税及び事業税（1,200,000×30%）</td><td class="yen">360,000</td><td class="yen">360,000</td></tr>
+          <tr><td>法人税等調整額（200,000×30%の税金前払分）</td><td class="yen">0</td><td class="yen contra-amount">△60,000</td></tr>
+          <tr class="ledger-total"><td>当期純利益</td><td class="yen">640,000</td><td class="yen">700,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      税効果会計を適用すると、P/L上の税金費用合計は 360,000 − 60,000 ＝ <strong>300,000円</strong> となり、税引前当期純利益 1,000,000円 に対してちょうど税率 <strong>30%</strong> に対応します！
+    </p>
+
+    <h2>2. 一時差異と永久差異の見分け方</h2>
+    <p>
+      会計と税法のズレには「時間差で解消するもの（<strong>一時差異</strong>）」と「一生解消しないもの（<strong>永久差異</strong>）」があります。<strong>税効果会計の対象になるのは「一時差異」だけ</strong>です！
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表14-2：一時差異（2種類）と永久差異の完全マップ</div>
+      <table>
+        <thead>
+          <tr><th>区分</th><th>意味（お金の流れイメージ）</th><th>代表例</th><th>税効果勘定</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>将来減算一時差異</strong></td>
+            <td>今年は税金を多く払うが、<strong>将来税金が減る</strong>（税金の前払い）</td>
+            <td>貸倒引当金繰入超過額、減価償却超過額、賞与引当金・退職給付引当金の限度超過額、その他有価証券評価差損</td>
+            <td><strong>繰延税金資産</strong> <span class="badge badge-asset">[資]</span></td>
+          </tr>
+          <tr>
+            <td><strong>将来加算一時差異</strong></td>
+            <td>今年は税金が少ないが、<strong>将来税金が増える</strong>（税金の後払い）</td>
+            <td>その他有価証券評価差益、積立金方式による圧縮記帳（圧縮積立金）</td>
+            <td><strong>繰延税金負債</strong> <span class="badge badge-liability">[負]</span></td>
+          </tr>
+          <tr>
+            <td><strong>永久差異</strong></td>
+            <td>時間差ではなく、<strong>永久に税法とズレたまま</strong></td>
+            <td>受取配当金の益金不算入、交際費・罰金の損金不算入</td>
+            <td><strong>対象外（仕訳なし）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 将来減算一時差異と「繰延税金資産」</h2>
+    <p>
+      貸倒引当金や減価償却費などで税務上の限度額を超えた金額（将来減算一時差異）があるときは、<strong>「一時差異 × 法定実効税率」</strong>で <strong>繰延税金資産</strong> <span class="badge badge-asset">[資]</span> を計上し、相手勘定に <strong>法人税等調整額</strong> <span class="badge badge-expense">[費]</span> を使います。
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="timeline-svg" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繰延税金資産の発生と解消のタイムテーブル">
+        <defs>
+          <marker id="tx-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">将来減算一時差異（貸倒引当金200,000円・税率30%）の発生と解消</text>
+        <line x1="45" y1="80" x2="675" y2="80" stroke="#1E293B" stroke-width="2" marker-end="url(#tx-arrow)"/>
+
+        <rect x="85" y="54" width="260" height="26" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="215" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">X1年度：発生（税金60,000円 先払い）</text>
+
+        <rect x="345" y="54" width="260" height="26" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+        <text x="475" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">X2年度：解消（税金60,000円 安くなる）</text>
+
+        <circle cx="345" cy="80" r="4.5" fill="#1E293B"/>
+        <text x="215" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">（借）繰延税金資産 60,000 ／（貸）法人税等調整額 60,000</text>
+        <text x="475" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">（借）法人税等調整額 60,000 ／（貸）繰延税金資産 60,000</text>
+        <text x="345" y="142" text-anchor="middle" font-size="9.5" fill="#475569">※2年間を通算すると、繰延税金資産の残高も法人税等調整額の合計もゼロに戻ります。</text>
+      </svg>
+      <div class="svg-diagram-caption">図14-1：繰延税金資産の計上（発生）と取崩し（解消）</div>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題1（3ステップ解法）：繰延税金資産の増額（差額調整）</div>
+      <div class="example-card-body">
+        <p>当期末の貸倒引当金の繰入限度超過額（将来減算一時差異）は <strong>300,000円</strong> である。なお、前期末の貸倒引当金繰入超過額は 200,000円 であり、繰延税金資産が 60,000円 計上されている（法定実効税率 <strong>30%</strong>）。</p>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 当期末にあるべき残高を計算：</span> 300,000円 × 30% ＝ <strong>90,000円</strong></li>
+          <li><span class="step-label">Step 2 前期末残高との差額を求める：</span> 90,000円 − 60,000円 ＝ <strong>＋30,000円</strong>（追加計上）</li>
+          <li><span class="step-label">Step 3 仕訳を確定する：</span> 繰延税金資産を30,000円増やし、相手科目に法人税等調整額を計上します。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題1の解答仕訳：貸倒引当金超過額の増加（200,000円 → 300,000円）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>繰延税金資産 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td>法人税等調整額 <span class="badge badge-expense">[費]</span></td><td class="yen">30,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題2の解答仕訳：前期末の減価償却超過 100,000円（資産30,000円）が当期に 40,000円 解消</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>法人税等調整額 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td>
+            <td>繰延税金資産 <span class="badge badge-asset">[資]</span></td><td class="yen">12,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ（例題2）：</strong> 当期末残高＝60,000×30%＝18,000円。前期末30,000円からの減少額 12,000円を取り崩します。</div>
+    </div>
+
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！「全額」ではなく「前期末との差額」を仕訳する！</div>
+      決算整理前の試算表にすでに前期末分の「繰延税金資産 60,000円」が載っているのに、うっかり当期末の目標額 90,000円 をそのまま仕訳してしまうミスが多発します！必ず <strong>当期末目標残高 − 決算整理前残高</strong> の差額だけ仕訳しましょう。
+    </div>
+
+    <h2>4. 将来加算一時差異と「その他有価証券」の税効果</h2>
+    <p>
+      将来税金が増えるズレ（将来加算一時差異）に対しては、<strong>繰延税金負債</strong> <span class="badge badge-liability">[負]</span> を計上します。
+      2級で最も出題率が高いのが、第10章で学んだ <strong>その他有価証券の時価評価</strong>（全部純資産直入法）に対する税効果です！
+    </p>
+    <div class="callout-box callout-rule">
+      <div class="callout-title">重要ルール：その他有価証券の税効果には「法人税等調整額」を使わない！</div>
+      その他有価証券の評価差額は P/L（損益）を通さずに直接 B/S の純資産（<strong>その他有価証券評価差額金</strong> <span class="badge badge-equity">[純]</span>）に入れるため、税効果部分も <strong>評価差額金から直接差し引く</strong> のがルールです。
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題3：その他有価証券（取得原価 500,000円）の時価評価と税効果（税率 30%）</div>
+      <div class="example-card-body">
+        <p><strong>ケースA（評価差益）：</strong> 期末時価が <strong>600,000円</strong>（評価益 100,000円）になった。<br>
+           ・100,000円のうち 30%（30,000円）は将来売ったときに税金として持っていかれるため、<strong>繰延税金負債 30,000円</strong> とし、残り <strong>70,000円</strong> だけを純資産に計上します。</p>
+        <p><strong>ケースB（評価差損）：</strong> 期末時価が <strong>400,000円</strong>（評価損 100,000円）になった（全部純資産直入法）。<br>
+           ・100,000円のうち 30%（30,000円）は将来税金を減らす効果があるため <strong>繰延税金資産 30,000円</strong> とし、残り <strong>70,000円</strong> を借方の評価差額金（純資産のマイナス）にします。</p>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3・ケースA：時価が値上がり（評価益 100,000円・税率30%）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+            <td>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">70,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>繰延税金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">30,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">100,000</td><td>貸方合計</td><td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題3・ケースB：時価が値下がり（評価損 100,000円・税率30%）</div>
+      <table>
+        <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+        <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">70,000</td>
+            <td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+          </tr>
+          <tr>
+            <td>繰延税金資産 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">100,000</td><td>貸方合計</td><td class="yen">100,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>翌期首の注意：</strong> その他有価証券は翌期首（4/1）に、<strong>その他有価証券評価差額金</strong>・<strong>繰延税金資産/負債</strong> も含めて<strong>まるごと逆仕訳（再振替仕訳）</strong>で元に戻します。</div>
+    </div>
+
+    <h2>5. P/L と B/S の表示ルール（固定区分と相殺表示）</h2>
+    <p>
+      決算書（P/L・B/S）に載せるときには、次の現行基準のルールが問われます。
+    </p>
+    <ol>
+      <li><strong>B/Sの表示区分</strong>：原因が流動資産（貸倒引当金など）であっても、<strong>繰延税金資産はすべて「固定資産（投資その他の資産）」</strong>、<strong>繰延税金負債はすべて「固定負債」</strong>に表示します。</li>
+      <li><strong>相殺表示のルール</strong>：同じ会社（同一納税主体）に「繰延税金資産」と「繰延税金負債」の両方があるときは、B/S上では<strong>相殺して純額（差額）のみ</strong>を表示します！</li>
+    </ol>
+
+    <div class="fs-card fs-pl">
+      <div class="fs-header">
+        <div class="fs-title">損 益 計 算 書（末尾の表示例）</div>
+        <div class="fs-subtitle"><span>繰延税金資産が純増 30,000円 の場合</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead><tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr></thead>
+        <tbody>
+          <tr class="fs-profit-row"><td>税引前当期純利益</td><td class="yen"></td><td class="yen">1,000,000</td></tr>
+          <tr><td>法人税、住民税及び事業税</td><td class="yen">330,000</td><td class="yen"></td></tr>
+          <tr><td>法人税等調整額</td><td class="yen contra-amount">△30,000</td><td class="yen">300,000</td></tr>
+          <tr class="fs-total-row"><td>当期純利益</td><td class="yen"></td><td class="yen">700,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">合格のコツ：B/S相殺の例</div>
+      たとえば、期末残高が <strong>繰延税金資産 90,000円</strong>（貸倒引当金分）と <strong>繰延税金負債 30,000円</strong>（その他有価証券評価益分）の2つある場合、B/Sの「投資その他の資産」には差し引きした <strong>繰延税金資産 60,000円</strong> だけを表示し、固定負債の繰延税金負債は載せません！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第14章 1ページまとめカード</div>
+      <ul>
+        <li><strong>対象：</strong> 一時差異のみ（永久差異の受取配当金益金不算入・交際費損金不算入は対象外）。</li>
+        <li><strong>将来減算一時差異 → 繰延税金資産 <span class="badge badge-asset">[資]</span>：</strong> 引当金超過・償却超過。発生時は <strong>（借）繰延税金資産 ／（貸）法人税等調整額</strong>。</li>
+        <li><strong>将来加算一時差異 → 繰延税金負債 <span class="badge badge-liability">[負]</span>：</strong> 評価差益など。</li>
+        <li><strong>その他有価証券：</strong> <strong>法人税等調整額</strong> は使わず、<strong>その他有価証券評価差額金</strong> <span class="badge badge-equity">[純]</span> から直接税率分を差し引く。</li>
+        <li><strong>B/S表示：</strong> すべて<strong>固定区分（投資その他の資産／固定負債）</strong>に表示し、資産と負債は<strong>相殺して純額表示</strong>！</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション（必ず改ページ） -->
+    <section class="exercises-section">
+      <h2>第14章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：一時差異と永久差異の判定</div>
+        <p>次の(1)〜(4)のうち、税効果会計の対象となるものをすべて選び、「将来減算一時差異」「将来加算一時差異」「永久差異（対象外）」のどれに当たるか答えなさい。<br>
+        (1) 貸倒引当金の繰入限度超過額　(2) 交際費の損金不算入額　(3) その他有価証券の時価上昇による評価差益　(4) 減価償却費の償却超過額</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：繰延税金資産の期末調整仕訳</div>
+        <p>当社の決算整理前残高試算表には <strong>繰延税金資産 45,000円</strong> が計上されている。当期末における将来減算一時差異の合計が 210,000円（前期末は 150,000円）であるとき、決算整理仕訳を示しなさい（法定実効税率 30%）。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：その他有価証券の時価評価とB/S相殺表示</div>
+        <p>当社は期末にその他有価証券（取得原価 800,000円）を時価 <strong>900,000円</strong> で評価替えした（全部純資産直入法・法定実効税率 30%）。また、このほか貸倒引当金繰入超過額 180,000円 に対する税効果も適用する（整理前の繰延税金資産・負債残高はともに 0円）。<br>
+        (1) その他有価証券の評価替え仕訳を答えなさい。<br>
+        (2) 貸借対照表の「投資その他の資産」または「固定負債」に表示される金額と科目名を答えなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション（必ず改ページ） -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第14章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：一時差異と永久差異の判定</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>(1) 貸倒引当金の繰入限度超過額 → <strong>将来減算一時差異</strong>（対象）</li>
+            <li>(2) 交際費の損金不算入額 → <strong>永久差異（対象外）</strong></li>
+            <li>(3) その他有価証券の評価差益 → <strong>将来加算一時差異</strong>（対象）</li>
+            <li>(4) 減価償却費の償却超過額 → <strong>将来減算一時差異</strong>（対象）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：繰延税金資産の期末調整仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p>当期末の繰延税金資産の目標残高 ＝ 210,000円 × 30% ＝ <strong>63,000円</strong>。<br>
+             整理前残高 45,000円 との差額 ＝ 63,000 − 45,000 ＝ <strong>18,000円</strong> を追加計上します。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>繰延税金資産 <span class="badge badge-asset">[資]</span></td><td class="yen">18,000</td>
+                  <td>法人税等調整額 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：その他有価証券の時価評価とB/S相殺表示</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>(1) その他有価証券の仕訳：</strong> 評価益 100,000円 × 30% ＝ 30,000円 を繰延税金負債へ。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup><col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt"></colgroup>
+              <thead><tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>その他有価証券 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+                  <td>その他有価証券評価差額金 <span class="badge badge-equity">[純]</span></td><td class="yen">70,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>繰延税金負債 <span class="badge badge-liability">[負]</span></td><td class="yen">30,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>(2) B/S表示：</strong><br>
+          貸倒引当金超過による繰延税金資産 ＝ 180,000円 × 30% ＝ 54,000円。<br>
+          繰延税金負債 30,000円 と相殺するため、投資その他の資産に <strong>繰延税金資産 24,000円</strong>（54,000 − 30,000）のみを表示します。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

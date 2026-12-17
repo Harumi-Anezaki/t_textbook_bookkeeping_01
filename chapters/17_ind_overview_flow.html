@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第17章 工業簿記の全体像・原価の分類と勘定連絡 | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <nav class="chapter-nav screen-only">
+      <a href="16_com_consolidation.html">← 前の章（第16章）</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="17_ind_overview_flow">この章を学習完了にする</button>
+      <a href="18_ind_elements.html">次の章（第18章） →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 4：2級工業簿記①</span>
+        <span class="bridge-badge">商簿→工簿 ブリッジ解説</span>
+        <span class="study-time">目安学習時間：55分</span>
+        <span class="cbt-tag">CBT第4問 頻出</span>
+      </div>
+      <h1>第17章：工業簿記の全体像・原価の分類と勘定連絡</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>商業簿記と工業簿記の違い（モノを買って売る vs 材料から作って売る）を説明できる</li>
+          <li>原価の3要素（材料費・労務費・経費）と直接費・間接費（6マス分類）を判定できる</li>
+          <li>工業簿記の勘定連絡図（材料・賃金給料・経費 → 仕掛品・製造間接費 → 製品 → 売上原価）を理解し、基本仕訳ができる</li>
+          <li>製造原価報告書（C/R）と損益計算書（P/L）・貸借対照表（B/S）のつながりを読み解ける</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：オリジナルスマホケース工房を始めよう！</div>
+      <p>
+        高校2年生のミユは、これまで既製品のスマホケースをネットショップで「仕入れて売る」お小遣い稼ぎ（<strong>商業簿記</strong>の世界）をしていました。
+        ところがある日、「自分だけのイラストをプリントしたオリジナルケースを、材料から全部自分で作って売りたい！」と思い立ち、小さなスマホケース工房をスタートします。
+      </p>
+      <p>
+        自分で作るとなると、<strong>透明ポリカケースやインク（材料費）</strong>、<strong>制作を手伝ってくれる友達へのバイト代（労務費）</strong>、<strong>プリンターの電気代や作業部屋のレンタル代（経費）</strong>がかかります。
+        しかも、作ったケースが月末に「まだ制作途中」だったり「完成したけど売れ残った」りすると、今月売れた分だけの原価をどう計算すればいいのかわかりません。
+        この「工場の中で材料が製品に生まれ変わり、売れるまでのコストの動き」をすべて記録するのが、これから学ぶ<strong>工業簿記（原価計算）</strong>です！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 商業簿記と工業簿記の決定的な違い</h2>
+    <p>
+      日商簿記2級は<strong>商業簿記（60点）＋工業簿記（40点）</strong>の合計100点満点で、70点以上で合格です。
+      実は工業簿記は「覚えるルールが商業簿記より圧倒的に少なく、パターンが決まっている」ため、<strong>得点源（40点中36点以上も狙える！）</strong>になります。まずは商業簿記との違いを比較表でつかみましょう。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表17-1：商業簿記 vs 工業簿記の比較</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">比較ポイント</th>
+            <th style="width:40%;">商業簿記（お店・ネットショップ）</th>
+            <th style="width:40%;">工業簿記（工場・スマホケース工房）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ビジネスの流れ</strong></td>
+            <td>完成した商品を<strong>仕入れて → 売る</strong></td>
+            <td>材料を<strong>買って → 加工して作り → 売る</strong></td>
+          </tr>
+          <tr>
+            <td><strong>原価の求め方</strong></td>
+            <td>仕入値を見ればすぐわかる（取引先からの請求書）</td>
+            <td>材料・人件費・電気代などを足し合わせて自分で計算する</td>
+          </tr>
+          <tr>
+            <td><strong>在庫（資産）の種類</strong></td>
+            <td><code>繰越商品</code>（または <code>商品</code>）<span class="badge badge-asset">[資]</span> の1種類だけ</td>
+            <td><code>材料</code> <span class="badge badge-asset">[資]</span>・<code>仕掛品</code> <span class="badge badge-asset">[資]</span>・<code>製品</code> <span class="badge badge-asset">[資]</span> の<strong>3種類</strong></td>
+          </tr>
+          <tr>
+            <td><strong>追加される決算書類</strong></td>
+            <td>B/S と P/L（＋株主資本等変動計算書など）</td>
+            <td>B/S と P/L に加えて <strong>製造原価報告書（C/R）</strong> を作成</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-tip">
+      <div class="callout-title">合格のコツ：工業簿記は「工場内のお金のバトンリレー」</div>
+      工業簿記で一番大切なイメージは、<strong>「お金が形を変えて移動しているだけ」</strong>という感覚です。
+      ケース材料を買った時点では「材料」という資産。作業台に乗せて作り始めたら「仕掛品（しかかりひん＝作りかけ）」という資産。完成して倉庫に入ったら「製品」という資産。そしてお客さんに引き渡した瞬間に初めて「売上原価」という費用になります！
+    </div>
+
+    <h3>原価計算の4つの目的（理論問題対策）</h3>
+    <ul>
+      <li><strong>財務諸表作成目的：</strong> 月末・期末の在庫（材料・仕掛品・製品）と売上原価を正しく計算する。</li>
+      <li><strong>価格計算目的：</strong> 1個作るのにいくらかかったかを知り、赤字にならない販売価格を決める。</li>
+      <li><strong>原価管理目的：</strong> 「予算や目標（標準）よりコストを使いすぎていないか」をチェックしてムダを削る。</li>
+      <li><strong>予算・経営計画目的：</strong> 来月どれだけ作れば利益が出るか（CVP分析など）の計画を立てる。</li>
+    </ul>
+
+    <h2>2. 原価の分類（3要素 × 直接費・間接費 ＝ 6マス分類）</h2>
+    <p>
+      工場でかかったコスト（製造原価）は、<strong>「何に使ったか（形態別）」</strong>と<strong>「特定の製品にすぐ紐づけられるか（製品との関連別）」</strong>の2つの軸で、次の<strong>6つのマス</strong>に整理します。これが工業簿記すべての土台になります。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表17-2：製造原価の6マス分類（スマホケース工房の例）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">形態別（3要素）</th>
+            <th style="width:41%;">直接費（どの製品に使ったか直接わかる）<br>→ ダイレクトに <code>仕掛品</code> <span class="badge badge-asset">[資]</span> へ</th>
+            <th style="width:41%;">間接費（複数の製品で共通して使った）<br>→ 一度 <code>製造間接費</code> <span class="badge badge-expense">[費]</span> へ集める</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>材料費</strong><br>（モノ代）</td>
+            <td><strong>直接材料費</strong><br>例：スマホケースの透明ベース本体、専用梱包箱</td>
+            <td><strong>間接材料費</strong><br>例：共通で使うプリントインク、補修用テープ、機械の潤滑油</td>
+          </tr>
+          <tr>
+            <td><strong>労務費</strong><br>（ヒト代）</td>
+            <td><strong>直接労務費</strong><br>例：作業員の「ケースを組み立てていた時間」の賃金</td>
+            <td><strong>間接労務費</strong><br>例：工場長の給料、掃除時間・材料待ち時間（手待時間）の賃金</td>
+          </tr>
+          <tr>
+            <td><strong>経費</strong><br>（その他）</td>
+            <td><strong>直接経費</strong><br>例：特定ケースだけの外注UVコーティング代、特許権使用料</td>
+            <td><strong>間接経費</strong><br>例：工房の家賃、電気代、プリンターの減価償却費、火災保険料</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-box callout-rule">
+      <div class="callout-title">重要ルール：「製造原価」と「非原価（販管費）」の線引き</div>
+      工場の外でかかるコスト（本社営業マンの給料、Instagram広告費、お客さんへの発送送料、本社の家賃など）は<strong>販売費及び一般管理費（非原価）</strong>であり、<strong>製造原価には絶対に入れません</strong>。
+      また、工場と無関係な借入金の支払利息や火災損失なども非原価項目です。
+    </div>
+
+    <h3>もうひとつの分類：操業度（生産量）による分類</h3>
+    <p>第19章（シュラッター図）と第23章（直接原価計算・CVP分析）で使うため、ここで名前だけ覚えておきましょう。</p>
+    <ul>
+      <li><strong>変動費：</strong> 生産量（操業度）に比例して増減する原価（例：ケース本体1個500円 × 生産個数）。</li>
+      <li><strong>固定費：</strong> 生産量が0個でも1,000個でも毎月一定額発生する原価（例：工房の家賃 月50,000円、定額法の減価償却費）。</li>
+    </ul>
+
+    <h2>3. 工業簿記の完全勘定連絡図（.flow-svg）と基本仕訳</h2>
+    <p>
+      スマホケース工房の1か月の取引を、具体的な金額を使って追いかけてみましょう。この「金額のバトンリレー」を目で追えるようになれば、工業簿記の半分は攻略したも同然です！
+    </p>
+    <ul>
+      <li><strong>材料 <span class="badge badge-asset">[資]</span>：</strong> 月初在庫 50,000円 ＋ 当月購入 250,000円 ＝ 300,000円。<br>うち直接材料費 200,000円、間接材料費 40,000円を消費し、月末在庫は 60,000円。</li>
+      <li><strong>賃金・給料 <span class="badge badge-expense">[費]</span>：</strong> 当月消費額 220,000円（うち直接労務費 150,000円、間接労務費 70,000円）。</li>
+      <li><strong>経費 <span class="badge badge-expense">[費]</span>：</strong> 当月消費額 120,000円（うち直接経費 30,000円、間接経費 90,000円）。</li>
+      <li><strong>製造間接費 <span class="badge badge-expense">[費]</span>：</strong> 間接費3種の合計 ＝ 40,000 ＋ 70,000 ＋ 90,000 ＝ <strong>200,000円</strong> → 全額を <code>仕掛品</code> へ配賦。</li>
+      <li><strong>仕掛品 <span class="badge badge-asset">[資]</span>：</strong> 月初 80,000円 ＋ 当期総製造費用 580,000円 ＝ 660,000円。月末仕掛品が 110,000円なので、完成した <strong>当期製品製造原価は 550,000円</strong>。</li>
+      <li><strong>製品 <span class="badge badge-asset">[資]</span>：</strong> 月初 100,000円 ＋ 当期完成 550,000円 ＝ 650,000円。月末製品が 150,000円なので、売れた分の <strong>売上原価は 500,000円</strong>（売価 850,000円で掛け販売）。</li>
+    </ul>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工業簿記 完全勘定連絡図">
+        <defs>
+          <marker id="ch17-arrow-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+          </marker>
+          <marker id="ch17-arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8"/>
+          </marker>
+          <marker id="ch17-arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#B45309"/>
+          </marker>
+        </defs>
+
+        <!-- Title band -->
+        <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">スマホケース工房 1か月の勘定連絡図（金額のバトンリレー）</text>
+
+        <!-- Left column: 3 Cost Elements -->
+        <rect x="20" y="38" width="145" height="72" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="92" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">材料 [資]</text>
+        <text x="92" y="75" text-anchor="middle" font-size="9.5" fill="#1E293B">月初50k＋購入250k</text>
+        <text x="92" y="90" text-anchor="middle" font-size="9.5" fill="#475569">（月末残 60,000円）</text>
+
+        <rect x="20" y="135" width="145" height="68" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="92" y="156" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">賃金・給料 [費]</text>
+        <text x="92" y="174" text-anchor="middle" font-size="9.5" fill="#1E293B">当月消費 220,000円</text>
+        <text x="92" y="190" text-anchor="middle" font-size="9" fill="#475569">直接150k / 間接70k</text>
+
+        <rect x="20" y="228" width="145" height="68" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="92" y="249" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">経費 [費]</text>
+        <text x="92" y="267" text-anchor="middle" font-size="9.5" fill="#1E293B">当月消費 120,000円</text>
+        <text x="92" y="283" text-anchor="middle" font-size="9" fill="#475569">直接30k / 間接90k</text>
+
+        <!-- Middle top: WIP -->
+        <rect x="260" y="38" width="160" height="114" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+        <text x="340" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1D4ED8">仕掛品 [資]</text>
+        <text x="340" y="79" text-anchor="middle" font-size="9.5" fill="#1E293B">月初 80,000円</text>
+        <text x="340" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">＋当月投入 580,000円</text>
+        <text x="340" y="111" text-anchor="middle" font-size="9" fill="#475569">(直接380k＋間接200k)</text>
+        <text x="340" y="128" text-anchor="middle" font-size="9.5" fill="#DC2626">−月末 110,000円</text>
+        <text x="340" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">＝完成 550,000円</text>
+
+        <!-- Middle bottom: Manufacturing Overhead -->
+        <rect x="260" y="210" width="160" height="86" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="340" y="232" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">製造間接費 [費]</text>
+        <text x="340" y="250" text-anchor="middle" font-size="9.5" fill="#1E293B">間接材料 40,000</text>
+        <text x="340" y="265" text-anchor="middle" font-size="9.5" fill="#1E293B">＋間接労務 70,000</text>
+        <text x="340" y="280" text-anchor="middle" font-size="9.5" fill="#1E293B">＋間接経費 90,000 ＝ 200k</text>
+
+        <!-- Right 1: Finished Goods -->
+        <rect x="470" y="38" width="115" height="114" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="527" y="62" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1D4ED8">製品 [資]</text>
+        <text x="527" y="83" text-anchor="middle" font-size="9.5" fill="#1E293B">月初 100,000</text>
+        <text x="527" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">＋完成 550,000</text>
+        <text x="527" y="116" text-anchor="middle" font-size="9.5" fill="#DC2626">−月末 150,000</text>
+        <text x="527" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">＝販売 500,000</text>
+
+        <!-- Right 2: COGS & P/L -->
+        <rect x="618" y="45" width="85" height="100" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="660" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">売上原価</text>
+        <text x="660" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">[費]</text>
+        <text x="660" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">500,000円</text>
+        <text x="660" y="130" text-anchor="middle" font-size="9" fill="#475569">P/Lの費用へ</text>
+
+        <!-- Direct Arrows -->
+        <line x1="165" y1="58" x2="256" y2="66" stroke="#1D4ED8" stroke-width="2" marker-end="url(#ch17-arrow-blue)"/>
+        <text x="210" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8">直接200k</text>
+
+        <line x1="165" y1="152" x2="256" y2="95" stroke="#1D4ED8" stroke-width="2" marker-end="url(#ch17-arrow-blue)"/>
+        <text x="206" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8">直接150k</text>
+
+        <line x1="165" y1="242" x2="256" y2="124" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#ch17-arrow-blue)"/>
+        <text x="220" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8">直接30k</text>
+
+        <!-- Indirect Arrows -->
+        <line x1="165" y1="90" x2="256" y2="225" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ch17-arrow-amber)"/>
+        <text x="194" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">間接40k</text>
+
+        <line x1="165" y1="184" x2="256" y2="248" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ch17-arrow-amber)"/>
+        <text x="210" y="232" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">間接70k</text>
+
+        <line x1="165" y1="276" x2="256" y2="272" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ch17-arrow-amber)"/>
+        <text x="210" y="290" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">間接90k</text>
+
+        <!-- Overhead to WIP -->
+        <line x1="340" y1="210" x2="340" y2="156" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch17-arrow-dark)"/>
+        <text x="380" y="187" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">配賦 200k</text>
+
+        <!-- WIP -> Finished Goods -> COGS -->
+        <line x1="420" y1="95" x2="466" y2="95" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch17-arrow-dark)"/>
+        <text x="443" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">完成</text>
+
+        <line x1="585" y1="95" x2="614" y2="95" stroke="#1E293B" stroke-width="2.2" marker-end="url(#ch17-arrow-dark)"/>
+        <text x="599" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">販売</text>
+
+        <!-- Bottom note -->
+        <rect x="470" y="195" width="233" height="101" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="482" y="216" font-size="10" font-weight="800" fill="#1E3A8A">期末B/Sに載る「棚卸資産3兄弟」</text>
+        <text x="482" y="236" font-size="9.5" fill="#1E293B">① 材料 [資]　： 60,000円</text>
+        <text x="482" y="254" font-size="9.5" fill="#1E293B">② 仕掛品 [資]：110,000円</text>
+        <text x="482" y="272" font-size="9.5" fill="#1E293B">③ 製品 [資]　：150,000円</text>
+        <text x="482" y="288" font-size="9" fill="#475569">※売れた分(500k)だけがP/Lの費用に！</text>
+      </svg>
+      <div class="svg-diagram-caption">図17-1：工業簿記 完全勘定連絡図（材料・賃金・経費 → 仕掛品・製造間接費 → 製品 → 売上原価）</div>
+    </div>
+
+    <h3>勘定連絡の流れを仕訳とT勘定で確認しよう</h3>
+    <p>図17-1の矢印1本1本が、そのまま次の仕訳になります。商業簿記と同じ「資産の増加は借方・減少は貸方」「費用の振替」というルールで処理します。</p>
+
+    <div class="journal-entry">
+      <div class="je-header">例題：材料・労務費・経費の消費から製品販売までの一連の仕訳</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+            <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">240,000</td>
+          </tr>
+          <tr>
+            <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">40,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+            <td>賃金・給料 <span class="badge badge-expense">[費]</span></td><td class="yen">220,000</td>
+          </tr>
+          <tr>
+            <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">70,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td>経費 <span class="badge badge-expense">[費]</span></td><td class="yen">120,000</td>
+          </tr>
+          <tr>
+            <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">90,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">200,000</td>
+            <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">200,000</td>
+          </tr>
+          <tr>
+            <td>製品 <span class="badge badge-asset">[資]</span></td><td class="yen">550,000</td>
+            <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">550,000</td>
+          </tr>
+          <tr>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">850,000</td>
+            <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">850,000</td>
+          </tr>
+          <tr>
+            <td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">500,000</td>
+            <td>製品 <span class="badge badge-asset">[資]</span></td><td class="yen">500,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">2,680,000</td>
+            <td>貸方合計</td><td class="yen">2,680,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer">
+        <strong>思考ステップ：</strong> ①3要素を直接費（仕掛品）と間接費（製造間接費）に振り分ける → ②製造間接費を仕掛品へ配賦する → ③完成品を製品へ振り替える → ④売れたら売上原価へ振り替える。
+      </div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">製造間接費 <span class="badge badge-expense">[費]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">当月</td><td>材料</td><td class="yen">40,000</td>
+              <td class="t-date">月末</td><td>仕掛品</td><td class="yen">200,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>賃金・給料</td><td class="yen">70,000</td>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>経費</td><td class="yen">90,000</td>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">200,000</td>
+              <td></td><td>合計</td><td class="yen">200,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">仕掛品 <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">月初</td><td class="t-carryover">前月繰越</td><td class="yen t-carryover">80,000</td>
+              <td class="t-date">月末</td><td>製品</td><td class="yen">550,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>材料（直）</td><td class="yen">200,000</td>
+              <td class="t-date">月末</td><td class="t-carryover">次月繰越</td><td class="yen t-carryover">110,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>賃金（直）</td><td class="yen">150,000</td>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+            </tr>
+            <tr>
+              <td class="t-date">当月</td><td>経費（直）</td><td class="yen">30,000</td>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+            </tr>
+            <tr>
+              <td class="t-date">月末</td><td>製造間接費</td><td class="yen">200,000</td>
+              <td class="t-date"></td><td></td><td class="yen"></td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">660,000</td>
+              <td></td><td>合計</td><td class="yen">660,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="t-account">
+        <div class="t-account-title">製品 <span class="badge badge-asset">[資]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">月初</td><td class="t-carryover">前月繰越</td><td class="yen t-carryover">100,000</td>
+              <td class="t-date">当月</td><td>売上原価</td><td class="yen">500,000</td>
+            </tr>
+            <tr>
+              <td class="t-date">月末</td><td>仕掛品</td><td class="yen">550,000</td>
+              <td class="t-date">月末</td><td class="t-carryover">次月繰越</td><td class="yen t-carryover">150,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">650,000</td>
+              <td></td><td>合計</td><td class="yen">650,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="t-account">
+        <div class="t-account-title">売上原価 <span class="badge badge-expense">[費]</span></div>
+        <table>
+          <colgroup>
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+            <col class="col-date"><col class="col-item"><col class="col-amt">
+          </colgroup>
+          <thead>
+            <tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-date">当月</td><td>製品</td><td class="yen">500,000</td>
+              <td class="t-date">決算</td><td>損益</td><td class="yen">500,000</td>
+            </tr>
+            <tr class="t-total">
+              <td></td><td>合計</td><td class="yen">500,000</td>
+              <td></td><td>合計</td><td class="yen">500,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>4. 製造原価報告書（C/R）と損益計算書（P/L）の連動</h2>
+    <p>
+      工場を持つ会社（製造業）では、P/Lの「Ⅱ 売上原価」の内訳にある<strong>当期製品製造原価</strong>がどうしてその金額になったのかを説明するために、<strong>製造原価報告書（C/R：Cost Report）</strong>を作成します。
+      注目ポイントは、<strong>C/Rは「形態別（材料費・労務費・経費）」の合計で当期総製造費用を表示する</strong>点です（合計額 580,000円は仕掛品勘定の当月投入額と完全に一致します！）。
+    </p>
+
+    <div class="fs-card fs-cr">
+      <div class="fs-header">
+        <div class="fs-title">製 造 原 価 報 告 書（C/R）</div>
+        <div class="fs-subtitle"><span>スマホケース工房（1か月モデル）</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ⅰ 材料費（直接200,000＋間接40,000）</td><td class="yen"></td><td class="yen">240,000</td></tr>
+          <tr><td>Ⅱ 労務費（直接150,000＋間接70,000）</td><td class="yen"></td><td class="yen">220,000</td></tr>
+          <tr><td>Ⅲ 経費（直接30,000＋間接90,000）</td><td class="yen"></td><td class="yen">120,000</td></tr>
+          <tr class="fs-profit-row"><td>当期総製造費用</td><td class="yen"></td><td class="yen">580,000</td></tr>
+          <tr><td>期首仕掛品棚卸高</td><td class="yen"></td><td class="yen">80,000</td></tr>
+          <tr><td class="fs-indent-1">合計</td><td class="yen"></td><td class="yen">660,000</td></tr>
+          <tr><td>期末仕掛品棚卸高</td><td class="yen"></td><td class="yen contra-amount">△110,000</td></tr>
+          <tr class="fs-total-row"><td>当期製品製造原価（→ P/Lへバトンタッチ！）</td><td class="yen"></td><td class="yen">550,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fs-card fs-pl">
+      <div class="fs-header">
+        <div class="fs-title">損 益 計 算 書（P/L・抜粋）</div>
+        <div class="fs-subtitle"><span>スマホケース工房（1か月モデル）</span><span>（単位：円）</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>科目</th><th class="num" style="width:24%;">内訳（円）</th><th class="num" style="width:24%;">金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ⅰ 売上高</td><td class="yen"></td><td class="yen">850,000</td></tr>
+          <tr><td>Ⅱ 売上原価</td><td class="yen"></td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">1. 期首製品棚卸高</td><td class="yen">100,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">2. 当期製品製造原価（← C/Rから転記！）</td><td class="yen">550,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-2">合計</td><td class="yen">650,000</td><td class="yen"></td></tr>
+          <tr><td class="fs-indent-1">3. 期末製品棚卸高</td><td class="yen contra-amount">△150,000</td><td class="yen">500,000</td></tr>
+          <tr class="fs-profit-row"><td>売上総利益</td><td class="yen"></td><td class="yen">350,000</td></tr>
+          <tr><td>Ⅲ 販売費及び一般管理費（本社・営業コスト）</td><td class="yen"></td><td class="yen">200,000</td></tr>
+          <tr class="fs-total-row"><td>営業利益</td><td class="yen"></td><td class="yen">150,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3ステップ例題 -->
+    <div class="example-card">
+      <div class="example-card-header">基本例題17-1：当期総製造費用・当期製品製造原価・売上原価の算定</div>
+      <div class="example-card-body">
+        <p>次の資料から、(1) 当期総製造費用、(2) 当期製品製造原価、(3) 売上原価を求めなさい。</p>
+        <ul>
+          <li>材料：月初 30,000円、当月購入 180,000円、月末 40,000円（消費のうち直接材料 140,000円、間接材料 30,000円）</li>
+          <li>労務費：直接労務費 120,000円、間接労務費 50,000円</li>
+          <li>経費：直接経費 20,000円、間接経費 60,000円</li>
+          <li>仕掛品：期首 60,000円、期末 90,000円 ／ 製品：期首 70,000円、期末 50,000円</li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 当期総製造費用：</span> 材料消費額 ＝ 30,000＋180,000−40,000 ＝ 170,000円。<br>
+            よって、材料費 170,000円 ＋ 労務費 170,000円（120k＋50k）＋ 経費 80,000円（20k＋60k）＝ <strong>420,000円</strong>。<br>
+            （検算：直接費 280,000円 ＋ 製造間接費 140,000円 ＝ 420,000円）</li>
+          <li><span class="step-label">Step 2 当期製品製造原価：</span> 仕掛品ボックス「借方（期首＋投入）＝貸方（完成＋期末）」より、<br>
+            60,000円 ＋ 420,000円 − 90,000円 ＝ <strong>390,000円</strong>。</li>
+          <li><span class="step-label">Step 3 売上原価：</span> 製品ボックス「期首＋完成−期末」より、<br>
+            70,000円 ＋ 390,000円 − 50,000円 ＝ <strong>410,000円</strong>。</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 4. ひっかけ注意・CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ</div>
+      <ul>
+        <li><strong>ワナ① 期首と期末の足し引きを逆にする：</strong> 公式丸暗記だと「期末を足すんだっけ？」と迷います。必ず<strong>T勘定の左（借方）＝期首＋増加、右（貸方）＝減少＋期末</strong>を頭の中で描き、「左の合計 − 期末 ＝ 完成（または売上原価）」と出しましょう。</li>
+        <li><strong>ワナ② 販管費をC/Rに入れてしまう：</strong> 問題文に「広告宣伝費」「本社事務員給料」「販売用発送費」が紛れ込んでいたら、C/R（製造原価）には入れず、P/Lの「販売費及び一般管理費」へ回します。</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント（第4問対策）</div>
+      CBT第4問(1)の仕訳問題では、勘定科目のプルダウンに<code>仕掛品</code>・<code>製造間接費</code>・<code>製品</code>・<code>材料</code>が並びます。
+      「直接費 → <code>仕掛品</code>」「間接費 → <code>製造間接費</code>」を瞬時に選び分けられるようにしましょう！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第17章 1ページまとめカード</div>
+      <ul>
+        <li><strong>棚卸資産3兄弟（すべて資産[資]）：</strong> <code>材料 [資]</code> → <code>仕掛品 [資]</code> → <code>製品 [資]</code>。売れて初めて <code>売上原価 [費]</code> になる。</li>
+        <li><strong>原価の6マス分類：</strong> （材料費・労務費・経費）×（直接費→<code>仕掛品</code> ／ 間接費→<code>製造間接費</code>）。</li>
+        <li><strong>C/RとP/Lのつながり：</strong> 材料費＋労務費＋経費＝<strong>当期総製造費用</strong> → ＋期首仕掛品−期末仕掛品＝<strong>当期製品製造原価</strong> → ＋期首製品−期末製品＝<strong>売上原価</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第17章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：原価の分類（6マス＋非製造原価）</div>
+        <p>次の①〜⑧のコストを、以下の記号（A〜G）に分類しなさい。</p>
+        <p style="font-size:9pt; color:#475569;">
+          【記号】 A：直接材料費 ／ B：直接労務費 ／ C：直接経費 ／ D：間接材料費 ／ E：間接労務費 ／ F：間接経費 ／ G：販売費及び一般管理費（非製造原価）
+        </p>
+        <ol>
+          <li>製品X専用の部品代</li>
+          <li>工場の機械に使う潤滑油代</li>
+          <li>直接工が製品Xを組み立てた作業時間の賃金</li>
+          <li>直接工が工場の掃除をしていた間接作業時間の賃金</li>
+          <li>特定製品Yの加工を外注した外注加工賃</li>
+          <li>工場建物の減価償却費</li>
+          <li>本社の営業担当者の給料</li>
+          <li>完成した製品を顧客へ発送する送料</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：勘定連絡の基本仕訳</div>
+        <p>次の(1)〜(4)の取引について仕訳を示しなさい。（勘定科目は <code>材料</code>、<code>賃金・給料</code>、<code>製造間接費</code>、<code>仕掛品</code>、<code>製品</code>、<code>売掛金</code>、<code>売上</code>、<code>売上原価</code> を用いること）</p>
+        <ol>
+          <li>直接材料 300,000円および間接材料 50,000円を製造のために消費した。</li>
+          <li>直接工の直接作業時間に対する賃金 240,000円および間接作業時間に対する賃金 60,000円を消費した。</li>
+          <li>当月の製造間接費 160,000円を仕掛品に配賦した。</li>
+          <li>当月完成した製品（製造原価 680,000円）を製品勘定に振り替え、うち原価 520,000円分の製品を 800,000円で掛け販売した（売上原価対立法で処理する）。</li>
+        </ol>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：製造原価報告書（C/R）と損益計算書（P/L）の計算</div>
+        <p>次の資料に基づき、①当期総製造費用、②当期製品製造原価、③売上原価、④営業利益を求めなさい。</p>
+        <ul>
+          <li>当月発生原価：材料費 400,000円、労務費 320,000円、経費 180,000円</li>
+          <li>仕掛品：期首 120,000円、期末 170,000円</li>
+          <li>製品：期首 150,000円、期末 200,000円</li>
+          <li>当期売上高：1,350,000円、販売費及び一般管理費：330,000円</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第17章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：原価の分類（6マス＋非製造原価）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>1. <strong>A（直接材料費）</strong>：製品X専用の主要部品なので直接紐づけられる。</li>
+            <li>2. <strong>D（間接材料費）</strong>：潤滑油や消耗品など複数製品に共通して使われる補助材料。</li>
+            <li>3. <strong>B（直接労務費）</strong>：特定製品の直接作業に対する賃金。</li>
+            <li>4. <strong>E（間接労務費）</strong>：直接工であっても、掃除・手待時間などの間接作業は間接労務費になる。</li>
+            <li>5. <strong>C（直接経費）</strong>：特定製品Yのために外注した加工賃は直接経費。</li>
+            <li>6. <strong>F（間接経費）</strong>：工場全体の建物にかかる減価償却費は間接経費。</li>
+            <li>7. <strong>G（販売費及び一般管理費）</strong>：本社営業マンの給料は製造活動ではないため非製造原価。</li>
+            <li>8. <strong>G（販売費及び一般管理費）</strong>：完成品をお客さんに届ける発送費は販売費。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：勘定連絡の基本仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">解答仕訳 (1)〜(4)</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>(1) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">300,000</td>
+                  <td>材料 <span class="badge badge-asset">[資]</span></td><td class="yen">350,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">50,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(2) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">240,000</td>
+                  <td>賃金・給料 <span class="badge badge-expense">[費]</span></td><td class="yen">300,000</td>
+                </tr>
+                <tr>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">60,000</td>
+                  <td></td><td class="yen"></td>
+                </tr>
+                <tr>
+                  <td>(3) 仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">160,000</td>
+                  <td>製造間接費 <span class="badge badge-expense">[費]</span></td><td class="yen">160,000</td>
+                </tr>
+                <tr>
+                  <td>(4) 製品 <span class="badge badge-asset">[資]</span></td><td class="yen">680,000</td>
+                  <td>仕掛品 <span class="badge badge-asset">[資]</span></td><td class="yen">680,000</td>
+                </tr>
+                <tr>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">800,000</td>
+                  <td>売上 <span class="badge badge-revenue">[収]</span></td><td class="yen">800,000</td>
+                </tr>
+                <tr>
+                  <td>売上原価 <span class="badge badge-expense">[費]</span></td><td class="yen">520,000</td>
+                  <td>製品 <span class="badge badge-asset">[資]</span></td><td class="yen">520,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>借方合計</td><td class="yen">2,810,000</td>
+                  <td>貸方合計</td><td class="yen">2,810,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">
+              <strong>ポイント：</strong> 直接費はすべて <code>仕掛品</code> へ、間接費はすべて <code>製造間接費</code> へ振り替え、(4)では製品完成の仕訳と販売時の売上・売上原価振替の3本を正確に切ります。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：製造原価報告書（C/R）と損益計算書（P/L）の計算</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <ul>
+            <li>① <strong>当期総製造費用：</strong> 400,000 ＋ 320,000 ＋ 180,000 ＝ <strong>900,000円</strong></li>
+            <li>② <strong>当期製品製造原価：</strong> 期首仕掛品 120,000 ＋ 当期総製造費用 900,000 − 期末仕掛品 170,000 ＝ <strong>850,000円</strong></li>
+            <li>③ <strong>売上原価：</strong> 期首製品 150,000 ＋ 当期製品製造原価 850,000 − 期末製品 200,000 ＝ <strong>800,000円</strong></li>
+            <li>④ <strong>営業利益：</strong> 売上高 1,350,000 − 売上原価 800,000 ＝ 売上総利益 550,000円。<br>
+              売上総利益 550,000 − 販管費 330,000 ＝ <strong>220,000円</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第7章 現金預金（銀行勘定調整表・当座借越） | 日商簿記2級 独学テキスト</title>
+  <link rel="stylesheet" href="../assets/css/textbook.css">
+  <link rel="stylesheet" href="../assets/css/print-landscape.css">
+</head>
+<body>
+  <main class="chapter-container">
+    <!-- スクリーン専用ナビゲーション -->
+    <nav class="chapter-nav screen-only">
+      <a href="06_worksheet_fs_3kyu.html">← 第6章：精算表と3級財務諸表</a>
+      <a href="../index.html">目次ポータル</a>
+      <button type="button" class="answer-toggle" data-mark-complete="07_com_cash_bank">この章を学習完了にする</button>
+      <a href="08_com_merchandise_revenue.html">第8章：商品売買・収益認識 →</a>
+    </nav>
+
+    <!-- 1. 章カバーヘッダー -->
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="part-pill">Part 2：2級商業簿記①</span>
+        <span class="bridge-badge">3級→2級 ブリッジ解説</span>
+        <span class="study-time">目安学習時間：50分</span>
+        <span class="cbt-tag">CBT第1問・第3問 頻出</span>
+      </div>
+      <h1>第7章：現金預金（銀行勘定調整表・当座借越）</h1>
+      <div class="objectives-box">
+        <div class="objectives-box-title">この章で身につけること（到達目標）</div>
+        <ul>
+          <li>当座借越の「二勘定制」と「一勘定制」の違いを理解し、決算時の当座借越への振替仕訳ができる</li>
+          <li>会社と銀行で当座預金残高がズレる「6つの原因」を分類し、修正仕訳の要否を判定できる</li>
+          <li>銀行勘定調整表の3形式（両者区分調整法・企業残高基準法・銀行残高基準法）を作成・読み解きできる</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 2. 身近な高校生ストーリー導入 -->
+    <section class="story-intro">
+      <div class="story-intro-title">身近な高校生ストーリー：文化祭実行委員会の口座残高が合わない！？</div>
+      <p>
+        いよいよここから2級の商業簿記がスタート！3級では「自分の口座にある残高の範囲で小切手を振り出す」ところまでを学びました。
+        でも実際の会社（そして部活や実行委員会の大きなイベント）では、「口座に10万円しかないけれど、来週入金があるから18万円の小切手を切って先に払いたい（＝一時的なマイナス残高を銀行に立て替えてもらう）」ことや、
+        「手元の帳簿では残高389,000円のはずなのに、銀行から届いた残高証明書には460,000円と書いてある！」というズレが日常茶飯事です。
+        第7章では、銀行とのやり取りで起きる「マイナスの処理」と「ズレの原因探し（名探偵パート）」を完全マスターしましょう！
+      </p>
+    </section>
+
+    <!-- 3. 本文セクション -->
+    <h2>1. 当座借越（二勘定制と一勘定制）</h2>
+    <p>
+      あらかじめ銀行と<strong>当座借越契約</strong>（一定の限度額まで口座残高を超えて小切手を振り出せる契約）を結んでおくと、当座預金残高を超える支払いも銀行が一時的に立て替えてくれます。この立て替えてもらった借金の状態を<strong>当座借越</strong>といいます。
+    </p>
+    <p>
+      記帳方法には、3級で習った「当座預金」と「当座借越」を分ける<strong>二勘定制</strong>と、期中は「当座」勘定1本で処理する<strong>一勘定制</strong>の2通りがあります。
+    </p>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表7-1：当座借越の二勘定制と一勘定制の比較</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">比較項目</th>
+            <th style="width:41%;">二勘定制（2つの勘定で管理）</th>
+            <th style="width:41%;">一勘定制（1つの勘定で管理）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>使用する勘定科目</strong></td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span>（プラス部分）と<br>当座借越 <span class="badge badge-liability">[負]</span>（マイナス部分）</td>
+            <td>期中は <strong>当座</strong> <span class="badge badge-asset">[資]</span>（残高が借方なら資産、貸方なら負債）の1本のみ</td>
+          </tr>
+          <tr>
+            <td><strong>残高超えの支払時</strong></td>
+            <td>残高まで当座預金 <span class="badge badge-asset">[資]</span> を減らし、超過分を当座借越 <span class="badge badge-liability">[負]</span> で計上</td>
+            <td>全額を単純に <strong>（貸）当座</strong> で処理（残高計算を気にしなくてよい）</td>
+          </tr>
+          <tr>
+            <td><strong>入金時の処理</strong></td>
+            <td>まず当座借越 <span class="badge badge-liability">[負]</span> の返済に充て、残りを当座預金 <span class="badge badge-asset">[資]</span> に加算</td>
+            <td>全額を単純に <strong>（借）当座</strong> で処理</td>
+          </tr>
+          <tr>
+            <td><strong>決算時の処理</strong></td>
+            <td>すでに「当座借越 <span class="badge badge-liability">[負]</span>」が分かれているので振替不要</td>
+            <td>当座勘定が<strong>貸方残高（マイナス）なら</strong>、決算時に <strong>当座借越 [負]</strong> へ振り替える</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-card">
+      <div class="example-card-header">例題7-1：二勘定制・一勘定制の仕訳と一勘定制の決算振替</div>
+      <div class="example-card-body">
+        <p>当座預金残高 100,000円（当座借越契約限度額 300,000円）の状態で、次の取引を行った。</p>
+        <ol class="step-list">
+          <li><span class="step-label">取引①（残高超過の支払）：</span> 買掛金 180,000円を小切手を振り出して支払った（不足額 80,000円）。</li>
+          <li><span class="step-label">取引②（入金による返済）：</span> 売掛金 120,000円が当座預金口座に振り込まれた。</li>
+          <li><span class="step-label">決算例（別の期）：</span> 一勘定制を採用しており、決算整理前の「当座」勘定が貸方残高 50,000円となっている。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題7-1 解答：二勘定制の仕訳（取引①：残高超過の支払）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">180,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">100,000</td>
+          </tr>
+          <tr>
+            <td></td><td class="yen"></td>
+            <td>当座借越 <span class="badge badge-liability">[負]</span></td><td class="yen">80,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">180,000</td><td>貸方合計</td><td class="yen">180,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 当座預金残高100,000円を使い切り、不足する80,000円だけを当座借越 <span class="badge badge-liability">[負]</span> にします。</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題7-1 解答：二勘定制の仕訳（取引②：入金による返済）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>当座借越 <span class="badge badge-liability">[負]</span></td><td class="yen">80,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+          </tr>
+          <tr>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">40,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">120,000</td><td>貸方合計</td><td class="yen">120,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 二勘定制では、入金時に「まず借越80,000円を消し、残りの40,000円を当座預金に増やす」のが鉄則です。</div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題7-1 解答：一勘定制の仕訳（取引①・②および別例の決算振替）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">180,000</td>
+            <td>当座 <span class="badge badge-asset">[資]</span></td><td class="yen">180,000</td>
+          </tr>
+          <tr>
+            <td>当座 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">120,000</td>
+          </tr>
+          <tr>
+            <td>当座 <span class="badge badge-asset">[資]</span></td><td class="yen">50,000</td>
+            <td>当座借越 <span class="badge badge-liability">[負]</span></td><td class="yen">50,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 期中はすべて「当座」1本！ 決算時に「当座」が貸方残高（50,000円）のままなら、上の3行目のように <strong>当座借越 [負]</strong> へ振り替えます（なおB/S上の表示は通常「短期借入金」または「当座借越」となります）。翌期首には逆仕訳（再振替仕訳）で「当座」に戻します。</div>
+    </div>
+
+    <h2>2. 銀行勘定調整表と不一致の6原因</h2>
+    <p>
+      決算日など一定の時点で、<strong>会社の帳簿（当座預金勘定残高）</strong>と<strong>銀行の残高証明書（銀行側残高）</strong>を照合すると、金額が一致しないことがよくあります。この原因を調べて一覧表にまとめたものが<strong>銀行勘定調整表</strong>です。
+    </p>
+    <p>
+      最重要ポイントは、「ズレの原因が<strong>銀行側</strong>にあるのか、<strong>会社側</strong>にあるのか」を見抜くことです。修正仕訳が必要なのは<strong>会社側に原因がある項目だけ</strong>です！
+    </p>
+
+    <div class="svg-diagram">
+      <svg class="flow-svg" viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="銀行勘定調整表の不一致6原因と修正仕訳要否判定図">
+        <defs>
+          <marker id="ch7-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#1E293B"/>
+          </marker>
+        </defs>
+
+        <!-- Header Box -->
+        <rect x="210" y="14" width="300" height="38" rx="6" fill="#1E3A8A"/>
+        <text x="360" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">会社残高 ≠ 銀行残高（不一致の6原因）</text>
+
+        <!-- Branch lines -->
+        <line x1="290" y1="52" x2="180" y2="82" stroke="#1E293B" stroke-width="2" marker-end="url(#ch7-arrow)"/>
+        <line x1="430" y1="52" x2="535" y2="82" stroke="#1E293B" stroke-width="2" marker-end="url(#ch7-arrow)"/>
+
+        <!-- Left: Bank Side (No JE) -->
+        <rect x="25" y="86" width="315" height="176" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <rect x="25" y="86" width="315" height="32" rx="8" fill="#1D4ED8"/>
+        <text x="182" y="107" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">銀行側のズレ（修正仕訳：不要！）</text>
+
+        <rect x="40" y="130" width="285" height="54" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+        <text x="50" y="149" font-size="10.5" font-weight="800" fill="#1D4ED8">① 時間外預入（銀行に加算 ＋）</text>
+        <text x="50" y="167" font-size="9.5" fill="#475569">会社は預入記帳済。銀行は翌営業日処理のため未記帳</text>
+
+        <rect x="40" y="194" width="285" height="54" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+        <text x="50" y="213" font-size="10.5" font-weight="800" fill="#1D4ED8">② 未取付小切手（銀行から減算 −）</text>
+        <text x="50" y="231" font-size="9.5" fill="#475569">仕入先へ渡した小切手を、相手がまだ銀行へ出していない</text>
+
+        <!-- Right: Company Side (JE Required) -->
+        <rect x="380" y="86" width="315" height="176" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+        <rect x="380" y="86" width="315" height="32" rx="8" fill="#DC2626"/>
+        <text x="537" y="107" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">会社側のズレ（修正仕訳：必要！）</text>
+
+        <rect x="395" y="126" width="285" height="30" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+        <text x="405" y="145" font-size="10" font-weight="800" fill="#B91C1C">③ 未渡小切手（会社に加算 ＋）：金庫に置き忘れ</text>
+
+        <rect x="395" y="160" width="285" height="30" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+        <text x="405" y="179" font-size="10" font-weight="800" fill="#B91C1C">④ 連絡未通知［入金］（会社に加算 ＋）：振込未記帳</text>
+
+        <rect x="395" y="194" width="285" height="30" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+        <text x="405" y="213" font-size="10" font-weight="800" fill="#B91C1C">⑤ 連絡未通知［引落］（会社から減算 −）：自動引落</text>
+
+        <rect x="395" y="228" width="285" height="30" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+        <text x="405" y="247" font-size="10" font-weight="800" fill="#B91C1C">⑥ 誤記入［会社側］（会社を加減 ±）：金額ミス修正</text>
+      </svg>
+      <div class="svg-diagram-caption">図7-1：銀行勘定調整表の不一致6原因と「修正仕訳の要否」判定マップ</div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">表7-2：不一致6原因の修正仕訳まとめ（会社側原因のみ仕訳する）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">原因</th>
+            <th style="width:12%;">区分</th>
+            <th style="width:12%;">調整方向</th>
+            <th style="width:12%;">修正仕訳</th>
+            <th style="width:46%;">修正仕訳の典型パターン</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>時間外預入</strong></td>
+            <td style="text-align:center;">銀行側</td>
+            <td style="text-align:center;">銀行 ＋</td>
+            <td style="text-align:center;"><strong>不要</strong></td>
+            <td>会社はすでに正しく記帳済みのため仕訳なし</td>
+          </tr>
+          <tr>
+            <td><strong>未取付小切手</strong></td>
+            <td style="text-align:center;">銀行側</td>
+            <td style="text-align:center;">銀行 −</td>
+            <td style="text-align:center;"><strong>不要</strong></td>
+            <td>相手が銀行に呈示するのを待つだけなので仕訳なし</td>
+          </tr>
+          <tr>
+            <td><strong>未渡小切手</strong></td>
+            <td style="text-align:center;">会社側</td>
+            <td style="text-align:center;">会社 ＋</td>
+            <td style="text-align:center; color:#DC2626;"><strong>必要</strong></td>
+            <td>（借）当座預金 <span class="badge badge-asset">[資]</span> ／（貸）買掛金 <span class="badge badge-liability">[負]</span>（または未払金等）</td>
+          </tr>
+          <tr>
+            <td><strong>連絡未通知（入金）</strong></td>
+            <td style="text-align:center;">会社側</td>
+            <td style="text-align:center;">会社 ＋</td>
+            <td style="text-align:center; color:#DC2626;"><strong>必要</strong></td>
+            <td>（借）当座預金 <span class="badge badge-asset">[資]</span> ／（貸）売掛金 <span class="badge badge-asset">[資]</span>（または受取手形等）</td>
+          </tr>
+          <tr>
+            <td><strong>連絡未通知（引落）</strong></td>
+            <td style="text-align:center;">会社側</td>
+            <td style="text-align:center;">会社 −</td>
+            <td style="text-align:center; color:#DC2626;"><strong>必要</strong></td>
+            <td>（借）水道光熱費 <span class="badge badge-expense">[費]</span> 等 ／（貸）当座預金 <span class="badge badge-asset">[資]</span></td>
+          </tr>
+          <tr>
+            <td><strong>誤記入（会社）</strong></td>
+            <td style="text-align:center;">会社側</td>
+            <td style="text-align:center;">会社 ±</td>
+            <td style="text-align:center; color:#DC2626;"><strong>必要</strong></td>
+            <td>本来の金額と誤記帳額の差額を逆仕訳または追加仕訳で訂正</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 銀行勘定調整表の3形式を完全比較</h2>
+    <p>
+      銀行勘定調整表には、スタート地点とゴール地点の取り方によって<strong>3つの形式</strong>があります。試験で最もよく出るのは<strong>①両者区分調整法</strong>ですが、②企業残高基準法と③銀行残高基準法も「符号の向き」を整理しておけば確実に解けます！
+    </p>
+
+    <div class="example-card">
+      <div class="example-card-header">例題7-2：共通データで学ぶ3形式の銀行勘定調整表と修正仕訳</div>
+      <div class="example-card-body">
+        <p>決算日（3月31日）における当座預金の状況は次のとおりであった。</p>
+        <ul>
+          <li>会社の当座預金勘定残高：<strong>389,000円</strong> ／ 銀行の残高証明書残高：<strong>460,000円</strong></li>
+          <li>(a) 時間外預入：3月31日に現金 50,000円を夜間金庫へ預け入れたが、銀行の記帳が翌営業日となった。</li>
+          <li>(b) 未取付小切手：仕入先に振り出した小切手 85,000円が、まだ銀行に呈示されていない。</li>
+          <li>(c) 未渡小切手：買掛金支払のため振り出した小切手 30,000円が、まだ仕入先に渡されていなかった。</li>
+          <li>(d) 連絡未通知（入金）：得意先から売掛金 42,000円の振込があったが、会社に未通知だった。</li>
+          <li>(e) 連絡未通知（引落）：水道光熱費 18,000円が自動引き落としされていたが、未記帳だった。</li>
+          <li>(f) 誤記入：買掛金 42,000円を小切手で支払った際、会社が誤って 24,000円と記帳していた（18,000円過少記帳）。</li>
+        </ul>
+        <ol class="step-list">
+          <li><span class="step-label">Step 1 原因の仕分け：</span> 銀行側＝(a)＋50,000、(b)−85,000。会社側＝(c)＋30,000、(d)＋42,000、(e)−18,000、(f)−18,000。</li>
+          <li><span class="step-label">Step 2 正しい残高の確認：</span> 会社側：389,000 ＋ 30,000 ＋ 42,000 − 18,000 − 18,000 ＝ <strong>425,000円</strong> ／ 銀行側：460,000 ＋ 50,000 − 85,000 ＝ <strong>425,000円</strong>（ピタリ一致！）。</li>
+          <li><span class="step-label">Step 3 会社側4項目の修正仕訳：</span> 会社側原因(c)(d)(e)(f)の仕訳を確定し、B/Sの「現金及び預金」を425,000円に合わせる。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ledger-table">
+      <div class="ledger-caption">形式①：両者区分調整法（会社側・銀行側の両方を「正しい残高」に揃える）</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32%;">企業側（会社帳簿）</th>
+            <th style="width:18%;">金額（円）</th>
+            <th style="width:32%;">銀行側（残高証明書）</th>
+            <th style="width:18%;">金額（円）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>当座預金勘定残高（調整前）</td><td class="yen">389,000</td>
+            <td>銀行残高証明書残高</td><td class="yen">460,000</td>
+          </tr>
+          <tr>
+            <td>（＋）未渡小切手</td><td class="yen">30,000</td>
+            <td>（＋）時間外預入</td><td class="yen">50,000</td>
+          </tr>
+          <tr>
+            <td>（＋）売掛金入金未通知</td><td class="yen">42,000</td>
+            <td>（−）未取付小切手</td><td class="yen contra-amount">△85,000</td>
+          </tr>
+          <tr>
+            <td>（−）水道光熱費引落未記帳</td><td class="yen contra-amount">△18,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr>
+            <td>（−）買掛金支払の誤記入訂正</td><td class="yen contra-amount">△18,000</td>
+            <td></td><td class="yen"></td>
+          </tr>
+          <tr class="ledger-total">
+            <td><strong>修正後当座預金残高</strong></td><td class="yen">425,000</td>
+            <td><strong>修正後銀行残高</strong></td><td class="yen">425,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="t-account-grid">
+      <div class="ledger-table" style="margin:0;">
+        <div class="ledger-caption">形式②：企業残高基準法（企業 → 銀行へ合わせる）</div>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>当座預金勘定残高（企業）</td><td class="yen">389,000</td></tr>
+            <tr><td>（＋）未渡小切手</td><td class="yen">30,000</td></tr>
+            <tr><td>（＋）売掛金入金未通知</td><td class="yen">42,000</td></tr>
+            <tr><td>（−）水道光熱費引落未記帳</td><td class="yen contra-amount">△18,000</td></tr>
+            <tr><td>（−）買掛金支払誤記入訂正</td><td class="yen contra-amount">△18,000</td></tr>
+            <tr><td><strong>小計（正しい残高）</strong></td><td class="yen"><strong>425,000</strong></td></tr>
+            <tr><td>（＋）未取付小切手 ※符号反転</td><td class="yen">85,000</td></tr>
+            <tr><td>（−）時間外預入 ※符号反転</td><td class="yen contra-amount">△50,000</td></tr>
+            <tr class="ledger-total">
+              <td>銀行残高証明書残高</td><td class="yen">460,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ledger-table" style="margin:0;">
+        <div class="ledger-caption">形式③：銀行残高基準法（銀行 → 企業へ合わせる）</div>
+        <table>
+          <thead>
+            <tr><th>項目</th><th>金額（円）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>銀行残高証明書残高</td><td class="yen">460,000</td></tr>
+            <tr><td>（＋）時間外預入</td><td class="yen">50,000</td></tr>
+            <tr><td>（−）未取付小切手</td><td class="yen contra-amount">△85,000</td></tr>
+            <tr><td><strong>小計（正しい残高）</strong></td><td class="yen"><strong>425,000</strong></td></tr>
+            <tr><td>（−）未渡小切手 ※符号反転</td><td class="yen contra-amount">△30,000</td></tr>
+            <tr><td>（−）売掛金入金未通知 ※符号反転</td><td class="yen contra-amount">△42,000</td></tr>
+            <tr><td>（＋）水道光熱費引落未記帳 ※反転</td><td class="yen">18,000</td></tr>
+            <tr><td>（＋）買掛金支払誤記入 ※反転</td><td class="yen">18,000</td></tr>
+            <tr class="ledger-total">
+              <td>当座預金勘定残高（企業）</td><td class="yen">389,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="journal-entry">
+      <div class="je-header">例題7-2 解答：決算整理（修正）仕訳（会社側原因のみ）</div>
+      <table>
+        <colgroup>
+          <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+        </colgroup>
+        <thead>
+          <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">30,000</td>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">30,000</td>
+          </tr>
+          <tr>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">42,000</td>
+            <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">42,000</td>
+          </tr>
+          <tr>
+            <td>水道光熱費 <span class="badge badge-expense">[費]</span></td><td class="yen">18,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">18,000</td>
+          </tr>
+          <tr>
+            <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">18,000</td>
+            <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">18,000</td>
+          </tr>
+          <tr class="je-total">
+            <td>借方合計</td><td class="yen">108,000</td><td>貸方合計</td><td class="yen">108,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="je-footer"><strong>思考ステップ：</strong> 当座預金の増減合計＝借方72,000円 − 貸方36,000円 ＝ ＋36,000円。調整前残高389,000円 ＋ 36,000円 ＝ <strong>425,000円</strong> となり、調整表と完全一致します！</div>
+    </div>
+
+    <!-- 4. ひっかけ注意 / CBT対策 -->
+    <div class="callout-box callout-trap">
+      <div class="callout-title">ひっかけ注意！試験のワナ：「未取付小切手」と「未渡小切手」の混同</div>
+      <ul>
+        <li><strong>未取付小切手</strong>＝相手にもう<strong>渡した</strong>（会社は正しく減額済 → 銀行側をマイナス、仕訳<strong>不要</strong>）。</li>
+        <li><strong>未渡小切手</strong>＝まだ金庫にあり<strong>渡していない</strong>（会社が先走って減額しすぎ → 会社側をプラス、仕訳<strong>必要</strong>）。</li>
+        <li>また「銀行残高基準法」や「企業残高基準法」では、ゴール側の調整項目は<strong>必ず符号が逆転</strong>します。「いったん両者区分調整法で『正しい残高（425,000円）』を出してから逆算する」と絶対に符号ミスをしません！</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-cbt">
+      <div class="callout-title">CBT試験ワンポイント</div>
+      第3問の決算整理後残高試算表やB/S作成問題では、銀行勘定調整表を<strong>作らせる</strong>のではなく、文章で不一致原因（未渡小切手・連絡未通知等）が与えられ、「正しい当座預金残高」を修正仕訳から算出させるパターンが大半です。<strong>銀行側の原因（時間外預入・未取付小切手）は無視して仕訳しない</strong>ことがカギ！
+    </div>
+
+    <!-- 5. 1ページまとめカード -->
+    <section class="summary-card">
+      <div class="summary-card-title">第7章 1ページまとめカード</div>
+      <ul>
+        <li><strong>当座借越（二勘定制 vs 一勘定制）：</strong> 二勘定制は入金時に「借越返済→残りを当座預金」。一勘定制は期中「当座」一本で記帳し、決算時に貸方残高なら <strong>当座 / 当座借越</strong> へ振替。</li>
+        <li><strong>修正仕訳が必要な項目（会社側）：</strong> 未渡小切手（＋）、連絡未通知の入金（＋）、連絡未通知の引落（−）、会社側の誤記入（±）。</li>
+        <li><strong>修正仕訳が不要な項目（銀行側）：</strong> 時間外預入（銀行＋）、未取付小切手（銀行−）。</li>
+        <li><strong>3形式の攻略法：</strong> 企業残高基準法（企業→銀行）も銀行残高基準法（銀行→企業）も、頭の中で「両者区分調整法」の正しい残高を中継点にすると符号を間違えない！</li>
+      </ul>
+    </section>
+
+    <!-- 6. 演習問題セクション -->
+    <section class="exercises-section">
+      <h2>第7章 確認演習問題</h2>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題1：当座借越（二勘定制と一勘定制）</div>
+        <p>次の取引について、(1)は二勘定制と一勘定制の両方、(2)は一勘定制の決算整理仕訳を答えなさい。</p>
+        <p>(1) 当座預金残高 150,000円（借越限度額 400,000円）のとき、買掛金 230,000円を小切手を振り出して支払った。<br>
+           (2) 一勘定制を採用している会社において、決算整理前の「当座」勘定が貸方残高 65,000円となっている。</p>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題2：銀行勘定調整表（両者区分調整法）と修正仕訳</div>
+        <p>決算日（3月31日）において、会社の当座預金勘定残高は 312,000円、銀行の残高証明書残高は 410,000円であった。調査の結果、次の不一致原因が判明した。修正仕訳が必要な取引について仕訳を示し、両者区分調整法による修正後残高を求めなさい。</p>
+        <ul>
+          <li>ア. 3月31日に現金 40,000円を時間外に預け入れたが、銀行では翌営業日の入金扱いとなっていた。</li>
+          <li>イ. 買掛金支払のために振り出した小切手 70,000円が、決算日時点で銀行に呈示されていなかった。</li>
+          <li>ウ. 広告宣伝費支払のために振り出した小切手 25,000円が、まだ相手に渡されていなかった。</li>
+          <li>エ. 得意先から売掛金 55,000円の振込があったが、会社に通知が届いていなかった。</li>
+          <li>オ. 通信費 12,000円の口座引き落としについて、会社側が未記帳であった。</li>
+        </ul>
+      </div>
+
+      <div class="exercise-item">
+        <div class="exercise-title">問題3：企業残高基準法と誤記入の訂正</div>
+        <p>決算日における銀行の残高証明書は 520,000円であった。時間外預入が 60,000円、未取付小切手が 90,000円あるほか、会社側では未渡小切手（買掛金支払用）35,000円、電話料の自動引落未記帳 15,000円、売掛金振込未通知 40,000円、さらに「買掛金 38,000円の小切手支払を誤って 83,000円と記帳していた」誤りが判明した。</p>
+        <p>(1) 正しい当座預金残高を求めなさい。<br>
+           (2) 調整前の会社帳簿残高を求めなさい。<br>
+           (3) 誤記入を訂正する修正仕訳を示しなさい。</p>
+      </div>
+    </section>
+
+    <!-- 7. 解答・解説セクション -->
+    <section class="answers-section">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>第7章 解答・解説</h2>
+        <button type="button" class="answer-toggle toggle-all-answers screen-only">すべての解答を表示</button>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答1：当座借越（二勘定制と一勘定制）</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <div class="journal-entry">
+            <div class="je-header">(1) 二勘定制 ／ 一勘定制 ＆ (2) 一勘定制の決算振替</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【(1) 二勘定】買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">230,000</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">150,000</td>
+                </tr>
+                <tr>
+                  <td></td><td class="yen"></td>
+                  <td>当座借越 <span class="badge badge-liability">[負]</span></td><td class="yen">80,000</td>
+                </tr>
+                <tr>
+                  <td>【(1) 一勘定】買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">230,000</td>
+                  <td>当座 <span class="badge badge-asset">[資]</span></td><td class="yen">230,000</td>
+                </tr>
+                <tr>
+                  <td>【(2) 決算】当座 <span class="badge badge-asset">[資]</span></td><td class="yen">65,000</td>
+                  <td>当座借越 <span class="badge badge-liability">[負]</span></td><td class="yen">65,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：二勘定制では残高150,000円を超えた80,000円が当座借越[負]となります。一勘定制では期末の貸方残高65,000円を当座借越[負]に振り替えます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答2：銀行勘定調整表と修正仕訳</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>修正後残高：380,000円</strong>（会社側：312,000 ＋ 25,000 ＋ 55,000 − 12,000 ＝ 380,000円 ／ 銀行側：410,000 ＋ 40,000 − 70,000 ＝ 380,000円）</p>
+          <p>※ ア（時間外預入）と イ（未取付小切手）は銀行側の原因なので修正仕訳不要。</p>
+          <div class="journal-entry">
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>【ウ】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">25,000</td>
+                  <td>広告宣伝費 <span class="badge badge-expense">[費]</span></td><td class="yen">25,000</td>
+                </tr>
+                <tr>
+                  <td>【エ】当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">55,000</td>
+                  <td>売掛金 <span class="badge badge-asset">[資]</span></td><td class="yen">55,000</td>
+                </tr>
+                <tr>
+                  <td>【オ】通信費 <span class="badge badge-expense">[費]</span></td><td class="yen">12,000</td>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">12,000</td>
+                </tr>
+                <tr class="je-total">
+                  <td>合計</td><td class="yen">92,000</td><td>合計</td><td class="yen">92,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：ウは未渡小切手のため費用の計上を取り消します（未払金で処理していた場合は貸方・未払金）。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-item">
+        <div class="answer-title">解答3：企業残高基準法と誤記入の訂正</div>
+        <button type="button" class="answer-toggle" aria-expanded="false">解答・解説を表示</button>
+        <div class="answer-body">
+          <p><strong>(1) 正しい当座預金残高：490,000円</strong>（銀行残高 520,000 ＋ 時間外預入 60,000 − 未取付小切手 90,000 ＝ 490,000円）</p>
+          <p><strong>(2) 調整前の会社帳簿残高：385,000円</strong><br>
+             会社側の修正＝未渡小切手(＋35,000) − 引落(−15,000) ＋ 売掛金入金(＋40,000) ＋ 誤記入訂正(＋45,000) ＝ ＋105,000円。<br>
+             よって調整前残高 ＝ 490,000 − 105,000 ＝ <strong>385,000円</strong>。</p>
+          <div class="journal-entry">
+            <div class="je-header">(3) 誤記入訂正の修正仕訳（83,000円 − 38,000円 ＝ 45,000円多く減らしていた）</div>
+            <table>
+              <colgroup>
+                <col class="col-acct"><col class="col-amt"><col class="col-acct"><col class="col-amt">
+              </colgroup>
+              <thead>
+                <tr><th>借方科目</th><th>借方金額（円）</th><th>貸方科目</th><th>貸方金額（円）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>当座預金 <span class="badge badge-asset">[資]</span></td><td class="yen">45,000</td>
+                  <td>買掛金 <span class="badge badge-liability">[負]</span></td><td class="yen">45,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="je-footer">解説：支払時に買掛金と当座預金を45,000円多く減らしてしまったため、逆仕訳で45,000円戻します。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/study-helper.js"></script>
+</body>
+</html>
